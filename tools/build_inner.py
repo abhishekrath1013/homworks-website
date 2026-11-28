@@ -661,7 +661,7 @@ WHY = [('Certified quality raw material', 'Every material clears a stringent QC 
        ('Moisture resistant, precisely made', 'Moisture-resistant materials with precision-engineered dimensions – no room for error.')]
 body = hero_full([HOME, ('Why Homworks', None)], 'Why Homworks', 'Every <em>detail</em> is checked, so you don’t have to',
                  'Surface inspection under calibrated light. Because, every single detail matters.',
-                 [('Call for a FREE design', 'contact.html', 'pink'), ('The 16 key questions', '#the-16-questions', 'line')],
+                 [('Call for a FREE design', 'contact.html', 'pink'), ('The 16 important questions', '#the-16-questions', 'line')],
                  [('100+', 'point quality check'), ('30', 'days from sign-off*'), ('10 years', 'warranty'), ('16', 'questions to ask any designer')], ST('fac-1'), 'Workers operating woodworking machinery on a modern factory floor', dark=True)
 body += answer('Why choose Homworks', 'Homworks checks every raw material before it reaches your home, pairs AI-driven design software with skilled workmanship, and builds in its own factory to a 10-year warranty.',
                'From premium hardwood selection to advanced moisture resistance, your home is built to outlast trends - and withstand the test of time.')
@@ -674,7 +674,7 @@ body += section(sh('What sets us apart', 'Built to outlast <em>trends.</em>', 'W
     ('text', '08', WHY[7][0], WHY[7][1], '')]), 'alt', 'What sets us apart', 'Eight reasons homeowners trust the standard.')
 body += section(sh('The process', 'The seamless <em>Homworks process</em>', 'A clear step-by-step path to a beautifully designed home.') + steps3(), '', 'The process', 'Get, Set and Go.')
 body += pxb(ST('fac-3'), 'A technician operating a machine on the factory floor', 'Leave the checking <em>to us.</em>', 'Every raw material meets a rigorous quality control mandate before it reaches your home.')
-body += section(sh('The Interior Guide', '16 key questions <em>you need to ask.</em>', 'Your home’s quality and longevity will depend on the answers. Consider these points before you choose any interior designer – including us.') +
+body += section(sh('What’s inside the Interior Guide', '16 important <em>questions.</em>', 'Questions that decide how your home will stay strong and look great for decades to come. Ask them before you choose anyone.') +
                 '<div class="faqw one"><div class="rv">%s</div></div>' % ''.join(
                     '<div class="qa"><button type="button" aria-expanded="false">%02d. %s<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="a"><p>%s %s</p></div></div>' % (i + 1, e(g[1]), e(g[2]), e('The Homworks standard: ' + g[5])) for i, g in enumerate(GD)),
                 'alt', 'The 16 questions', 'Board, moisture, air, edges, glue, hardware, finish, pricing and more.')
@@ -909,7 +909,7 @@ faq_groups = [('The basics', [FAQ['cost'], FAQ['time'], FAQ['start'], FAQ['citie
 allq = [q for _, g in faq_groups for q in g]
 search = '<div class="fsearch rv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="faqSearch" type="search" placeholder="Search the answers: warranty, boards, timeline…" aria-label="Search the FAQs"></div>'
 body = hero_type([HOME, ('FAQs', None)], 'FAQs', 'You’ve got questions? <em>We’ve got answers.</em>', 'Straight answers on cost, timelines, materials, installation and warranty.',
-                 [('Call for a FREE design', 'contact.html', 'solid'), ('The 16 key questions', 'why-homworks.html#the-16-questions', 'line')], extra=search)
+                 [('Call for a FREE design', 'contact.html', 'solid'), ('The 16 important questions', 'why-homworks.html#the-16-questions', 'line')], extra=search)
 side = '<nav class="fside rv" aria-label="FAQ topics"><p class="eyebrow">Topics</p>%s</nav>' % ''.join('<a href="#%s">%s<i>%d</i></a>' % (slug(g), e(g), len(q)) for g, q in faq_groups)
 lists = ''.join('<div class="faqg" id="%s"><h3>%s</h3>%s</div>' % (slug(g), e(g), ''.join('<div class="qa"><button type="button" aria-expanded="false">%s<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="a"><p>%s</p></div></div>' % (e(q), e(a)) for q, a in it)) for g, it in faq_groups)
 body += section('<div class="fwrap">%s<div class="rv d1" id="faqAll">%s<p class="fnone" hidden>No answers match that search. Call %s and we will help.</p></div></div>' % (side, lists, PHONE), '', 'Answers', 'Basics, factory and installation, materials and finishes, changes and warranty.')

@@ -19,7 +19,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Homworks","url":"https://homworks.com/","publisher":{"@id":"https://homworks.com/#org"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where are the furniture parts manufactured?","acceptedAnswer":{"@type":"Answer","text":"Your furniture parts are made in our factory and brought to your home for fitting. Cutting and fabrication happen off-site rather than turning your home into a carpentry workshop."}},{"@type":"Question","name":"Why do you avoid on-site carpentry?","acceptedAnswer":{"@type":"Answer","text":"Factory fabrication reduces the cutting, sanding, dust, and noise at your property. Your home becomes the installation site, not the workshop. Some drilling and final adjustments may still be needed during fitting."}},{"@type":"Question","name":"What happens during the installation phase?","acceptedAnswer":{"@type":"Answer","text":"The factory-made parts are delivered to your property for assembly, positioning, leveling, and securing. The focus is on fitting the furniture into your space rather than building it from raw materials on-site."}},{"@type":"Question","name":"Can factory-made furniture be customised for my space?","acceptedAnswer":{"@type":"Answer","text":"Factory-made does not have to mean standard-sized. Furniture can be designed around your room dimensions, storage needs, and chosen finishes, with the design and measurements confirmed before production."}},{"@type":"Question","name":"Will any carpentry work still happen in my home?","acceptedAnswer":{"@type":"Answer","text":"Most fabrication happens in the factory. Installation may still involve drilling, fixing hardware, and small fitting adjustments. This reduces on-site carpentry, but does not mean installation will be completely dust- or noise-free."}}]}</script>
   <!--/seo-->
-  <link rel="stylesheet" href="assets/home5.css?v=r33">
+  <link rel="stylesheet" href="assets/home5.css?v=r34">
 </head>
 <body>
 
@@ -129,9 +129,10 @@
 
 <!-- INTERIOR GUIDE -->
 <section class="guide2" id="guide" aria-labelledby="guideH">
-  <div class="g2-h">
-    <div class="rv"><p class="eyebrow">Homeworks Interior Guide</p><h2 id="guideH">16 key questions<br><em>you need to ask.</em></h2></div>
-    <p class="g2-sub rv d1">Consider these points before you choose any interior designer – including us.<br><br>Your home’s quality and longevity will depend on the answers.</p>
+  <div class="g2-h rv">
+    <p class="g2-eb">Homeworks Interior Guide</p>
+    <h2 id="guideH"><span class="g2-q">What’s inside?</span> <strong>16 important questions.</strong></h2>
+    <p class="g2-sub">Questions that decide how your home will stay strong and look great for decades to come.<br> Ask them before you choose anyone.</p>
   </div>
   <div class="g2-wrap" id="gWrap">
     <div class="g2-grid rv" id="gGrid"></div>
@@ -255,8 +256,8 @@
           <div class="fl oak" data-i="2"><img class="oak-on" src="assets/home5/fin-acrylic-on.webp" alt="Acrylic finish, lit" loading="lazy"><img class="oak-off" src="assets/home5/fin-acrylic-off.webp" alt="Acrylic finish, unlit" loading="lazy"></div>
           <div class="fl oak" data-i="3"><img class="oak-on" src="assets/home5/fin-pu-on.webp" alt="PU paint finish, lit" loading="lazy"><img class="oak-off" src="assets/home5/fin-pu-off.webp" alt="PU paint finish, unlit" loading="lazy"></div>
         </div>
+        <i class="niche-tint" aria-hidden="true"></i>
       </div>
-      <button type="button" class="lt-sw" id="ltSw" role="switch" aria-checked="true" aria-label="Lights"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg><span class="lt-t">Lights on</span><i class="lt-trk"><b></b></i></button>
       <div class="fin-dots" id="finDots" role="tablist" aria-label="Choose a finish">
         <button type="button" role="tab" aria-label="Lamination"></button>
         <button type="button" role="tab" aria-label="Membrane"></button>
@@ -264,8 +265,16 @@
         <button type="button" role="tab" aria-label="PU paint"></button>
       </div>
     </div>
+    <div class="fin-light" id="finLight">
+      <button type="button" class="lt-sw" id="ltSw" role="switch" aria-checked="true" aria-label="Lights"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg><span class="lt-t">Lights on</span><i class="lt-trk"><b></b></i></button>
+      <div class="kl" id="kl" role="slider" tabindex="0" aria-label="Light colour temperature" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2" aria-valuetext="Warm White, 3000K">
+        <span class="kl-track"><i class="kl-stop" style="--s:0"></i><i class="kl-stop" style="--s:.3333"></i><i class="kl-stop" style="--s:.6667"></i><i class="kl-stop" style="--s:1"></i><b class="kl-knob"><svg viewBox="0 0 24 24"><path d="m7 9.5 5-5 5 5M7 14.5l5 5 5-5"/></svg></b></span>
+      </div>
+      <p class="kl-lab" aria-live="polite"><span id="klName">Warm White</span><small><span id="klK">3000K</span> <sup>nits</sup></small></p>
+    </div>
     <div class="fan-side">
       <div class="fan-info" id="fanInfo" aria-live="polite"></div>
+      <a class="fin-more" href="interiors.html#finishes">Explore more textures</a>
     </div>
   </div></section>
 
@@ -391,6 +400,6 @@
 
 <a class="wa" href="https://wa.me/918925811898" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.8c.2 2.3 2.7 4.8 5 5l1.3-1.4-1.9-1-.8.7a4 4 0 0 1-1.8-1.8l.7-.8-1-1.9-1.5 1.2Z"/></svg></a>
 
-<script src="assets/home5.js?v=r24"></script>
+<script src="assets/home5.js?v=r25"></script>
 </body>
 </html>

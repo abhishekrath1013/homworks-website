@@ -245,71 +245,68 @@
   kt.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
   kt.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40){ki+=d<0?1:-1;kUpdate()}tx=null});
 
-  /* interior guide: 16 questions, hover / tap for the detail card */
+  /* interior guide: 16 questions in two columns, hover / tap for the detail card */
   var IC={
     layers:'M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5',
-    drop:'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z',
-    wind:'M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8',
-    award:'M12 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10ZM9 12.5 8 21l4-2 4 2-1-8.5M12 6.5v3',
-    frame:'M4 4h16v16H4ZM8 8h8v8H8Z',
-    glue:'M10 3h4v3h-4ZM8 6h8l1 4v10H7V10l1-4ZM10 14h4',
-    tool:'M14 6l4 4-8 8H6v-4l8-8ZM13 7l4 4',
-    box:'M4 7l8-4 8 4v10l-8 4-8-4V7ZM4 7l8 4 8-4M12 11v10',
-    scratch:'M4 4h16v16H4ZM8 16 16 8M8 12l4-4',
-    grid:'M4 4h16v16H4ZM4 10h16M10 4v16',
-    bars:'M5 20V10M12 20V4M19 20v-8',
-    gap:'M3 12h18M3 8v8M21 8v8M8 12h.01M16 12h.01',
-    palette:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-5-4-11-8-11ZM8 11h.01M12 8h.01M16 11h.01',
-    home:'M3 11 12 3l9 8M5 10v10h14V10M12 15a2 2 0 1 0 0 .01',
-    tag:'M3 12V4h8l10 10-8 8L3 12ZM7.5 8.5h.01',
-    check:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM8 12l3 3 5-6'
+    palette:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-5-4-11-8-11ZM8 11h.01M12 8h.01M16 11h.01'
   };
   var A='assets/';
   var GD=[
-    ['layers','The board behind the surface','The board inside your cabinet decides how long it lasts.','Every shelf, shutter and drawer carries weight, day after day.','Common industry practice uses a mix of board types (BWR, MR, MDF, particle board, paper-foil board) and the grade is often not stated.','ISI-certified BWP / HDHMR E0 double-side post-laminated boards are used as the core material in every carcass.','Which board do you use for the carcass, and is it certified?',A+'home5/w7-5.webp','Core board'],
-    ['drop','Moisture, and the 72-hour boiling test','Kitchens and bathrooms are damp, hot and wet places.','Steam, spills and wall dampness reach your furniture every day.','Boards that are not water-tested can swell and weaken over time.','Every BWP-grade plywood is tested in boiling water for 72 hours, with results recorded before it is used in projects.','Can you show me the water-test results for this board?',A+'home5/w7-8.webp','Moisture resistance'],
-    ['wind','Healthy indoor air','What your furniture is made of is part of the air at home.','Wardrobes, kitchens and beds are in your rooms around the clock.','Boards differ in what they release into the room, and many vendors do not say which grade they use.','Core boards are E0 grade, with no formaldehyde, in all carcasses.','What emission grade are your boards, and can you show it in writing?',A+'home/living-room.jpg','Everyday living'],
-    ['award','Certified and tested','Certificates and test records are how you check a promise.','A claim about quality is only as good as the record behind it.','Many vendors give no clarity on which tests were done or what the results were.','ISI-certified boards, and an in-house material testing lab at our factory. Each material is tested twice: when it reaches the factory and when it is issued to a project. We can provide tested samples of the core materials.','Which tests do you run, and can I see a tested sample?',A+'home5/w7-1.webp','Material checks'],
-    ['frame','Sealed edges','Edge bands protect the core board from water and wear.','Wiping, steam and splashes meet the edges of every panel.','Conventional EVA glue applied by hand on ordinary machines may not give the same water resistance and bond strength.','Edge-banding on advanced IMA machines with PUR hot-melt glue. “Peel-off” tests every 2 hours on the lines, with edge strength above 7 Newtons.','How are the edges banded, and how is the bond tested?',A+'home5/guide-tile.webp','Edge-banding detail'],
-    ['glue','The glue you never see','Different parts of your furniture need different bonding systems.','Heat and steam from the kitchen, water splashing on it while cleaning, and years of everyday use affect the quality of furniture.','Poor bonding can lead to laminate lifting, bubbling, or edges coming loose.','Henkel D3 adhesive for laminate pressing, and PUR hot-melt glue for machine edge-banding and specified lamination – ideal for high-temperature environments like kitchens, withstanding up to 80° C.','“What adhesive do you use for pressing, and what for edge-banding?”',A+'home5/guide-06.webp','Edge-banding detail'],
-    ['tool','Hardware and joints','Hinges, runners and dowels do the moving and the holding.','Doors and drawers open and close many times a day.','Materials and accessories are often not tested.','A drawer and shutter cycle test for the durability of runners and hinges, and a compression test for the strength of the board and the load-bearing capacity of the dowel.','How do you test hinges, runners and joints?',A+'home5/w7-6.webp','Joints and fittings'],
-    ['box','Double-carcass boxes','How a cabinet box is built decides how it carries weight and how it can be repaired.','Kitchen tops and loft units hold a lot of weight.','Many major players use a single-carcass system to reduce costs, which can compromise quality and the weight-bearing capacity of the kitchen top.','A double-carcass system on every project, so a single unit can be replaced easily without disturbing the other cabinets.','Is the carcass single or double, and can one unit be replaced on its own?',A+'home5/why-photo.webp','Cabinet construction'],
-    ['scratch','Scratches and finish','Surface finishes need to cope with daily wear.','Pots, bags, keys and cleaning all touch your surfaces.','Many vendors give no information on scratch-resistance testing.','A scratch-resistance test on acrylics, laminates and foils. Acrylic is passed through the flat lamination line with PUR hot-melt glue, with an ABS backer of the same thickness and density on the back of the board.','Do you test scratch resistance, and what backer is used on acrylic?',A+'home5/fan-lamination.webp','Surface finish'],
-    ['grid','Factory-made precision','Where your furniture is made decides how precise it is.','Fitting is smoother when parts are cut and finished to the millimetre.','Many vendors depend on facilities owned by others, and do most of the work on site, which disturbs the home and can compromise quality.','Our own manufacturing facility with CNC and flat-lamination machinery imported from Italy and Germany. Site carpentry is kept for fillers, end panels and visible panels.','Who makes my furniture, and where?',A+'home5/w7-2.webp','In our factory'],
-    ['bars','Strength and load','Furniture has to carry real loads for years.','Shelves, tops and legs are loaded every day.','Vendors often give no clarity on strength testing.','A vertical force test for the load-bearing capacity of a panel, and a leg-strength test to find the breaking point of the leg.','How do you test load capacity and leg strength?',A+'home/factory-cnc.jpg','Load testing'],
-    ['gap','The 18mm gap from the wall','Walls hold dampness, and cabinets should not touch it.','Damp walls are common, especially on outer walls and in wet areas.','Most industry practice leaves no gap, so the carcass touches the wall and exposes plywood to moisture, reducing durability.','An 18mm gap between the wall and the carcass keeps the core materials away from wall dampness, so the product lasts longer.','Is there a gap between my cabinets and the wall?',A+'home/installation.jpg','Installation'],
-    ['palette','Range of finishes','The finish is what you see and touch every day.','Texture and colour set the mood of every room.','A narrow range can limit your design.','Lamination, membrane, acrylic and PU paint, in a wide range of designs, colours and finishing options for every room in your home.','Which finishes can I choose from, and can I see samples?',A+'home5/w7-3.webp','Finish samples'],
-    ['home','Customized for your family','Factory-made does not have to mean standard-sized.','Every home and every family stores and lives differently.','Standard sizes can leave gaps and awkward corners.','Furniture is designed around your room dimensions, storage needs and chosen finishes, with the design and measurements confirmed before production.','Will it be designed around my room and my storage needs?',A+'home/kitchen-l-shaped.jpg','Made for your space'],
-    ['tag','Module-wise pricing','How you are quoted decides how clear the cost is.','Each space needs specific materials, hardware and accessories, and costs differ from module to module.','Most vendors quote a square-foot price, which offers no clarity on the cost of materials and accessories and can lead to higher prices during completion.','Module-wise pricing, so the quotation is as close as possible to the final cost.','Can you give me a module-wise quote?',A+'home5/w7-4.webp','Clear quotes'],
-    ['check','The final quality check','A project should be checked before it reaches your home.','Small faults are easier to fix at the factory than in your living room.','Without a defined check, faults can reach site.','Every project goes through our quality checks before handover, backed by our in-house testing lab and 10-year warranty.','What is checked before my project is handed over?',A+'home/materials.jpg','Quality checks']
+    ['50% 50%','The board behind the surface','The colour and finish are what you see. The core board underneath is what gives your furniture its strength.','Wardrobes are filled with clothes, kitchen cabinets carry vessels, and shutters are opened and closed every day.','The wrong board for the application can sag, lose screw grip or deform over time – leading to loose hinges and misaligned shutters.','BIS-certified BWP and HDHMR E0 core materials with zero-formaldehyde specification, selected according to the application. Boards are post-laminated on both sides for better balance and stability, with high screw-holding strength.','Which core board are you using here, and why is it right for this application?',A+'home5/guide/q01.webp','Core board',''],
+    ['50% 50%','Moisture, and the 72-hour boiling test','Kitchens and bathrooms face steam, spills and dampness.','The cabinet under your sink deals with leaks, wet vessel pile-ups, and monsoon-related issues for years.','Ordinary board swells, edges open, and screws loosen.','BWP boards undergo a 72-hour boiling-water resistance test. An 18 mm service gap keeps cabinetry off damp walls, and ensures longevity of the product. We also retain long-duration immersion samples, so that you can see how materials behave over time.','Is the board actually water-tested? And how is the cabinet protected from wall dampness?',A+'home5/guide/q02.webp','Water resistance',''],
+    ['50% 50%','Healthy indoor air','Some boards and adhesives can release small amounts of chemicals into indoor air.','A closed wardrobe is in a bedroom where your family spends eight hours every night.','Poorly specified materials in an enclosed space can add unwanted odour. More importantly, it could emit chemicals that might make the air toxic.','We specify E0 emission core materials for relevant applications – ensuring zero formaldehyde, and more safety for your family.','What formaldehyde-emission standard does this board meet?',A+'home5/guide/q03.webp','Everyday living',''],
+    ['50% 50%','Certified and independently tested','A certificate is an outside expert confirming a standard – not the seller’s word.','You hear claims of “premium” and “certified”.','A logo alone proves nothing until you know what it covers. You could be paying a substantial amount for a standard you never really got.','We use certified materials to applicable standards, keep the relevant test reports and certificates, and use independent validation where applicable. You’re welcome to see the materials, the tests and the factory.','What exactly is certified? Which material, which standard, and what was tested?',A+'home5/guide/q04.webp','Material checks',''],
+    ['60% 50%','Sealed edges','The edge is the strip around every shutter. It peels first.','Your hand brushes the wardrobe edge every day, and dampness settles on the edge by the sink.','Hand-pasted or EVA edges peel fast, show white lines, and let water into the board.','German REHAU edge bands, manufactured using IMA machines with PUR hot-melt glue, ensure unmatched water resistance and superior bonding strength. Peel strength is checked to ensure it surpasses 7 Newtons. ‘Peel Off’ tests are conducted every two hours on edge-banding lines.','Is the edge machine-banded with PUR, or manually pasted?',A+'home5/guide/q05.webp','Edge detail',''],
+    ['50% 50%','The glue you never see','Different parts of your furniture need different bonding systems.','Heat and steam from the kitchen, water splashing on it while cleaning, and years of everyday use affect the quality of furniture.','Poor bonding can lead to laminate lifting, bubbling, or edges coming loose.','Henkel D3 adhesive for laminate pressing, and PUR hot-melt glue, for machine edge-banding and specified lamination – ideal for high-temperature environments like kitchens, withstanding up to 80° C.','What adhesive do you use for pressing, and what for edge-banding?',A+'home5/guide/q06.webp','Edge-banding detail',''],
+    ['60% 45%','Hardware and joints','Hinges, runners and joints are the parts you use the most.','Children open the same drawer dozens of times a day, wardrobe doors are open and shut very often, and kitchen shutters get pulled multiple times while cooking.','Cheap hardware sags. Screw-only joints strip if a unit is reopened, and cannot be refixed.','Minifix connectors with dowels create accurate, repeatable joints and let units be dismantled and reassembled more safely than screws alone. Hinges and drawer systems are cycle-tested to defined usage and load specs, and to measure their strength and durability.','Is the hardware cycle-tested? Are units built with proper connectors, or only screws?',A+'home5/guide/q07.webp','Joints and fittings',''],
+    ['50% 50%','Strength and load','Shelves must be strong enough to carry real weight, day after day, without bending or cracking.','The shelf holds steel vessels, pressure cooker, and other heavy objects – all through the year.','Under-built shelves bow, brackets loosen and can drop.','Specified components are load-tested up to 50 kg, along with compression, vertical-force and leg-strength tests where applicable.','How much load can your shelves take? Are they tested properly?',A+'home5/guide/q08.webp','Assembly check',''],
+    ['50% 50%','Finish','The finish decides how new your interior keeps looking for years.','Heat, humidity, constant wiping, wet hands, rough handling, and accidental knocks truly test the endurance of every surface in your home.','Low-grade finishes shorten the lifespan of your materials.','High-quality membrane films. Multi-coat, robotically applied PU paints. High-thickness laminate and acrylic sheets. Every finish is built and tested to endure daily wear.','What grade of film is used for membrane, and what paint quality is used for PU? How many coats are applied, and is the process robotic or manual? What are the thickness and quality of laminate and acrylic sheets?',A+'home5/guide/q09.webp','Surface finish','These factors will determine the look and lifespan of your finish.'],
+    ['50% 50%','Factory-made precision','Machine-made parts fit far more accurately than pieces cut at your site.','You have rows of doors that are well-levelled and close perfectly. You open a wardrobe door fifty times a week, and yet it should line up and close the same way, every single time.','A few millimetres of error creates uneven gaps. On-site work could end up untidy. It can never match the clean precision of a factory finish achieved with advanced tools.','Our own 6,00,000 sq ft facility runs CNC machinery, German & Italian systems, iMos design-to-production software and QR-tracked components. We supervise the process ourselves, from start to finish, and nothing is outsourced. Your approved design becomes production data, so that every cut and drill repeats accurately.','Do you manufacture this in your own factory, or do you outsource it?',A+'home5/guide/q10.webp','In our factory',''],
+    ['50% 50%','Double-carcass boxes','Each cabinet is built as its own complete box.','Over time, a slow leak could damage just one cabinet unit.','A single-carcass, shared-wall system means you have to change the entire unit instead of just the one damaged cabinet unit, resulting in more effort and extra cost.','A Double Carcass System, in which each cabinet is an independent unit. One unit can be replaced without disturbing the rest. Properly finished back panels also protect the part of the cabinet that is hidden from your view.','Are these independent cabinet boxes? And how is the back of the unit finished and protected?',A+'home5/guide/q11.webp','Precision machining',''],
+    ['50% 50%','Range of finishes','The more options you have, the less you have to compromise.','You prefer a certain kind of finish, but you can’t find it in the showroom. Or, you may be concerned about maintaining it. So you pick something else, and let go of the look you actually wanted.','Having to choose from a limited range of finishes might leave you with a feeling of having compromised.','A wide range of finishes — laminate, acrylic, membrane, PU and other specified surfaces — that are sure to meet your expectations and match your tastes.','Do you offer multiple options for finishes, that match the look I want for my home?',A+'home5/guide/q12.webp','Installation',''],
+    ['50% 50%','Customized for your family','Same-size rooms suit different families very differently.','One home keeps big cookers and steel vessels in the kitchen. Another has a coffee corner and built-ins. One family fills a wardrobe with sarees and shawls. Another needs space for suits and shoes.','Standard layouts waste corners, leave shelves at the wrong heights, and clutter the entire space.','Designed around your vessels, appliances, storage habits, working heights, movement, and the people who use the space — planned module by module, not forced into a standard layout.','Will this be designed around how our family actually lives?',A+'home5/guide/q13.webp','Material samples',''],
+    ['50% 50%','Module-wise pricing','You should know exactly what you are paying for.','You get a lump-sum quote, sign off on it, and get to see the real breakdown only after the work starts.','You don’t know the cost of each material or fitting. So, when something is added midway, you will find it difficult to check if the price is fair.','Module-wise pricing – because each space requires specific materials, hardware, and accessories, and costs differ from module to module. With Homworks, you get complete transparency on what you are paying for.','Can I see what is included in each module, and not just the total price?',A+'home5/guide/q14.webp','Module by module',''],
+    ['50% 50%','The 234-point check','These checks will ensure that even small issues are spotted before they reach your home.','A drawer that rubs, a shutter that sticks, a loose handle…','If the manufacturer doesn’t check it, you will end up identifying it – but, by then, it would already be in your home.','234-point quality-control system — across material inward, material issue, manufacturing, pre-assembly, packing, installation and final handover.','Do you have a documented quality checklist, and can you show me what gets checked?',A+'home5/guide/q15.webp','Handover',''],
+    ['50% 50%','Delivered right, supported after','How it is packed, installed and supported is the finish you live with.','Boxes arrive on site, and a hinge needs a small tweak a year later.','Packing gets mixed up, fitting goes crooked, and no one answers when you call afterwards.','Room-wise QR-coded packing, checked at factory and again at site. Installed according to approved drawings, installation QC, handover, written warranty and after-sales support.','How do you track my materials, and who do I call after handover if something needs attention?',A+'home5/guide/q16.webp','Finish swatches','']
   ];
   var gGrid=$('#gGrid'),gPop=$('#gPop'),gWrap=$('#gWrap'),gBack=$('#gBack'),gCur=-1,gTimer=0,gCells=[];
   function mobileG(){return window.innerWidth<=980||(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&window.innerWidth<=1100)}
+  function gNo(i){return ('0'+(i+1)).slice(-2)}
   GD.forEach(function(g,i){
-    var n=('0'+(i+1)).slice(-2),b=document.createElement('button');
+    var b=document.createElement('button');
     b.type='button';b.className='g2c';b.setAttribute('aria-haspopup','dialog');
-    b.innerHTML='<div class="bg" style="background-image:url(\''+g[7]+'\')"></div><svg viewBox="0 0 24 24"><path d="'+IC[g[0]]+'"/></svg><span>'+n+'. '+esc(g[1])+'</span>';
+    b.innerHTML='<span class="g2c-ph"><img src="'+(i===5?g[7].replace('.webp','t.webp'):g[7])+'" alt="" loading="lazy" style="object-position:'+g[0]+'"></span><span class="g2c-tx"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></span><i class="g2c-no">'+gNo(i)+'</i>';
     gGrid.appendChild(b);gCells.push(b);
-    b.addEventListener('mouseenter',function(){if(!mobileG()){clearTimeout(gTimer);gTimer=setTimeout(function(){showG(i)},70)}});
+    b.addEventListener('mouseenter',function(){if(!mobileG()){clearTimeout(gTimer);gTimer=setTimeout(function(){showG(i)},90)}});
     b.addEventListener('focus',function(){if(!mobileG())showG(i)});
     b.addEventListener('click',function(){if(mobileG()&&gCur===i){hideG()}else showG(i)});
   });
   function showG(i){
-    var g=GD[i],n=('0'+(i+1)).slice(-2),cell=gCells[i];
+    var g=GD[i],cell=gCells[i];
     gCur=i;gCells.forEach(function(c,k){c.classList.toggle('on',k===i)});
     gPop.innerHTML='<button type="button" class="pop-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'+
-      '<div class="pop-t"><p class="pop-n">'+n+'</p><h3>'+esc(g[1])+'</h3><p>'+esc(g[2])+'</p>'+
-      '<h4>In daily life:</h4><p>'+esc(g[3])+'</p><h4>The risk:</h4><p>'+esc(g[4])+'</p><h4>The Homworks standard:</h4><p>'+esc(g[5])+'</p><h4>What to ask:</h4><p>'+(g[6].charAt(0)==='“'?esc(g[6]):'“'+esc(g[6])+'”')+'</p></div>'+
-      '<div class="pop-i"><img src="'+g[7]+'" alt=""><div class="cap">'+esc(g[8])+'</div></div>';
-    gPop.classList.toggle('tip',!mobileG());
-    gPop.hidden=false;gPop.setAttribute('role',mobileG()?'dialog':'tooltip');gPop.setAttribute('aria-label',g[1]);
+      '<div class="pop-i"><img src="'+g[7]+'" alt="" style="object-position:'+g[0]+'"><div class="cap">'+esc(g[8])+'</div></div>'+
+      '<div class="pop-t"><p class="pop-n">'+gNo(i)+'</p><h3>'+esc(g[1])+'</h3><p>'+esc(g[2])+'</p>'+
+      '<h4>In daily life:</h4><p>'+esc(g[3])+'</p><h4>The risk:</h4><p>'+esc(g[4])+'</p><h4>The Homworks standard:</h4><p>'+esc(g[5])+'</p><h4>What to ask:</h4><p>“'+esc(g[6])+'”</p>'+(g[9]?'<p>'+esc(g[9])+'</p>':'')+'</div>';
+    var tip=!mobileG();
+    gPop.classList.toggle('tip',tip);$('#guide').classList.toggle('tipping',tip);
+    gPop.style.width='';gPop.style.removeProperty('--p');
+    gPop.hidden=false;gPop.setAttribute('role',tip?'tooltip':'dialog');gPop.setAttribute('aria-label',g[1]);
     $('.pop-x',gPop).addEventListener('click',hideG);
-    if(mobileG()){gPop.style.left=gPop.style.top='';gBack.hidden=false;return}
+    if(!tip){gPop.style.left=gPop.style.top='';gPop.scrollTop=0;gBack.hidden=false;return}
     gBack.hidden=true;
-    var col=i%4,pw=gPop.offsetWidth,ph=gPop.offsetHeight,wh=gWrap.offsetHeight;
-    var left=col<2?cell.offsetLeft+cell.offsetWidth+8:cell.offsetLeft-pw-8;
+    /* the card sits inside the hovered column, a little below the row, and stays on screen */
+    var nav=$('#nav'),nb=nav?Math.max(0,nav.getBoundingClientRect().bottom):0,room=window.innerHeight-nb-16;
+    /* long cards: scale down first, then widen the text column until the card fits the screen */
+    if(gPop.offsetHeight>room)gPop.style.setProperty('--p',Math.max(.6,gPop.offsetWidth/897*room/gPop.offsetHeight)+'px');
+    for(var k=0;k<10&&gPop.offsetHeight>room&&gPop.offsetWidth+40<=gWrap.offsetWidth;k++)gPop.style.width=(gPop.offsetWidth+40)+'px';
+    var inset=cell.offsetWidth*75/744,pw=gPop.offsetWidth,ph=gPop.offsetHeight;
+    var left=i<8?cell.offsetLeft+inset:cell.offsetLeft+cell.offsetWidth-inset-pw;
     left=Math.max(0,Math.min(left,gWrap.offsetWidth-pw));
-    var top=Math.max(0,Math.min(cell.offsetTop+cell.offsetHeight/2-ph/2,wh-ph));
+    var wt=gWrap.getBoundingClientRect().top;
+    var top=cell.offsetTop+cell.offsetHeight*122/185;
+    top=Math.min(top,window.innerHeight-8-ph-wt);
+    top=Math.max(top,nb+8-wt);
     gPop.style.left=left+'px';gPop.style.top=top+'px';
   }
   function hideG(){clearTimeout(gTimer);gPop.hidden=true;gBack.hidden=true;gCells.forEach(function(c){c.classList.remove('on')});gCur=-1}
@@ -342,7 +339,34 @@
     var on=ltSw.getAttribute('aria-checked')!=='true';
     ltSw.setAttribute('aria-checked',on);$('.lt-t',ltSw).textContent=on?'Lights on':'Lights off';
     $('#niche').classList.toggle('off',!on);
+    $('#finLight').classList.toggle('off',!on);$('#kl').setAttribute('aria-disabled',!on);
   });
+  /* light colour temperature: four common lamp settings, previewed as a tint over the niche */
+  var LT=[['Extra Warm White','2700K'],['Warm White','3000K'],['Neutral White','4000K'],['Cool Daylight','6500K']];
+  var kl=$('#kl'),klTrack=$('.kl-track',kl),klCur=1,klDrag=false;
+  function setTemp(i){
+    klCur=Math.max(0,Math.min(3,i));
+    kl.style.setProperty('--p',klCur/3);$('#niche').setAttribute('data-temp',klCur);
+    $('#klName').textContent=LT[klCur][0];$('#klK').textContent=LT[klCur][1];
+    kl.setAttribute('aria-valuenow',klCur+1);kl.setAttribute('aria-valuetext',LT[klCur][0]+', '+LT[klCur][1]);
+  }
+  function lightsOn(){return ltSw.getAttribute('aria-checked')==='true'}
+  function tempAt(e){
+    var r=klTrack.getBoundingClientRect(),f=r.width>r.height?(e.clientX-r.left)/r.width:(e.clientY-r.top)/r.height;
+    setTemp(Math.round(Math.max(0,Math.min(1,f))*3));
+  }
+  kl.addEventListener('pointerdown',function(e){if(!lightsOn())return;klDrag=true;if(kl.setPointerCapture)kl.setPointerCapture(e.pointerId);tempAt(e)});
+  kl.addEventListener('pointermove',function(e){if(klDrag)tempAt(e)});
+  ['pointerup','pointercancel'].forEach(function(n){kl.addEventListener(n,function(){klDrag=false})});
+  kl.addEventListener('keydown',function(e){
+    if(!lightsOn())return;
+    var wide=klTrack.offsetWidth>klTrack.offsetHeight,k=e.key,to=null;
+    if(k===(wide?'ArrowRight':'ArrowDown')||k===(wide?'ArrowUp':'ArrowRight'))to=klCur+1;
+    else if(k===(wide?'ArrowLeft':'ArrowUp')||k===(wide?'ArrowDown':'ArrowLeft'))to=klCur-1;
+    else if(k==='Home')to=0;else if(k==='End')to=3;
+    if(to!==null){e.preventDefault();setTemp(to)}
+  });
+  setTemp(1);
   dots.forEach(function(d,i){d.addEventListener('click',function(){if(i!==front){var dr=i>front?1:-1;front=i;setFan(dr)}})});
   function stepFan(dr){front=(front+dr+4)%4;setFan(dr)}
   var nicheEl=$('#niche'),fx=null,fy=0;

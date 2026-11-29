@@ -160,7 +160,7 @@
       ['living-rooms.html','home/living-wall-panel.jpg','Wall panel','Exquisite panelling that ties the whole room together.'],
       ['tv-units.html','home/tv-floor-standing.jpg','TV unit · floor-standing','Low cabinets on a baseboard, for a contemporary look.'],
       ['tv-units.html','home/tv-wall-hung.jpg','TV unit · wall-hung','Floating cabinets that leave the floor clear; a plinth can be added.']]},
-    {h:'The kitchen of your dreams',p:'Beyond just a place to cook, a space where families gather. Pick from 6 layouts in 6 styles, shaped around people who use it.',pills:['Indian Classic','Contemporary','Indian Traditional','Minimalistic','Modern','English Classic'],link:['Explore modular kitchens','modular-kitchens.html'],cards:[
+    {h:'The kitchen of your dreams',p:'Once only a place to cook, the kitchen is now where families gather. Choose from six layouts in six styles, shaped around the people who use it.',pills:['Indian Classic','Contemporary','Indian Traditional','Minimalistic','Modern','English Classic'],link:['Explore modular kitchens','modular-kitchens.html'],cards:[
       ['kitchen-l-shaped.html','home/kitchen-l-shaped.jpg','L-shaped','A popular corner layout with an efficient work triangle and room for an island.',['#b4a9a0','#756d69','#534b46','#ce9f6c']],
       ['kitchen-u-shaped.html','home/kitchen-u-shaped.jpg','U-shaped','Three-sided cabinetry saves space and adds storage for shared cooking.',['#b59f8c','#6f6e6c','#73675f','#50422b']],
       ['kitchen-galley.html','home/kitchen-galley.jpg','Galley','Facing walls maximize storage and create an efficient work triangle in narrow spaces.',['#d4c9c3','#8b746c','#7f6c63','#9a5b3f']],
@@ -285,7 +285,7 @@
     var g=GD[i],cell=gCells[i];
     gCur=i;gCells.forEach(function(c,k){c.classList.toggle('on',k===i)});
     gPop.innerHTML='<button type="button" class="pop-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'+
-      '<div class="pop-i"><img src="'+g[7]+'" alt="" style="object-position:'+g[0]+'"><div class="cap">'+esc(g[8])+'</div></div>'+
+      '<div class="pop-i" style="background:url('+g[7]+') '+g[0]+'/cover"><img src="'+g[7].replace('.webp','-hd.webp')+'" alt="" style="object-position:'+g[0]+'"><div class="cap">'+esc(g[8])+'</div></div>'+
       '<div class="pop-t"><p class="pop-n">'+gNo(i)+'</p><h3>'+esc(g[1])+'</h3><p>'+esc(g[2])+'</p>'+
       '<h4>In daily life:</h4><p>'+esc(g[3])+'</p><h4>The risk:</h4><p>'+esc(g[4])+'</p><h4>The Homworks standard:</h4><p>'+esc(g[5])+'</p><h4>What to ask:</h4><p>“'+esc(g[6])+'”</p>'+(g[9]?'<p>'+esc(g[9])+'</p>':'')+'</div>';
     var tip=!mobileG();
@@ -435,6 +435,7 @@
 
   /* FAQ */
   $$('.qa button').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode,o=q.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
+  $$('.qa').forEach(function(q){q.classList.add('open');$('button',q).setAttribute('aria-expanded','true')});
 
   /* lead form (front-end only, as on the previous homepage) */
   var form=$('#leadForm');

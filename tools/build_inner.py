@@ -866,7 +866,7 @@ body += section(sh('Featured works', 'Homes that <em>work beautifully.</em>', 'E
                 '<div class="mos stagger">%s</div>' % ''.join('<figure class="mo rv"><div>%s</div><figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (img('assets/home5/%s.webp' % w[0], w[1] + ', ' + w[2]), e(w[1]), e(w[2])) for w in WORKS),
                 '', 'Featured works', 'Four Homworks homes in Bengaluru, Chennai and Hyderabad.')
 body += section(sh('Find your room', 'Start with the room <em>that matters most.</em>') + rail([
-    ('modular-kitchens.html', ST('kit-island'), 'A modular kitchen', 'Kitchen', 'Modular kitchens', P[2]['p']),
+    ('modular-kitchens.html', ST('kit-island'), 'A modular kitchen', 'Kitchen', 'Modular kitchens', 'Beyond just a place to cook, a space where families gather. Pick from 6 layouts in 6 styles, shaped around people who use it.'),
     ('living-rooms.html', ST('living-tv'), 'A living room TV wall', 'Living', 'Living rooms', P[1]['p']),
     ('bedrooms.html', ST('bed-1'), 'A bedroom', 'Bedroom', 'Bedrooms', P[3]['p']),
     ('wardrobes.html', ST('ward-2'), 'A walk-in wardrobe', 'Storage', 'Wardrobes', 'L-shaped corner wardrobes and walk-ins.'),

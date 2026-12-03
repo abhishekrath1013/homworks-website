@@ -714,12 +714,21 @@ em.ser{font-family:var(--serif);font-style:italic;font-weight:300;font-variation
 .niche.off .fl.oak.ready .oak-off{opacity:1}.niche.off .fl.oak.ready .oak-on{opacity:0}
 .niche-tint{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(home5/fin-panel-on.webp) center/100% 100% no-repeat;mask:url(home5/fin-panel-on.webp) center/100% 100% no-repeat;mix-blend-mode:soft-light;background:#ff8a1f;opacity:0;transition:opacity .5s,background-color .5s}
 .niche[data-temp="0"] .niche-tint{opacity:.42}
-.niche[data-temp="2"] .niche-tint{background:#6aa8ff;opacity:.4}
-.niche[data-temp="3"] .niche-tint{background:#3d8bff;opacity:.72}
-.niche[data-temp="2"] :is(.niche-img,.fl-win){filter:saturate(.74) brightness(1.02)}
-.niche[data-temp="3"] :is(.niche-img,.fl-win){filter:saturate(.52) brightness(1.04)}
-.niche.off .niche-tint{opacity:0}
-.niche.off :is(.niche-img,.fl-win){filter:none}
+/* 4000K and 6500K: only the light changes. The unlit photos carry the true colour of the plaster and the
+   sample; blended as "color" they keep the lit photo's brightness and take the amber out of it. */
+.niche-wb,.fl.oak .oak-wb{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;mix-blend-mode:color;opacity:0}
+.niche-wb{transition:opacity .5s}
+.fl.oak .oak-wb{clip-path:inset(0 11.1% .8% 12%)} /* the board only, so its side shadows are not drawn twice */
+.niche[data-temp="2"] :is(.niche-wb,.oak-wb){opacity:.86}
+.niche[data-temp="3"] :is(.niche-wb,.oak-wb){opacity:1}
+/* the beam itself: from the lamp down over the wall and the top of the sample */
+.niche-beam{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(home5/fin-panel-on.webp) center/100% 100% no-repeat;mask:url(home5/fin-panel-on.webp) center/100% 100% no-repeat;isolation:auto}
+.niche-beam::before,.niche-beam::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.niche-beam::before{background:radial-gradient(ellipse 24% 17% at 50% 39%,rgba(255,252,246,.17),rgba(255,252,246,0) 100%),radial-gradient(ellipse 5% 2.4% at 50% 7.6%,#fff 35%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 31% 40% at 50% 17%,rgba(255,253,248,.42),rgba(255,253,248,.2) 45%,rgba(255,253,248,0) 100%)}
+.niche-beam::after{background:radial-gradient(ellipse 26% 19% at 50% 39%,rgba(218,234,255,.3),rgba(218,234,255,0) 100%),radial-gradient(ellipse 5% 2.4% at 50% 7.6%,#eef5ff 35%,rgba(238,245,255,0) 100%),radial-gradient(ellipse 31% 42% at 50% 17%,rgba(222,236,255,.58),rgba(222,236,255,.26) 45%,rgba(222,236,255,0) 100%)}
+.niche[data-temp="2"] .niche-beam::before{opacity:1}
+.niche[data-temp="3"] .niche-beam::after{opacity:1}
+.niche.off .niche-tint,.niche.off .niche-wb,.niche.off .oak-wb,.niche.off .niche-beam::before,.niche.off .niche-beam::after{opacity:0}
 /* sample strip under the niche */
 .fin-rail{display:flex;align-items:center;gap:calc(var(--u)*8);align-self:stretch;margin-top:calc(var(--u)*30)}
 .fr-nav{flex:none;display:grid;place-items:center;width:max(28px,calc(var(--u)*36));aspect-ratio:1;padding:0;border:1px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(255,255,255,.4);color:#46433d;transition:background .25s}

@@ -88,9 +88,9 @@
   function layer(i){
     if(layers[i])return layers[i];
     var d=document.createElement('div');d.className='fl oak';d.setAttribute('data-i',i);
-    d.innerHTML='<img class="oak-on" alt="'+esc(F[i].n)+' finish, lit"><img class="oak-off" alt="'+esc(F[i].n)+' finish, unlit">';
+    d.innerHTML='<img class="oak-on" alt="'+esc(F[i].n)+' finish, lit"><img class="oak-off" alt="'+esc(F[i].n)+' finish, unlit"><img class="oak-wb" alt="">';
     watchOff(d);
-    d.firstChild.src=url(i,'on');d.lastChild.src=url(i,'off');
+    d.firstChild.src=url(i,'on');$('.oak-off',d).src=d.lastChild.src=url(i,'off');
     win.appendChild(d);layers[i]=d;return d;
   }
   var first=$('.fl',win);if(first){layers[0]=first;watchOff(first)}
@@ -158,8 +158,9 @@
       var head=i===0?'<h3 class="shr-h">Surface finishes</h3>':i===CORE?'<h3 class="shr-h">Textures</h3>':'';
       return head+'<button type="button" class="shr-c'+(f.pts?' shr-core':'')+'" data-i="'+i+'" data-g="'+esc(f.g)+'"'+(f.pts?'':' aria-label="View '+esc(f.n)+' up close"')+'>'+
         '<span class="niche shr-n"><img class="niche-img" src="assets/home5/fin-panel-on.webp" alt=""><img class="niche-img niche-off" src="assets/home5/fin-panel-off.webp" alt="">'+
-        '<span class="fl-win"><span class="fl oak act"><img class="oak-on" src="'+url(i,'on-sm')+'" alt="'+esc(f.n)+' finish" loading="lazy"><img class="oak-off" data-src="'+url(i,'off-sm')+'" alt=""></span></span>'+
-        '<i class="niche-tint" aria-hidden="true"></i></span>'+
+        '<img class="niche-wb" src="assets/home5/fin-panel-off.webp" alt="">'+
+        '<span class="fl-win"><span class="fl oak act"><img class="oak-on" src="'+url(i,'on-sm')+'" alt="'+esc(f.n)+' finish" loading="lazy"><img class="oak-off" data-src="'+url(i,'off-sm')+'" alt=""><img class="oak-wb" data-src="'+url(i,'off-sm')+'" alt="" loading="lazy"></span></span>'+
+        '<i class="niche-tint" aria-hidden="true"></i><i class="niche-beam" aria-hidden="true"></i></span>'+
         '<span class="shr-name">'+esc(f.n)+'</span>'+
         (f.pts?'<span class="shr-pts">'+f.pts.map(function(p){return '<span>'+esc(p[1])+'</span>'}).join('')+'</span>':'<span class="shr-g">'+esc(f.g)+'</span>')+'</button>';
     }).join('');
@@ -179,7 +180,7 @@
 
   /* ---- one set of lights for both views ---- */
   function paintLight(){
-    if(!lit)$$('img[data-src]',grid).forEach(function(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')});
+    if(!lit||temp>1)$$('img[data-src]',grid).forEach(function(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')});
     niches.forEach(function(n){n.classList.toggle('off',!lit);n.setAttribute('data-temp',temp)});
     [ltSw,srLt].forEach(function(b){b.setAttribute('aria-checked',lit);$('.lt-t',b).textContent=lit?'Lights on':'Lights off'});
     $('#finLight').classList.toggle('off',!lit);kl.setAttribute('aria-disabled',!lit);

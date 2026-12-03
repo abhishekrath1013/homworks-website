@@ -316,65 +316,6 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hideG()});
   document.addEventListener('click',function(e){if(gCur>-1&&!e.target.closest('#gWrap'))hideG()});
 
-  /* finishes fan */
-  var FIN=[
-    ['Lamination',[['check','Most common finish; withstands rough surfaces.'],['layers','Understated appearance lets the material take centre stage.'],['leaf','Creates a natural, seamless look.'],['home','Cohesive finish that complements interiors—from clean, contemporary spaces to warm, traditional settings.']]],
-    ['Membrane',[['check','A unique finish with a natural appeal.'],['home','At home in traditional and contemporary designs.'],['palette','Available in matte, gloss, wooden and many colours.']]],
-    ['Acrylic',[['layers','A glassy, almost mirror-like surface with a plush sheen.'],['leaf','Non-toxic.'],['palette','Available in a wide range of colours.']]],
-    ['PU paint',[['layers','A finish that elevates the space.'],['check','Protects the cabinets.'],['home','Lasts longer — sturdier and stronger.']]]
-  ];
-  var FI={check:'M12 3 5 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3ZM9 12l2 2 4-4',layers:IC.layers,leaf:'M5 19c0-8 5-14 15-14 0 9-5 15-13 14M5 19c3-5 6-8 10-10',home:'M4 11 12 4l8 7M6 10v9h12v-9M10 19v-5h4v5',palette:IC.palette};
-  var fInfo=$('#fanInfo'),dots=$$('#finDots button'),front=0;
-  function setFan(dir){
-    var f=FIN[front],layers=$$('.fl');
-    if(dir){var inc=layers[front];inc.style.transition='none';inc.classList.remove('act','prev','next');inc.classList.add(dir>0?'next':'prev');void inc.offsetWidth;inc.style.transition=''}
-    fInfo.classList.remove('swap');void fInfo.offsetWidth;fInfo.classList.add('swap');
-    fInfo.innerHTML='<h3>'+f[0]+'</h3><ul>'+f[1].map(function(b){return '<li><i><svg viewBox="0 0 24 24"><path d="'+FI[b[0]]+'"/></svg></i><span>'+esc(b[1])+'</span></li>'}).join('')+'</ul>';
-    layers.forEach(function(l,k){if(k===front){l.classList.remove('prev','next');l.classList.add('act')}else if(l.classList.contains('act')){l.classList.remove('act');l.classList.add(dir<0?'next':'prev')}});
-    dots.forEach(function(d,i){d.classList.toggle('on',i===front);d.setAttribute('aria-selected',i===front)});
-  }
-  var ltSw=$('#ltSw');
-  ltSw.addEventListener('click',function(e){
-    e.stopPropagation();
-    var on=ltSw.getAttribute('aria-checked')!=='true';
-    ltSw.setAttribute('aria-checked',on);$('.lt-t',ltSw).textContent=on?'Lights on':'Lights off';
-    $('#niche').classList.toggle('off',!on);
-    $('#finLight').classList.toggle('off',!on);$('#kl').setAttribute('aria-disabled',!on);
-  });
-  /* light colour temperature: four common lamp settings, previewed as a tint over the niche */
-  var LT=[['Extra Warm White','2700K'],['Warm White','3000K'],['Neutral White','4000K'],['Cool Daylight','6500K']];
-  var kl=$('#kl'),klTrack=$('.kl-track',kl),klCur=1,klDrag=false;
-  function setTemp(i){
-    klCur=Math.max(0,Math.min(3,i));
-    kl.style.setProperty('--p',klCur/3);$('#niche').setAttribute('data-temp',klCur);
-    $('#klName').textContent=LT[klCur][0];$('#klK').textContent=LT[klCur][1];
-    kl.setAttribute('aria-valuenow',klCur+1);kl.setAttribute('aria-valuetext',LT[klCur][0]+', '+LT[klCur][1]);
-  }
-  function lightsOn(){return ltSw.getAttribute('aria-checked')==='true'}
-  function tempAt(e){
-    var r=klTrack.getBoundingClientRect(),f=r.width>r.height?(e.clientX-r.left)/r.width:(e.clientY-r.top)/r.height;
-    setTemp(Math.round(Math.max(0,Math.min(1,f))*3));
-  }
-  kl.addEventListener('pointerdown',function(e){if(!lightsOn())return;klDrag=true;if(kl.setPointerCapture)kl.setPointerCapture(e.pointerId);tempAt(e)});
-  kl.addEventListener('pointermove',function(e){if(klDrag)tempAt(e)});
-  ['pointerup','pointercancel'].forEach(function(n){kl.addEventListener(n,function(){klDrag=false})});
-  kl.addEventListener('keydown',function(e){
-    if(!lightsOn())return;
-    var wide=klTrack.offsetWidth>klTrack.offsetHeight,k=e.key,to=null;
-    if(k===(wide?'ArrowRight':'ArrowDown')||k===(wide?'ArrowUp':'ArrowRight'))to=klCur+1;
-    else if(k===(wide?'ArrowLeft':'ArrowUp')||k===(wide?'ArrowDown':'ArrowLeft'))to=klCur-1;
-    else if(k==='Home')to=0;else if(k==='End')to=3;
-    if(to!==null){e.preventDefault();setTemp(to)}
-  });
-  setTemp(1);
-  dots.forEach(function(d,i){d.addEventListener('click',function(){if(i!==front){var dr=i>front?1:-1;front=i;setFan(dr)}})});
-  function stepFan(dr){front=(front+dr+4)%4;setFan(dr)}
-  var nicheEl=$('#niche'),fx=null,fy=0;
-  nicheEl.addEventListener('click',function(){stepFan(1)});
-  nicheEl.addEventListener('touchstart',function(e){fx=e.touches[0].clientX;fy=e.touches[0].clientY},{passive:true});
-  nicheEl.addEventListener('touchend',function(e){if(fx===null)return;var dx=e.changedTouches[0].clientX-fx,dy=e.changedTouches[0].clientY-fy;fx=null;if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.2){e.preventDefault();stepFan(dx<0?1:-1)}});
-  setFan(0);
-
   /* philosophy quote: words light up as you scroll */
   (function(){
     var q=$('.quote blockquote'),sec=$('.quote');if(!q)return;

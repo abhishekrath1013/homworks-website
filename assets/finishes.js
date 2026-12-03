@@ -1,13 +1,20 @@
-/* Homworks finishes: the 40 samples in the homepage niche and in the texture showroom.
-   Images live in assets/finishes/<slug>-{on,off}.webp (945x960), -sm (grid) and -th (thumbnail). */
+/* Homworks finishes: the four surface finishes and the 40 texture samples, in the homepage niche and the showroom.
+   Images live in assets/finishes/<slug>-{on,off}.webp (945x960), -sm (grid) and -th (thumbnail);
+   the four surface finishes keep their full-size boards in assets/home5/. */
 (function(){
   'use strict';
   var $=function(s,r){return (r||document).querySelector(s)};
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var sec=$('#finishes');if(!sec)return;
 
-  /* grouped the way they are shown; each entry: file slug, name, look */
+  /* grouped the way they are shown. The four surface finishes come first, with their brochure points:
+     file slug, name, -, full-size board, [icon, point]. Texture samples: file slug, name, look. */
   var GROUPS=[
+    ['Surface finishes',[
+      ['lamination','Lamination','','assets/home5/fin-oak',[['check','Most common finish; withstands rough surfaces.'],['layers','Understated appearance lets the material take centre stage.'],['leaf','Creates a natural, seamless look.'],['home','Cohesive finish that complements interiors—from clean, contemporary spaces to warm, traditional settings.']]],
+      ['membrane','Membrane','','assets/home5/fin-membrane',[['check','A unique finish with a natural appeal.'],['home','At home in traditional and contemporary designs.'],['palette','Available in matte, gloss, wooden and many colours.']]],
+      ['acrylic','Acrylic','','assets/home5/fin-acrylic',[['layers','A glassy, almost mirror-like surface with a plush sheen.'],['leaf','Non-toxic.'],['palette','Available in a wide range of colours.']]],
+      ['pu-paint','PU paint','','assets/home5/fin-pu',[['layers','A finish that elevates the space.'],['check','Protects the cabinets.'],['home','Lasts longer — sturdier and stronger.']]]]],
     ['Wood',[
       ['20-walnut-soft-corner','Walnut Soft Corner','Warm walnut grain on a flat panel with one wide rounded corner.'],
       ['21-mahogany-shaker-gloss','Mahogany Shaker Gloss','A high-shine, deep reddish-brown shaker front with a recessed centre panel.'],
@@ -57,20 +64,14 @@
       ['08-champagne-profile-smoked-glass','Champagne Profile Smoked Glass','Bronze-tinted glass in a slim champagne tone profile with a vertical handle edge.'],
       ['09-pearl-profile-smoked-glass','Pearl Profile Smoked Glass','Brown-grey tinted glass in a slim pearl-white profile with a vertical handle edge.']]]
   ];
-  /* the four surface finishes described in the brochure */
-  var TYPES=[
-    ['Lamination',['Most common finish; withstands rough surfaces.','Understated appearance lets the material take centre stage.','Creates a natural, seamless look.','Cohesive finish that complements interiors—from clean, contemporary spaces to warm, traditional settings.']],
-    ['Membrane',['A unique finish with a natural appeal.','At home in traditional and contemporary designs.','Available in matte, gloss, wooden and many colours.']],
-    ['Acrylic',['A glassy, almost mirror-like surface with a plush sheen.','Non-toxic.','Available in a wide range of colours.']],
-    ['PU paint',['A finish that elevates the space.','Protects the cabinets.','Lasts longer — sturdier and stronger.']]
-  ];
+  var ICON={check:'M12 3 5 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3ZM9 12l2 2 4-4',layers:'M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5',leaf:'M5 19c0-8 5-14 15-14 0 9-5 15-13 14M5 19c3-5 6-8 10-10',home:'M4 11 12 4l8 7M6 10v9h12v-9M10 19v-5h4v5',palette:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-5-4-11-8-11ZM8 11h.01M12 8h.01M16 11h.01'};
   var LT=[['Extra Warm White','2700K'],['Warm White','3000K'],['Neutral White','4000K'],['Cool Daylight','6500K']];
 
   var F=[];
-  GROUPS.forEach(function(g){g[1].forEach(function(f){F.push({s:f[0],n:f[1],d:f[2],g:g[0]})})});
-  var N=F.length,DIR='assets/finishes/';
+  GROUPS.forEach(function(g){g[1].forEach(function(f){F.push({s:f[0],n:f[1],d:f[2],g:g[0],full:f[3],pts:f[4]})})});
+  var N=F.length,CORE=GROUPS[0][1].length,DIR='assets/finishes/';
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-  function url(i,kind){return DIR+F[i].s+'-'+kind+'.webp'}
+  function url(i,kind){return (F[i].full&&(kind==='on'||kind==='off')?F[i].full:DIR+F[i].s)+'-'+kind+'.webp'}
 
   var niche=$('#niche'),win=$('#flWin'),info=$('#fanInfo'),rail=$('#finRail');
   var ltSw=$('#ltSw'),kl=$('#kl'),klTrack=$('.kl-track',kl);
@@ -98,7 +99,10 @@
   function paintInfo(){
     var f=F[cur];
     info.classList.remove('swap');void info.offsetWidth;info.classList.add('swap');
-    info.innerHTML='<p class="fin-grp"><b>'+esc(f.g)+'</b><span>'+(cur+1)+' / '+N+'</span></p><h3>'+esc(f.n)+'</h3><p class="fin-desc">'+esc(f.d)+'</p>';
+    info.classList.toggle('core',!!f.pts);
+    info.innerHTML='<p class="fin-grp"><b>'+esc(f.pts?'Surface finish':f.g)+'</b><span>'+(cur+1)+' / '+N+'</span></p><h3>'+esc(f.n)+'</h3>'+
+      (f.pts?'<ul>'+f.pts.map(function(p){return '<li><i><svg viewBox="0 0 24 24"><path d="'+ICON[p[0]]+'"/></svg></i><span>'+esc(p[1])+'</span></li>'}).join('')+'</ul>'
+        :'<p class="fin-desc">'+esc(f.d)+'</p>');
   }
   var thumbs=[];
   function paintRail(smooth){
@@ -125,6 +129,7 @@
 
   rail.innerHTML=F.map(function(f,i){return '<button type="button" data-i="'+i+'" aria-label="'+esc(f.n)+'" title="'+esc(f.n)+'"><img src="'+url(i,'th')+'" alt="" loading="lazy"></button>'}).join('');
   thumbs=$$('button',rail);
+  thumbs[CORE].classList.add('sep');
   thumbs.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
   rail.addEventListener('keydown',function(e){
     var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
@@ -150,11 +155,13 @@
   function build(){
     if(built)return;built=true;
     grid.innerHTML=F.map(function(f,i){
-      return '<button type="button" class="shr-c" data-i="'+i+'" data-g="'+esc(f.g)+'" aria-label="View '+esc(f.n)+' up close">'+
+      var head=i===0?'<h3 class="shr-h">Surface finishes</h3>':i===CORE?'<h3 class="shr-h">Textures</h3>':'';
+      return head+'<button type="button" class="shr-c'+(f.pts?' shr-core':'')+'" data-i="'+i+'" data-g="'+esc(f.g)+'"'+(f.pts?'':' aria-label="View '+esc(f.n)+' up close"')+'>'+
         '<span class="niche shr-n"><img class="niche-img" src="assets/home5/fin-panel-on.webp" alt=""><img class="niche-img niche-off" src="assets/home5/fin-panel-off.webp" alt="">'+
         '<span class="fl-win"><span class="fl oak act"><img class="oak-on" src="'+url(i,'on-sm')+'" alt="'+esc(f.n)+' finish" loading="lazy"><img class="oak-off" data-src="'+url(i,'off-sm')+'" alt=""></span></span>'+
         '<i class="niche-tint" aria-hidden="true"></i></span>'+
-        '<span class="shr-name">'+esc(f.n)+'</span><span class="shr-g">'+esc(f.g)+'</span></button>';
+        '<span class="shr-name">'+esc(f.n)+'</span>'+
+        (f.pts?'<span class="shr-pts">'+f.pts.map(function(p){return '<span>'+esc(p[1])+'</span>'}).join('')+'</span>':'<span class="shr-g">'+esc(f.g)+'</span>')+'</button>';
     }).join('');
     cells=$$('.shr-c',grid);
     cells.forEach(function(c,i){watchOff($('.fl',c));c.addEventListener('click',function(){pick(i)})});
@@ -164,9 +171,9 @@
       var g=b.getAttribute('data-g');
       $$('button',chips).forEach(function(x){x.setAttribute('aria-pressed',x===b)});
       cells.forEach(function(c){c.hidden=g!=='All'&&c.getAttribute('data-g')!==g});
+      $$('.shr-h',grid).forEach(function(h){h.hidden=g!=='All'});
       var bar=$('.shr-bar',sr);if(sr.scrollTop>bar.offsetTop)sr.scrollTop=bar.offsetTop;
     })});
-    $('#srTypes').innerHTML=TYPES.map(function(t){return '<article><h4>'+esc(t[0])+'</h4><ul>'+t[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></article>'}).join('');
     paintLight();
   }
 

@@ -167,13 +167,13 @@
       ['kitchen-one-wall.html','home/kitchen-straight.jpg','One-wall','Every workstation along a single wall – simple, unobstructed and ideal for a smaller villa or condo.',['#dbd1ca','#6b6661','#222120','#473e38']],
       ['kitchen-peninsular.html','home/kitchen-peninsular.jpg','Peninsular','A U-shape with a connected extension – extra counter, a breakfast corner and a defined open-plan space.',['#b3aca4','#353236','#3f4860','#8a837d']],
       ['kitchen-island.html','home/kitchen-island.jpg','Island','Any layout, plus a freestanding island for prep, socialising and appliances.',['#cfc2b8','#7a5e49','#342718','#b8824e']]]},
-    {h:'Cots crafted for comfort',p:'Made from quality materials, our cots are the foundation for your dreams – styled to suit your interior.',pills:['Cots','Headboards','Wardrobes',"Kids' rooms"],link:['Explore bedrooms','bedrooms.html'],cards:[
-      ['bedrooms.html','home/cot-hydraulic.jpg','Hydraulic cot','A modern, clinical finish for someone who likes a little gadgetry.'],
-      ['bedrooms.html','home/cot-storage.jpg','Cot with storage','A handy storage space built in underneath.'],
-      ['bedrooms.html','home/cot-fabric.jpg','Fabric headboard','Popular for the soft comfort that wood can’t give.'],
-      ['wardrobes.html','home/wardrobe-l-shaped.jpg','L-shaped wardrobe','For those who want to use every bedroom corner – often fitted with a sliding-door system, in a corner with good light.',['#dfdbd6','#9b8474','#826050','#91522f']],
-      ['wardrobes.html','home/wardrobe-walk-in.jpg','Walk-in wardrobe','The dream wardrobe and an epitome of luxury – best built inside an unused room, and lit like a showroom.',['#b8ad9a','#918a84','#804f31','#583522']],
-      ['bedrooms.html','home/kids-bunk.jpg','Bunk bed with steps','A bunk bed with a built-in staircase.']]}
+    {h:'Cots crafted for comfort',p:'Made from quality materials, our cots are the foundation for your dreams – styled to suit your interior.',pills:['Indian Classic','Contemporary','Indian Traditional','Minimalistic','Modern','English Classic'],link:['Explore bedrooms','bedrooms.html'],cards:[
+      ['bedrooms.html','home/bedroom-indian-classic.jpg','Indian Classic Style','Luxury and sophistication, with rich textured fabrics, intricate patterns and warm cream and beige tones.'],
+      ['bedrooms.html','home/bedroom-contemporary.jpg','Contemporary Style','A calm, contemporary look with clean lines, sleek surfaces and minimal aesthetics.'],
+      ['bedrooms.html','home/bedroom-indian-traditional.jpg','Indian Traditional Style','A celebration of colour, texture and pattern, with natural wood, stone and marble.'],
+      ['bedrooms.html','home/bedroom-minimalistic.jpg','Minimalistic Style','Simple and functional, with neutral colours, understated furniture and built-in storage.'],
+      ['bedrooms.html','home/bedroom-modern.jpg','Modern Style','Practical, open spaces using glass, metal and concrete, with large windows and natural light.'],
+      ['bedrooms.html','home/bedroom-english-classic.jpg','English Classic Style','Sophisticated and timeless, with light, airy colours, cream and beige furniture and solid wood.']]}
   ];
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
   var kitIn=$('.kit-in'),kt=$('#ktrack'),kp=$('#kprev'),kn=$('#knext'),kcards=[],ki=0;

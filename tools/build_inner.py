@@ -934,7 +934,7 @@ def page_html(slug_, p):
 %s<script src="assets/inner.js?v=r6"></script>%s
 </body>
 </html>
-''' % (e(p['title']), e(p['desc']), url, e(p['title']), e(p['desc']), url, SITE, p['og'], '<link rel="stylesheet" href="assets/%s.css?v=u2">' % p['ext'] if p['ext'] else '', '\n  '.join(ld(x) for x in lds), header_html(p['active'] if p['active'] in ('interiors.html', 'projects.html', 'locations.html', 'about-us.html', 'contact.html') else ''), p['body'], footer_html(), '<script src="assets/%s.js?v=r1"></script>\n' % p['pre'] if p['pre'] else '', '<script src="assets/%s.js?v=u1"></script>' % p['ext'] if p['ext'] else '')
+''' % (e(p['title']), e(p['desc']), url, e(p['title']), e(p['desc']), url, SITE, p['og'], '<link rel="stylesheet" href="assets/%s.css?v=u2">' % p['ext'] if p['ext'] else '', '\n  '.join(ld(x) for x in lds), header_html(p['active'] if p['active'] in ('interiors.html', 'projects.html', 'locations.html', 'about-us.html', 'contact.html') else ''), p['body'], footer_html(), '<script src="assets/%s.js?v=r2"></script>\n' % p['pre'] if p['pre'] else '', '<script src="assets/%s.js?v=u1"></script>' % p['ext'] if p['ext'] else '')
 
 
 FORWARD = '''<!doctype html>

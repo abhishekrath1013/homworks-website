@@ -53,7 +53,7 @@
   GD.forEach(function(g,i){
     var b=document.createElement('button');
     b.type='button';b.className='g2c';b.setAttribute('aria-haspopup','dialog');
-    b.innerHTML='<span class="g2c-ph"><img src="'+(i===5?g[7].replace('.webp','t.webp'):g[7])+'" alt="" loading="lazy" style="object-position:'+g[0]+'"></span><span class="g2c-tx"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></span><i class="g2c-no">'+gNo(i)+'</i>';
+    b.innerHTML='<span class="g2c-ph"><img src="'+g[7]+'" alt="" loading="lazy" style="object-position:'+g[0]+'"></span><span class="g2c-tx"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></span><i class="g2c-no">'+gNo(i)+'</i>';
     gGrid.appendChild(b);gCells.push(b);
     b.addEventListener('mouseenter',function(){if(!mobileG()&&!faded(b)){clearTimeout(gTimer);gTimer=setTimeout(function(){showG(i)},90)}});
     b.addEventListener('focus',function(){

@@ -9,7 +9,9 @@ import json, os, re, html, urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, 'tools', 'data.json'), encoding='utf-8'))
 SITE = 'https://homworks.com'          # canonical base; change here if the live domain differs
-PHONE, PHONE_TEL, EMAIL = '1800 833 4500', '18008334500', 'enquiry@homworks.com'
+PHONE, PHONE_TEL, EMAIL = '1800 121 3110', '18001213110', 'enquiry@homworks.com'
+SHOW_CONTACT = False   # the Contact page is being reworked: while False it only forwards to the homepage form
+CONTACT = 'contact.html' if SHOW_CONTACT else 'index.html#contact'
 FOOT30 = '* Guarantee excludes client-side delays, design changes, site readiness. +10 days for North East India and out-of-inventory finishes.'
 e = lambda t: html.escape(t, quote=True)
 ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -17,21 +19,25 @@ ST = lambda n: 'assets/stock/%s.webp' % n
 
 KL = D['KL']; CITIES = D['CITIES']; GD = D['GD']; P = D['P']; FIN = D['FIN']
 KSTOCK = {'l-shaped': 'kit-l', 'u-shaped': 'kit-u', 'galley': 'kit-galley', 'one-wall': 'kit-one', 'peninsular': 'kit-pen', 'island': 'kit-island'}
-STREET = {'coimbatore': ('538/2, Airport Service Rd, Peelamedu, Alagu Nagar, Civil Aerodrome Post', 'Coimbatore', 'Tamil Nadu', '641014'),
-          'chennai': ('Plot No: 492, 200 Feet Radial Road, Indirajit Avenue, Kovilambakkam', 'Chennai', 'Tamil Nadu', '600117'),
-          'bangalore': ('#37/5 (New Pid No.6), 13th Cross, 30th Main, Banashankari 2nd Stage', 'Bengaluru', 'Karnataka', '560070'),
-          'erode': ('108/1, Perundurai Road, Near Ambal Autos, Kumalan Kuttai', 'Erode', 'Tamil Nadu', '638011'),
-          'hyderabad': ('ABC Spacery, Opp. Mayfair Convention Center, Shamshabad', 'Hyderabad', 'Telangana', '501218'),
-          'guwahati': ('R K Metals, NH37, Opp. Nidhi Bhavan, Lalmati, Near AEE Tower', 'Guwahati', 'Assam', '781029')}
-CITY_BLURB = {
-    'coimbatore': 'Corporate office and home of the Homworks factory, where every module starts its journey.',
-    'chennai': 'The Kovilambakkam centre, serving homes across Chennai.',
-    'bangalore': 'The Banashankari centre, serving homes across Bengaluru.',
-    'erode': 'The Perundurai Road centre, serving homes in and around Erode.',
-    'hyderabad': 'The Shamshabad centre, serving homes across Hyderabad.',
-    'guwahati': 'The Lalmati centre, serving homes in Guwahati and the North East.'}
-LM = {'coimbatore': ('lm-coimbatore', 'Adiyogi, Coimbatore'), 'chennai': ('lm-chennai', 'Chennai Lighthouse, Marina Beach'), 'bangalore': ('lm-bangalore', 'Vidhana Soudha, Bengaluru'),
-      'erode': ('lm-erode', 'Temple gopuram, Tamil Nadu'), 'hyderabad': ('lm-hyderabad', 'Charminar, Hyderabad'), 'guwahati': ('lm-guwahati', 'The Brahmaputra, Guwahati')}
+# every location, as listed on the live Homworks lander. (anchor, city, area, address, street, locality, state, pin, phone, image, image description, short line)
+LOCS = [
+    ('coimbatore', 'Coimbatore', 'Head Office', '538/2, Airport Service Rd, Peelamedu, Alagu Nagar, Civil Aerodrome Post, Coimbatore - 641014',
+     '538/2, Airport Service Rd, Peelamedu, Alagu Nagar, Civil Aerodrome Post', 'Coimbatore', 'Tamil Nadu', '641014', '+91 89258 11898', 'lm-coimbatore-bw', 'Adiyogi, Coimbatore', 'Peelamedu'),
+    ('coimbatore-experience-centre', 'Coimbatore', 'House of Prominance Experience Centre', 'Avinashi Road, Opp. KMCH Hospital, Coimbatore - 641014',
+     'Avinashi Road, Opp. KMCH Hospital', 'Coimbatore', 'Tamil Nadu', '641014', '', 'lm-coimbatore-2-bw', 'Adiyogi in profile, Coimbatore', 'Avinashi Road'),
+    ('chennai', 'Chennai', 'Kovilambakkam', 'Plot No. 492, 200 Feet Radial Road, Indirajit Avenue, Kovilambakkam, Chennai - 600 117',
+     'Plot No. 492, 200 Feet Radial Road, Indirajit Avenue, Kovilambakkam', 'Chennai', 'Tamil Nadu', '600117', '', 'lm-chennai-bw', 'Indo-Saracenic domes, Chennai', '200 Feet Radial Road'),
+    ('chennai-anna-nagar', 'Chennai', 'Anna Nagar', 'No. 266, Green Tower, 2nd & 3rd Floor, AD-71, 4th Avenue, AD Block, Anna Nagar, Chennai - 600040',
+     'No. 266, Green Tower, 2nd & 3rd Floor, AD-71, 4th Avenue, AD Block, Anna Nagar', 'Chennai', 'Tamil Nadu', '600040', '', 'lm-chennai-2-bw', 'Victoria Public Hall tower, Chennai', '4th Avenue, AD Block'),
+    ('bangalore', 'Bengaluru', 'Banashankari', '3775 (New PID No. 6), 13th Cross, 30th Main, Banashankari 2nd Stage, Bengaluru - 560070',
+     '3775 (New PID No. 6), 13th Cross, 30th Main, Banashankari 2nd Stage', 'Bengaluru', 'Karnataka', '560070', '', 'lm-bangalore-bw', 'Vidhana Soudha, Bengaluru', '30th Main, 2nd Stage'),
+    ('hyderabad', 'Hyderabad', 'Shamshabad', 'ABC Spacerry, Opp. Mayfair Convention Center, Shamshabad, Hyderabad, Telangana - 501218',
+     'ABC Spacerry, Opp. Mayfair Convention Center, Shamshabad', 'Hyderabad', 'Telangana', '501218', '', 'lm-hyderabad-bw', 'Charminar, Hyderabad', 'Opp. Mayfair Convention Center'),
+    ('erode', 'Erode', 'Perundurai Road', '108/1, Perundurai Road, Near Ambal Autos, Kumalan Kuttai, Erode - 638 011',
+     '108/1, Perundurai Road, Near Ambal Autos, Kumalan Kuttai', 'Erode', 'Tamil Nadu', '638011', '', 'lm-erode-bw', 'Temple gopuram, Tamil Nadu', 'Kumalan Kuttai'),
+    ('guwahati', 'Guwahati', 'Lalmati', 'R K Metals, NH37, Opp. Nidhi Bhavan, Lalmati Near ADEE Tower, Guwahati, Assam - 781029',
+     'R K Metals, NH37, Opp. Nidhi Bhavan, Lalmati Near ADEE Tower', 'Guwahati', 'Assam', '781029', '', 'lm-guwahati-bw', 'Kamakhya Temple, Guwahati', 'NH37, Lalmati'),
+]
 CITY_IMG = ['kit-white', 'kit-l', 'kit-island', 'bed-1', 'living-2', 'kit-modern']
 BUILT = set()
 
@@ -52,7 +58,7 @@ NAV = [
                            ('Customer Stories', 'Reviews, in homeowners’ own words', 'customer-stories.html', 'soon')])],
      ('See it built', 'Find a home like yours.', 'Browse the homes we have crafted from the ground up.', 'projects.html', 'Open the gallery')),
 ]
-TOP = [('Location', 'locations.html'), ('About us', 'about-us.html'), ('Blogs', 'blog.html', 'soon'), ('Contact', 'contact.html')]
+TOP = [('Location', 'locations.html'), ('About us', 'about-us.html'), ('Blogs', 'blog.html', 'soon')] + ([('Contact', 'contact.html')] if SHOW_CONTACT else [])
 
 
 def lk(u, extra=''):
@@ -84,7 +90,7 @@ def nav_html(active='', home=False):
             continue
         out.append('<div class="ni"><a class="ni-a" %s>%s</a></div>' % (lk(t[1], cur(t[1])), t[0]))
     nav = '<nav class="nav-links" aria-label="Primary">\n    ' + '\n    '.join(out) + '\n  </nav>'
-    cta = '#contact' if home else 'contact.html'
+    cta = '#contact' if home else CONTACT
     chev = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'
     groups = ''
     for label, href, cols, feat in NAV:
@@ -144,7 +150,7 @@ def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensu
 ORG = {'@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': SITE + '/#org', 'name': 'Homworks', 'legalName': 'Stylcove Modulars Pvt Ltd',
        'url': SITE + '/', 'logo': SITE + '/assets/homworks-logo.png', 'image': SITE + '/assets/home5/hero-after.webp', 'telephone': PHONE, 'email': EMAIL,
        'description': 'Homworks designs, manufactures and installs home interiors in its own Coimbatore factory, with a 30-day delivery promise and a 10-year warranty.',
-       'areaServed': [c['name'] for c in CITIES], 'address': {'@type': 'PostalAddress', 'streetAddress': STREET['coimbatore'][0], 'addressLocality': 'Coimbatore', 'addressRegion': 'Tamil Nadu', 'postalCode': '641014', 'addressCountry': 'IN'}}
+       'areaServed': [c['name'] for c in CITIES], 'address': {'@type': 'PostalAddress', 'streetAddress': LOCS[0][4], 'addressLocality': 'Coimbatore', 'addressRegion': 'Tamil Nadu', 'postalCode': '641014', 'addressCountry': 'IN'}}
 
 
 def crumbs_ld(items):
@@ -163,16 +169,6 @@ CUR = []   # sections of the page being built, for the recap
 def slug(t): return re.sub(r'[^a-z0-9]+', '-', re.sub(r'<[^>]+>', '', t).lower()).strip('-')
 
 
-def cnum(s):
-    """Wrap the first number in a fact so it counts up from 0 on scroll."""
-    s = s.strip()
-    m = re.match(r'^(\D*?)(\d[\d,]*)(.*)$', s)
-    if not m or s.startswith(('Day', 'E0', '1800')) or re.match(r'^\D*\d+ \(', s):
-        return e(s)
-    pre, num, suf = m.groups()
-    return '%s<span class="cnt" data-to="%s"%s>%s</span>%s' % (e(pre), num.replace(',', ''), ' data-c="1"' if ',' in num else '', num, e(suf))
-
-
 def img(src, alt, eager=False, cls='', par=False):
     return '<img src="%s" alt="%s"%s%s %s>' % (src, e(alt), ' class="%s"' % cls if cls else '', ' data-par' if par else '', 'fetchpriority="high"' if eager else 'loading="lazy"')
 
@@ -186,38 +182,33 @@ def btns(ctas, extra=''):
     return '<div class="btns%s">' % extra + ''.join('<a class="btn %s" href="%s">%s%s</a>' % (k, u, e(l), ARROW if k in ('solid', 'pink') else '') for l, u, k in ctas) + '</div>'
 
 
-def facts_ul(facts, cls='facts'):
-    return '<ul class="%s">' % cls + ''.join('<li><b>%s</b><span>%s</span></li>' % (cnum(x), e(y)) for x, y in facts) + '</ul>' if facts else ''
-
-
 # ------------------------------------------------------------------ heroes (four different openings)
-def hero_split(crumbs, eyebrow, h1, lede, ctas, facts, image, alt, pill=None, glass=None, rev=False):
+def hero_split(crumbs, eyebrow, h1, lede, ctas, image, alt, pill=None, glass=None, rev=False):
     CUR.clear()
     g = ''
     if glass:
         g = '<div class="glass"><h4>%s</h4><ul>%s</ul></div>' % (e(glass[0]), ''.join('<li>%s</li>' % e(x) for x in glass[1]))
     p = '<span class="pill"><i></i><span>%s</span></span>' % e(pill) if pill else ''
     return '''<section class="ph2%s"><div class="wrap ph2-in">
-  <div class="rv">%s<p class="eyebrow">%s</p><h1>%s</h1><p class="lede">%s</p>%s%s</div>
+  <div class="rv">%s<p class="eyebrow">%s</p><h1>%s</h1><p class="lede">%s</p>%s</div>
   <div class="ph2-img rv d1"><figure>%s</figure>%s%s</div>
-</div></section>''' % (' rev' if rev else '', crumb(crumbs), e(eyebrow), h1, e(lede), btns(ctas), facts_ul(facts), img(image, alt, True), p, g)
+</div></section>''' % (' rev' if rev else '', crumb(crumbs), e(eyebrow), h1, e(lede), btns(ctas), img(image, alt, True), p, g)
 
 
-def hero_full(crumbs, eyebrow, h1, lede, ctas, facts, image, alt, dark=False):
+def hero_full(crumbs, eyebrow, h1, lede, ctas, image, alt, dark=False):
     CUR.clear()
     return '''<section class="hf%s"><div class="hf-bg">%s</div><div class="hf-shade"></div>
-  <div class="wrap hf-in"><div class="hf-t">%s<p class="eyebrow">%s</p><h1>%s</h1><p class="lede">%s</p>%s</div></div>
-  <div class="wrap hf-fw">%s</div></section>''' % (' dark' if dark else '', img(image, alt, True, par=True), crumb(crumbs, True), e(eyebrow), h1, e(lede), btns(ctas), facts_ul(facts, 'hf-facts'))
+  <div class="wrap hf-in"><div class="hf-t">%s<p class="eyebrow">%s</p><h1>%s</h1><p class="lede">%s</p>%s</div></div></section>''' % (' dark' if dark else '', img(image, alt, True, par=True), crumb(crumbs, True), e(eyebrow), h1, e(lede), btns(ctas))
 
 
-def hero_collage(crumbs, eyebrow, h1, lede, ctas, facts, imgs, pill=None):
+def hero_collage(crumbs, eyebrow, h1, lede, ctas, imgs, pill=None):
     CUR.clear()
     a, b, c = imgs
     p = '<span class="pill"><i></i><span>%s</span></span>' % e(pill) if pill else ''
     return '''<section class="ph2 hco"><div class="wrap ph2-in">
-  <div class="rv">%s<p class="eyebrow">%s</p><h1>%s</h1><p class="lede">%s</p>%s%s</div>
+  <div class="rv">%s<p class="eyebrow">%s</p><h1>%s</h1><p class="lede">%s</p>%s</div>
   <div class="hco-g rv d1"><figure class="a">%s</figure><figure class="b">%s</figure><figure class="c">%s</figure>%s</div>
-</div></section>''' % (crumb(crumbs), e(eyebrow), h1, e(lede), btns(ctas), facts_ul(facts), img(a[0], a[1], True), img(b[0], b[1], True), img(c[0], c[1], True), p)
+</div></section>''' % (crumb(crumbs), e(eyebrow), h1, e(lede), btns(ctas), img(a[0], a[1], True), img(b[0], b[1], True), img(c[0], c[1], True), p)
 
 
 def hero_type(crumbs, eyebrow, h1, lede, ctas, extra='', strip=None, dark=False):
@@ -306,8 +297,6 @@ def bento(tiles):
         k = t[0]
         if k == 'img':
             out += '<figure class="bt bt-i %s rv-clip">%s<figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (t[5], img(t[1], t[2]), e(t[3]), e(t[4]))
-        elif k == 'stat':
-            out += '<div class="bt bt-s %s rv"><b>%s</b><span>%s</span></div>' % (t[3], cnum(t[1]), e(t[2]))
         else:
             out += '<div class="bt bt-t %s rv"><span class="no">%s</span><h3>%s</h3><p>%s</p></div>' % (t[4], e(t[1]), e(t[2]), e(t[3]))
     return '<div class="bento">%s</div>' % out
@@ -328,10 +317,6 @@ def tlv(items):
     return '<ol class="tlv">%s</ol>' % li
 
 
-def statband(items, cls=''):
-    return '<section class="band %s"><div class="wrap"><ul>%s</ul></div></section>' % (cls, ''.join('<li class="rv"><b>%s</b><span>%s</span></li>' % (cnum(a), e(b)) for a, b in items))
-
-
 def pxb(src, alt, h, sub=''):
     return '<section class="pxb">%s<div class="pxb-s"></div><div class="wrap rv"><h2>%s</h2>%s</div></section>' % (img(src, alt, par=True), h, '<p>%s</p>' % e(sub) if sub else '')
 
@@ -341,16 +326,16 @@ def compare(items):
     return '<div class="cmp"><div class="cmp-h"><span>The check</span><span>What can go wrong</span><span>The Homworks standard</span></div>%s</div>' % r
 
 
-def citytiles(cities):
+def citytiles():
     out = []
-    for i, c in enumerate(cities):
-        maps = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(c['address'])
-        out.append('<a class="ct c%d rv" id="%s" href="%s" target="_blank" rel="noopener" aria-label="Open the Homworks %s centre in Google Maps">%s'
+    for i, (anchor, city, area, address, street, loc, reg, pin, phone, pic, alt, short) in enumerate(LOCS):
+        tel = '<span><b>Phone</b>%s</span>' % e(phone) if phone else ''
+        out.append('<a class="ct c%d rv" id="%s" href="%s" aria-label="%s">%s'
                    '<span class="ct-base"><span class="ct-t">%s</span><span class="ct-n">%s</span><span class="ct-a">%s</span></span>'
-                   '<span class="ct-over"><span class="ct-t">%s</span><span class="ct-n2">%s</span><span class="ct-d"><span><b>Address</b>%s</span><span><b>Phone</b>%s</span><span><b>Email</b>%s</span><span class="ct-go">Open in Google Maps →</span></span></span><i>%s</i></a>' % (
-            i % 4, c['slug'], maps, e(c['name']), img(ST(LM[c['slug']][0]), LM[c['slug']][1], cls='ct-bg'), e(c['tag']), e(c['name']), e(c['addrShort']),
-            e(c['tag']), e(c['name']), e(c['address']), PHONE, EMAIL, ARROW))
-    return '<div class="cts stagger">%s</div>' % ''.join(out)
+                   '<span class="ct-over"><span class="ct-t">%s</span><span class="ct-n2">%s</span><span class="ct-d"><span><b>Address</b>%s</span>%s<span class="ct-go">Book a free consultation →</span></span></span><i>%s</i></a>' % (
+            i % 4, anchor, CONTACT, e('Book a free consultation: Homworks %s, %s. %s%s' % (city, area, address, '. Phone ' + phone if phone else '')),
+            img(ST(pic), alt, cls='ct-bg'), e(area), e(city), e(short), e(area), e(city), e(address), tel, ARROW))
+    return '<div class="cts c4 stagger">%s</div>' % ''.join(out)
 
 
 def steps3():
@@ -408,8 +393,8 @@ PAGES = {}
 HOME = ('Home', 'index.html')
 
 
-def add(slug_, title, desc, body, active='', faq=None, extra_ld=None, crumbs=None, og='assets/stock/kit-warm.webp', typ='WebPage', ext=None):
-    PAGES[slug_] = dict(title=title, desc=desc, body=body, active=active, faq=faq, extra=extra_ld or [], crumbs=crumbs or [], og=og, typ=typ, ext=ext)
+def add(slug_, title, desc, body, active='', faq=None, extra_ld=None, crumbs=None, og='assets/stock/kit-warm.webp', typ='WebPage', ext=None, pre=None):
+    PAGES[slug_] = dict(title=title, desc=desc, body=body, active=active, faq=faq, extra=extra_ld or [], crumbs=crumbs or [], og=og, typ=typ, ext=ext, pre=pre)
     BUILT.add(slug_ + '.html')
 
 
@@ -421,7 +406,6 @@ UNITS = [('Console unit', P[1]['cards'][0][3], 'entry-1', 'A console unit by Hom
 body = hero_split([HOME, ('Interiors', None)], 'Interiors', 'When rooms <em>become masterpieces…</em>',
                   'Kitchens, bedrooms, wardrobes, living rooms, kids’ rooms - we turn blueprints into beautiful spaces.',
                   [('Book a FREE consultation', 'contact.html', 'solid'), ('See how it works', 'how-it-works.html', 'line')],
-                  [('30', 'days from design sign-off*'), ('10 years', 'warranty'), ('6', 'kitchen layouts')],
                   ST('kit-warm'), 'A warm wooden island kitchen', pill='Every room, one team',
                   glass=('One team, start to handover', ['Design and 3D plan', 'Made in our own factory', 'Fitted by our installation team']))
 body += answer('What Homworks designs', 'Homworks designs, manufactures and installs full home interiors, modular kitchens, living room units, bedrooms, cots and wardrobes.',
@@ -463,7 +447,7 @@ FH_FAQ = [('How long will it take to complete my home interiors?', 'We aim to co
 body = hero_full([HOME, ('Interiors', 'interiors.html'), ('Full Home Interiors', None)], 'Full home interiors', 'Your entire home, <em>designed your way.</em>',
                  'From kitchens to bedrooms and living rooms, we design, make and install everything your home needs.',
                  [('Book a FREE Consultation', 'contact.html', 'pink'), ('Explore Our Process', '#our-process', 'line')],
-                 [('One team', 'from design to handover'), ('30', 'working days from design sign-off*'), ('10 years', 'warranty'), ('15', 'simple steps')], ST('living-2'), 'A finished living and dining room')
+                 ST('living-2'), 'A finished living and dining room')
 body += section(split(ST('living-tv'), 'A living room with a partition and TV wall', 'Full home interiors', 'Everything your home needs, <em>under one roof.</em>',
                       ['Getting your home interiors done doesn’t have to be complicated. At Homworks, we take care of everything, from design and manufacturing to installation.',
                        'Every room is planned together, manufactured and installed by one team. Approve your design and quotation, and we’ll work towards completing your interiors in 30 working days*.'],
@@ -513,8 +497,7 @@ MK_FAQ = [('Are Homworks kitchens made to handle heat and moisture?', 'Yes! We u
 body = hero_collage([HOME, ('Interiors', 'interiors.html'), ('Modular Kitchens', None)], 'Modular kitchens', 'The kitchen <em>of your dreams.</em>',
                     'A kitchen made around your space, style and everyday needs. Choose from 6 layouts and 6 styles to create the kitchen you love.',
                     [('Call for a FREE Design', 'contact.html', 'solid'), ('Explore the 6 Layouts', '#layouts', 'line')],
-                    [('6', 'kitchen layouts'), ('6', 'design styles'), ('10 years', 'warranty')],
-                    [(ST('kit-island'), 'An island modular kitchen'), (ST('kit-l'), 'An L-shaped modular kitchen'), (ST('cook-2'), 'A woman making flatbread in a modern kitchen')], pill='6 layouts · 6 styles')
+                    [(ST('kit-island'), 'An island modular kitchen'), (ST('kit-l'), 'An L-shaped modular kitchen'), (ST('cook-2'), 'A woman making flatbread in a modern kitchen')])
 body += answer('Modular kitchens at Homworks', 'Every home has a different kitchen. At Homworks, we design kitchens around your space, cooking habits and storage needs.',
                'Choose from 6 layouts and 6 styles, made using quality materials and designed for everyday use.',
                'Designed around your kitchen. Made for everyday cooking.')
@@ -544,13 +527,13 @@ for l in KL:
            ('What are the benefits of %s %s kitchen?' % (art, l['name']), ' '.join('%s. %s' % (p['t'], p['b']) for p in l['pros'])), FAQ['board'], FAQ['time']]
     body = hero_full([HOME, ('Interiors', 'interiors.html'), ('Modular Kitchens', 'modular-kitchens.html'), (l['name'], None)], 'Modular kitchens / ' + l['name'], h1, l['blurb'],
                      [('Call for a FREE design', 'contact.html', 'pink'), ('All kitchen layouts', 'modular-kitchens.html#layouts', 'line')],
-                     [(l['footprint'], 'typical footprint'), (l['bestFor'], 'best for'), ('6', 'styles to choose from'), ('10 years', 'warranty')], ST(KSTOCK[s]), '%s modular kitchen' % l['name'])
+                     ST(KSTOCK[s]), '%s modular kitchen' % l['name'])
     body += answer('%s kitchen at a glance' % l['name'], '%s It suits %s, in a typical footprint of %s.' % (l['blurb'], l['bestFor'], l['footprint']))
     body += section(sh('Why this layout', 'What the %s layout <em>gives you.</em>' % l['name']) + bento([
         ('img', ST(KSTOCK[s]), '%s modular kitchen' % l['name'], l['name'] + ' kitchen', 'Best for ' + l['bestFor'], 'w2 h2'),
         ('text', '01', l['pros'][0]['t'], l['pros'][0]['b'], ''), ('text', '02', l['pros'][1]['t'], l['pros'][1]['b'], ''),
-        ('stat', l['footprint'], 'a typical footprint for this layout', 'dark'), ('text', '03', l['pros'][2]['t'], l['pros'][2]['b'], ''),
-        ('text', '04', l['pros'][3]['t'], l['pros'][3]['b'], 'w2')]), '', 'Why this layout', 'Four advantages of the %s layout.' % l['name'])
+        ('text', '03', l['pros'][2]['t'], l['pros'][2]['b'], ''),
+        ('text', '04', l['pros'][3]['t'], l['pros'][3]['b'], '')]), '', 'Why this layout', 'Four advantages of the %s layout.' % l['name'])
     body += section(split(ST('cnc-1'), 'A CNC machine cutting a kitchen board', 'Made to last', 'Engineered for <em>daily cooking.</em>',
                           ['Your %s kitchen is made in the Homworks factory in Coimbatore and fitted at your home.' % l['name'].lower()],
                           ['ISI-certified BWP / HDHMR E0 boards in every carcass', 'PUR hot-melt edge-banding, up to 80° C', 'An 18mm gap between wall and carcass', 'A 10-year warranty'], rev=True),
@@ -575,7 +558,7 @@ LR_FAQ = [('What finishes are available at Homworks?', 'Choose from lamination, 
 body = hero_full([HOME, ('Interiors', 'interiors.html'), ('Living Rooms', None)], 'Living rooms', 'A space that brings <em>everyone together.</em>',
                  'From TV units and wall panels to partitions and console units, create a living room that looks good and works for your everyday needs.',
                  [('Call for a FREE Design', 'contact.html', 'pink'), ('See All Rooms', 'interiors.html', 'line')],
-                 [('5', 'living room solutions'), ('30', 'working days from design sign-off*'), ('10 years', 'warranty')], ST('living-tv'), 'A living room with a partition and TV wall')
+                 ST('living-tv'), 'A living room with a partition and TV wall')
 body += section(split(ST('living-2'), 'A modern living room with a wall-hung TV', 'Living rooms', 'A living room <em>that feels like home.</em>',
                       ['Your living room is where conversations happen, families come together and everyday moments become memories.',
                        'At Homworks, we create living spaces that balance comfort, functionality and design. From customised TV units and elegant wall panels to console tables and living partitions, every element is planned to complement your space and lifestyle.']))
@@ -593,7 +576,8 @@ add('living-rooms', 'Living Room & TV Unit Designs | Homworks', 'Console units, 
     body, 'interiors.html', LR_FAQ, crumbs=[HOME, ('Interiors', 'interiors.html'), ('Living Rooms', 'living-rooms.html')], og=ST('living-tv'), typ='Service')
 
 # ------------------------------------------------------------------ BEDROOMS  (copy: pasted Bedroom Interiors content)
-BED = P[3]['cards']
+WARD = {'l': ('L-shaped wardrobe', 'For those who want to use every bedroom corner – often fitted with a sliding-door system, in a corner with good light.'),
+        'walk': ('Walk-in wardrobe', 'The dream wardrobe and an epitome of luxury – best built inside an unused room, and lit like a showroom.')}
 BR_FAQ = [('What materials are used for Homworks bedroom furniture?', 'Homworks uses ISI-certified BWP / HDHMR E0 double-side post-laminated boards for cabinetry. Your designer can help you choose suitable materials and finishes for your bedroom furniture.'),
           ('Can I customise my wardrobe’s internal storage?', 'Yes. You can plan the wardrobe layout based on your storage needs, with options for shelves, hanging spaces and drawers, depending on the design and available space.'),
           ('What is the difference between a hydraulic cot and a storage cot?', 'A hydraulic cot uses a lifting mechanism to access the storage space underneath. A storage cot provides built-in storage beneath the bed. Your designer can help you choose the right option for your room.'),
@@ -604,7 +588,6 @@ BR_FAQ = [('What materials are used for Homworks bedroom furniture?', 'Homworks 
 body = hero_collage([HOME, ('Interiors', 'interiors.html'), ('Bedrooms', None)], 'Bedrooms', 'Designed for comfort. <em>Planned around you.</em>',
                     'From comfortable cots and stylish headboards to well-planned wardrobes and kids’ beds, we design bedroom interiors that make everyday living more comfortable.',
                     [('Call for a FREE Design', 'contact.html', 'solid')],
-                    [('6', 'cot, wardrobe and kids’ room designs'), ('30', 'working days from design sign-off*'), ('10 years', 'warranty')],
                     [(ST('bed-1'), 'A bedroom with a wooden headboard'), (ST('bed-2'), 'A bed with a patterned headboard'), (ST('kids-1'), 'A kids’ room with a bunk bed')], pill='Cots · Wardrobes · Kids’ rooms')
 body += section(split(ST('bed-4'), 'A bed with linen and a bedside table', 'Bedrooms', 'A bedroom <em>that feels like yours.</em>',
                       ['Your bedroom should be a space where comfort meets functionality. At Homworks, we design bedrooms around your lifestyle, storage needs and personal preferences.',
@@ -634,12 +617,11 @@ add('bedrooms', 'Bedroom Interiors, Cots & Kids’ Rooms | Homworks', 'Cots, hea
 body = hero_full([HOME, ('Interiors', 'interiors.html'), ('Wardrobes', None)], 'Wardrobes', 'Storage that uses <em>every inch.</em>',
                  'From the L-shaped corner wardrobe to the walk-in, built to make the most of your bedroom.',
                  [('Call for a FREE design', 'contact.html', 'pink'), ('Bedrooms', 'bedrooms.html', 'line')],
-                 [('2', 'signature wardrobe styles'), ('E0', 'grade boards'), ('10 years', 'warranty')], ST('ward-1'), 'A walk-in wardrobe with wooden shelves', dark=True)
+                 ST('ward-1'), 'A walk-in wardrobe with wooden shelves', dark=True)
 body += answer('Wardrobes at Homworks', 'Homworks builds L-shaped corner wardrobes and walk-in wardrobes in its own factory, designed around your room dimensions and storage needs.',
                'Boards are E0 grade, and furniture is made to the millimetre so fitting is smooth.')
 body += section(sh('Wardrobe styles', 'Two ways to <em>store more.</em>') + bento([
-    ('img', ST('ward-2'), 'A walk-in wardrobe', BED[4][2], BED[4][3], 'w2 h2'), ('img', ST('ward-3'), 'An L-shaped wardrobe', BED[3][2], BED[3][3], 'w2'),
-    ('stat', 'E0', 'grade core boards, with no formaldehyde', 'dark'), ('stat', '10 years', 'warranty on cabinetry, carcass and mechanisms', '')]), '', 'Styles', 'L-shaped and walk-in wardrobes.')
+    ('img', ST('ward-2'), 'A walk-in wardrobe', WARD['walk'][0], WARD['walk'][1], 'w2 h2'), ('img', ST('ward-3'), 'An L-shaped wardrobe', WARD['l'][0], WARD['l'][1], 'w2 h2')]), '', 'Styles', 'L-shaped and walk-in wardrobes.')
 body += section(sh('Finishes', 'Choose the finish <em>you will live with.</em>') + rows([
     ('Lamination', FIN[0][1][0][1], 'assets/home5/fan-lamination.webp', 'Lamination finish sample', None),
     ('Membrane', FIN[1][1][0][1], 'assets/home5/fan-membrane.webp', 'Membrane finish sample', None),
@@ -662,14 +644,13 @@ WHY = [('Certified quality raw material', 'Every material clears a stringent QC 
 body = hero_full([HOME, ('Why Homworks', None)], 'Why Homworks', 'Every <em>detail</em> is checked, so you don’t have to',
                  'Surface inspection under calibrated light. Because, every single detail matters.',
                  [('Call for a FREE design', 'contact.html', 'pink'), ('The 16 important questions', '#the-16-questions', 'line')],
-                 [('100+', 'point quality check'), ('30', 'days from sign-off*'), ('10 years', 'warranty'), ('16', 'questions to ask any designer')], ST('fac-1'), 'Workers operating woodworking machinery on a modern factory floor', dark=True)
+                 ST('fac-1'), 'Workers operating woodworking machinery on a modern factory floor', dark=True)
 body += answer('Why choose Homworks', 'Homworks checks every raw material before it reaches your home, pairs AI-driven design software with skilled workmanship, and builds in its own factory to a 10-year warranty.',
                'From premium hardwood selection to advanced moisture resistance, your home is built to outlast trends - and withstand the test of time.')
-body += statband([('100+', 'point quality check before handover'), ('72 hrs', 'boiling-water test on BWP-grade plywood'), ('30', 'days from design sign-off*'), ('10 years', 'warranty on every project')], 'dark')
 body += section(sh('What sets us apart', 'Built to outlast <em>trends.</em>', 'We subject every raw material to a rigorous quality control mandate before it reaches your home.') + bento([
     ('img', ST('qc-1'), 'Measuring a wooden board for a quality check', WHY[0][0], WHY[0][1], 'w2 h2'),
     ('text', '02', WHY[1][0], WHY[1][1], ''), ('text', '03', WHY[2][0], WHY[2][1], ''),
-    ('text', '04', WHY[3][0], WHY[3][1], 'w2'), ('stat', '8', 'reasons homeowners trust the Homworks standard', 'dark'),
+    ('text', '04', WHY[3][0], WHY[3][1], 'w2'),
     ('text', '05', WHY[4][0], WHY[4][1], ''), ('text', '06', WHY[5][0], WHY[5][1], ''), ('text', '07', WHY[6][0], WHY[6][1], ''),
     ('text', '08', WHY[7][0], WHY[7][1], '')]), 'alt', 'What sets us apart', 'Eight reasons homeowners trust the standard.')
 body += section(sh('The process', 'The seamless <em>Homworks process</em>', 'A clear step-by-step path to a beautifully designed home.') + steps3(), '', 'The process', 'Get, Set and Go.')
@@ -683,38 +664,20 @@ body += recap() + cta('Quality you can see. <em>Care you can count on.</em>', 'C
 add('why-homworks', 'Why Choose Homworks | 100+ Quality Checks, 10-Year Warranty', 'Why homeowners choose Homworks: every material checked, an own factory, a 30-day delivery promise* and a 10-year warranty. Plus 16 questions to ask any designer.',
     body, 'why-homworks.html', gd_qas(), crumbs=[HOME, ('Why Homworks', 'why-homworks.html')], og=ST('fac-1'))
 
-# ------------------------------------------------------------------ ABOUT  (copy: pasted About Homworks content)
-body = hero_collage([HOME, ('Why Homworks', 'why-homworks.html'), ('About Us', None)], 'About Homworks', 'Interiors that reflect <em>the way you live.</em>',
-                    'Every home has a story. At Homworks, we help bring yours to life through personalised interior designs, thoughtful details and quality craftsmanship. From individual spaces to complete home interiors, we create designs that bring together aesthetics, functionality and your personal preferences.',
-                    [('Call for a FREE design', 'contact.html', 'solid'), ('Find a centre', 'locations.html', 'line')],
-                    [('6', 'cities'), ('1', 'own factory'), ('10 years', 'warranty')],
-                    [(ST('fac-1'), 'Workers on a modern woodworking factory floor'), (ST('cnc-1'), 'An automated drilling and machining line'), (ST('fac-2'), 'An operator working at a CNC machine')], pill='Made in Coimbatore')
-body += section(split(ST('plan-1'), 'A couple reviewing a floor plan together', 'Our objective', 'To enrich your lifestyle <em>by enhancing your spaces.</em>',
-                      ['At Homworks, we believe your home should reflect who you are and how you live. Every space has its own purpose, and every individual has a different vision for the place they call home.',
-                       'We begin by understanding your ideas, lifestyle and requirements. We bring them together through carefully planned designs, selected materials and professional execution.',
-                       'From kitchens and bedrooms to living spaces and customised furniture, we work towards creating interiors that feel personal, comfortable and functional.']),
-                '', 'Our objective', 'Understand what drives our designs and shapes the way we work.')
-body += section(sh('Our approach', 'Thoughtful design. <em>Careful execution.</em>') + bento([
-    ('text', '01', 'Personalised Design', 'We take the time to understand your preferences, space requirements and lifestyle before developing an interior design that feels right for you.', 'w2'),
-    ('text', '02', 'Quality Materials', 'We offer carefully selected materials and finishes, supported by quality checks at different stages of the process.', 'w2'),
-    ('text', '03', 'Design & Infrastructure', 'Our Coimbatore-based facilities, design capabilities and skilled workmanship support the development and execution of interior solutions.', 'w2'),
-    ('text', '04', 'Continued Support', 'Our relationship with customers does not end with installation. We remain available to assist with post-installation requirements and service support.', 'w2')]),
-    'alt', 'Our approach', 'Personalised design, quality materials, infrastructure and continued support.')
-body += section(split(ST('samples'), 'Finish samples laid out on a table', 'Our design philosophy', 'A good design should look right <em>and work right.</em>',
-                      ['We believe beautiful interiors should also make everyday living easier. The right layout, materials, finishes and storage solutions can make a meaningful difference to how a space is experienced.',
-                       'That is why we bring together aesthetics and functionality in every design, creating spaces that suit individual preferences while making practical use of every corner.'], rev=True),
-                '', 'Our design philosophy', 'Aesthetics and functionality in every design.')
-body += section(sh('How we work', 'From your ideas <em>to your finished space.</em>') + tlv([
-    ('01', 'Understand', 'We begin by understanding your vision, preferences and project requirements.'),
-    ('02', 'Design', 'Our team develops design ideas and plans that bring your requirements together.'),
-    ('03', 'Select', 'Explore materials, colours, finishes and design details suited to your space.'),
-    ('04', 'Execute', 'The project moves into production coordination and professional installation.'),
-    ('05', 'Support', 'We stay connected beyond installation to assist with your service requirements.')]),
-    'alt', 'How we work', 'Understand, design, select, execute and support.')
-body += recap() + cta('Let’s create a space <em>that feels like yours.</em>', 'Whether you are planning a new home or rethinking an existing space, Homworks is here to help you make the most of it. Let’s start with your ideas.',
-                      primary=('Book a Consultation', 'contact.html'))
-add('about-us', 'About Homworks | Home Interiors Made in Coimbatore', 'Homworks (Stylcove Modulars Pvt Ltd) designs, manufactures and installs home interiors in its own Coimbatore factory, with centres in six cities.',
-    body, 'about-us.html', None, crumbs=[HOME, ('Why Homworks', 'why-homworks.html'), ('About Us', 'about-us.html')], og=ST('fac-1'), typ='AboutPage')
+# ------------------------------------------------------------------ ABOUT  (two sections, taken from the homepage as it stands)
+def home_part(start, end):
+    h = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    part = h[h.index('<!-- %s -->' % start):h.index('<!-- %s -->' % end)]
+    return part.split('-->', 1)[1].strip() + '\n'
+
+
+why_part = home_part('WHY HOMWORKS', 'MANUFACTURING')
+assert '<h2 id="whyH">' in why_part
+why_part = re.sub(r'<h2 id="whyH">(.*?)</h2>', r'<h1 id="whyH">\1</h1>', why_part, count=1, flags=re.S).replace(' loading="lazy"', ' fetchpriority="high"', 1)
+CUR.clear()
+body = why_part + home_part('INTERIOR GUIDE', 'WHAT WE DESIGN')
+add('about-us', 'About Homworks | Why Homworks and 16 Questions to Ask', 'Why homeowners choose Homworks, and the 16 important questions to ask before you choose anyone to do your home interiors.',
+    body, 'about-us.html', None, crumbs=[HOME, ('About Us', 'about-us.html')], og='assets/home5/why-hero.webp', typ='AboutPage', pre='guide')
 
 # ------------------------------------------------------------------ HOW IT WORKS
 HOW = [('Get', ['Meet your designer', 'Requirement gathering', 'Initial design', 'Booking advance', 'Site measurement']),
@@ -762,13 +725,12 @@ def dial_html():
             '<div class="d-chip"><span>Day</span><b class="d-n">30</b><span>of 30</span></div></div>') % (ticks, labels)
 
 
-UH_FACTS = [('Day 0', 'is your design sign-off'), ('+10', 'days for NE India and out-of-inventory finishes'), ('10 years', 'warranty from handover')]
 CUR.clear()
 body = ('<section class="u-hero"><div class="wrap u-in"><div class="u-t"><div class="rv">%s<p class="eyebrow">The 30-day promise</p>'
         '<h1>Flawless design at <em>matchless speed.</em></h1><p class="lede">Perfect interiors done in just 30 days. Or it’s free*</p>%s<p class="u-fn">%s &nbsp; ** For one room only.</p></div></div>'
-        '<div class="u-d rv d1">%s</div></div><div class="wrap u-fw">%s<a class="u-cue" href="#the-clock" aria-label="Watch the 30 days"><span>Watch the 30 days</span><i></i></a></div></section>') % (
+        '<div class="u-d rv d1">%s</div></div><div class="wrap u-fw"><a class="u-cue" href="#the-clock" aria-label="Watch the 30 days"><span>Watch the 30 days</span><i></i></a></div></section>') % (
     crumb([HOME, ('Why Homworks', 'why-homworks.html'), ('30-Day Delivery', None)], True),
-    btns([('Call for a FREE design**', 'contact.html', 'pink'), ('How it works', 'how-it-works.html', 'line')]), e(FOOT30), dial_html(), facts_ul(UH_FACTS, 'hf-facts'))
+    btns([('Call for a FREE design**', 'contact.html', 'pink'), ('How it works', 'how-it-works.html', 'line')]), e(FOOT30), dial_html())
 body += marquee(['Design sign-off', 'Factory production', 'Dispatch', 'Installation', 'Handover', 'Day 30'])
 body += answer('How long does Homworks take?', 'Homworks finishes your interiors in just 30 working days from design sign-off, or it’s free*.',
                'Day 0 is the day you approve your 3D design and fixed quote. ' + FOOT30[2:])
@@ -785,8 +747,6 @@ body += ('<section class="clk" id="the-clock" data-title="The clock" data-clk><d
     ''.join('<div class="ph%s"><span>%s</span><h2>%s</h2><p>%s</p></div>' % (' on' if i == 0 else '', e(k), e(t), e(d)) for i, (k, t, d) in enumerate(PH)),
     ''.join('<span class="dc">%d</span>' % n for n in range(1, 31)))
 
-body += statband([('30', 'working days from design sign-off*'), ('15', 'steps from first call to handover'), ('100+', 'point quality check before handover'), ('10 years', 'warranty, beginning at handover')], 'dark')
-
 body += section(sh('How we keep the promise', 'Built in a factory, <em>not on your floor.</em>', 'A fixed quote, a fixed date, and one team accountable from sign-off to handover.') + bento([
     ('img', ST('fac-1'), 'Workers on a modern woodworking factory floor', 'Our own Coimbatore factory', 'Your modules move into our own factory – not a third-party workshop.', 'w2 h2'),
     ('text', '01', 'Imported machinery', 'CNC and flat-lamination machinery imported from Italy and Germany.', ''),
@@ -802,7 +762,7 @@ body += ('<section class="sec gar" id="the-guarantee" data-title="The guarantee"
          '<h2>If not, <em>you don’t pay.</em></h2><p>Perfect interiors done in just 30 days. Or it’s free*</p></div>'
          '<div class="gar-c stagger"><div class="gc rv"><span>Starts</span><h3>When the clock starts</h3><p>When you approve your 3D design and fixed quote.</p></div>'
          '<div class="gc rv"><span>Excluded</span><h3>What the guarantee excludes</h3><p>Client-side delays, design changes and site readiness.</p></div>'
-         '<div class="gc rv"><span>Adds days</span><h3>+<span class="cnt" data-to="10">10</span> days</h3><p>For North East India and out-of-inventory finishes.</p></div>'
+         '<div class="gc rv"><span>Adds days</span><h3>When days are added</h3><p>+10 days for North East India and out-of-inventory finishes.</p></div>'
          '<div class="gc rv"><span>Ends</span><h3>When it ends</h3><p>Handover on Day 30, when your 10-year warranty begins.</p></div></div>'
          '<p class="note">%s &nbsp; ** For one room only.</p></div></section>') % e(FOOT30)
 
@@ -823,10 +783,9 @@ CERT = [('isi', 'BIS ISI MARK', 'Licences IS 17634 & IS 17635'), ('gicg', 'ISO 9
 body = hero_full([HOME, ('Why Homworks', 'why-homworks.html'), ('Quality & Factory', None)], 'Quality & factory', 'Rigorous quality, <em>from raw material to handover.</em>',
                  'We subject every raw material to a rigorous quality control mandate before it reaches your home.',
                  [('Call for a FREE design', 'contact.html', 'pink'), ('Warranty', 'warranty-after-sales.html', 'line')],
-                 [('100+', 'point quality check'), ('2×', 'material testing'), ('16', 'checks in the Interior Guide'), ('10 years', 'warranty')], ST('fac-2'), 'An operator at a CNC machine in a factory', dark=True)
+                 ST('fac-2'), 'An operator at a CNC machine in a factory', dark=True)
 body += answer('Quality at Homworks', 'Homworks tests every material twice – on arrival at the factory and again when it is issued to a project – in an in-house testing lab, and runs a 100+ point quality check before handover.',
                'Core boards are ISI-certified BWP / HDHMR E0, edges are PUR hot-melt banded, and hardware, joints, finishes and load are tested.')
-body += statband([('72 hrs', 'boiling-water test on every BWP-grade plywood'), ('E0', 'grade core boards, with no formaldehyde'), ('80° C', 'heat the PUR edge-banding withstands'), ('18 mm', 'gap kept between the wall and the carcass')], 'dark')
 body += section(sh('The 16 checks', 'What can go wrong, <em>and how we prevent it.</em>', 'Each point from the Homworks Interior Guide, with the standard we hold ourselves to.') + compare([(g[1], g[4], g[5]) for g in GD]), '', 'The 16 checks', 'What can go wrong, and the Homworks standard for each of 16 checks.')
 body += pxb(ST('cnc-3'), 'A technician adjusting a CNC machine head', 'Tested twice. <em>Checked 100+ times.</em>', 'In an in-house testing lab at our factory.')
 body += section(sh('Certified', 'Certificates and <em>test records.</em>', 'A claim about quality is only as good as the record behind it.') + '<ul class="certs stagger">%s</ul>' % ''.join(
@@ -838,13 +797,11 @@ add('quality-factory', 'Quality & Factory: ISI Boards, 72-Hour Boil Test | Homwo
 # ------------------------------------------------------------------ WARRANTY
 body = hero_split([HOME, ('Why Homworks', 'why-homworks.html'), ('Warranty & After-Sales', None)], 'Warranty & after-sales', 'A <em>10-year</em> warranty, real after-sales.',
                   'Every project is backed by our warranty and prompt after-sales service.',
-                  [('Call for a FREE design', 'contact.html', 'solid'), ('Contact us', 'contact.html', 'line')],
-                  [('10 years', 'warranty on every project'), ('Day 30', 'warranty begins at handover'), ('1800 833 4500', 'toll-free')],
+                  [('Call for a FREE design', 'contact.html', 'solid'), ('Call %s' % PHONE, 'tel:' + PHONE_TEL, 'line')],
                   ST('fam-2'), 'An Indian family celebrating a festival at home', pill='Handover on Day 30', rev=True,
                   glass=('Covered for 10 years', ['Cabinetry', 'Carcass', 'Mechanisms']))
 body += answer('What is Homworks’ warranty?', 'Every Homworks project carries a 10-year warranty on cabinetry, carcass and mechanisms, starting at handover.',
                'A dedicated after-sales team supports anything that needs a visit. Ask your designer for the written terms before you sign off.')
-body += statband([('10 years', 'warranty on cabinetry, carcass and mechanisms'), ('Day 30', 'when the warranty begins'), ('100+', 'point quality check before handover'), ('1', 'toll-free number: 1800 833 4500')])
 body += section(sh('What backs the warranty', 'Built so the warranty <em>rarely matters.</em>') + bento([
     ('img', ST('inst-2'), 'A cabinet door being checked', 'Tested hardware and joints', 'A drawer and shutter cycle test for runners and hinges, and a compression test for the dowel.', 'w2 h2'),
     ('text', '01', 'Tested boards', 'ISI-certified BWP / HDHMR E0 core boards in every carcass.', ''),
@@ -861,7 +818,6 @@ WORKS = [('work-1', 'Contemporary Indian Living', 'Indiranagar, Bengaluru'), ('w
 wimg = ['assets/home5/%s.webp' % w[0] for w in WORKS]
 body = hero_type([HOME, ('Projects', None)], 'Completed works', 'Bespoke homes <em>crafted from the ground up</em>', 'A look at homes designed, made and installed by Homworks.',
                  [('Call for a FREE design', 'contact.html', 'solid'), ('Browse by room', 'interiors.html', 'line')], strip=wimg)
-body += statband([('14,000+', 'happy homes'), ('6', 'cities'), ('30', 'days from sign-off*'), ('10 years', 'warranty')])
 body += section(sh('Featured works', 'Homes that <em>work beautifully.</em>', 'Each home is designed around the people who live in it, then made in our factory and fitted by our team.') +
                 '<div class="mos stagger">%s</div>' % ''.join('<figure class="mo rv"><div>%s</div><figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (img('assets/home5/%s.webp' % w[0], w[1] + ', ' + w[2]), e(w[1]), e(w[2])) for w in WORKS),
                 '', 'Featured works', 'Four Homworks homes in Bengaluru, Chennai and Hyderabad.')
@@ -876,30 +832,27 @@ add('projects', 'Completed Homes & Featured Works | Homworks', 'Featured Homwork
     body, 'projects.html', None, crumbs=[HOME, ('Projects', 'projects.html')], og='assets/home5/work-1.webp', typ='CollectionPage')
 
 # ------------------------------------------------------------------ LOCATIONS (one page: every centre)
-body = hero_type([HOME, ('Location', None)], 'Locations', 'A Homworks centre <em>near you.</em>', 'Meet a designer and see Homworks interiors at one of our six centres.',
+body = hero_type([HOME, ('Location', None)], 'Locations', 'A Homworks centre <em>near you.</em>', 'Meet a designer and see Homworks interiors at a location near you.',
                  [('Call %s' % PHONE, 'tel:' + PHONE_TEL, 'solid'), ('Book a FREE consultation', 'contact.html', 'line')],
                  strip=[ST(x) for x in ('kit-white', 'living-2', 'bed-1', 'kit-island', 'ward-2', 'kit-modern')])
-body += answer('Where is Homworks?', 'Homworks has centres in Coimbatore, Chennai, Bangalore, Erode, Hyderabad and Guwahati.',
-               'The Homworks factory and corporate office are in Peelamedu, Coimbatore. Call 1800 833 4500 to reach any centre.')
-body += section(sh('Our centres', 'Six cities, <em>one standard.</em>', 'Hover a city to see its address, phone and email. Click it to open the centre in Google Maps.') + citytiles(CITIES), '', 'Our centres', 'Coimbatore, Chennai, Bangalore, Erode, Hyderabad and Guwahati.')
+body += answer('Where is Homworks?', 'Homworks has locations in Coimbatore, Chennai, Bengaluru, Erode, Hyderabad and Guwahati.',
+               'The head office is in Peelamedu, Coimbatore, with a House of Prominance Experience Centre on Avinashi Road. Call %s to reach us.' % PHONE)
+body += section(sh('Our locations', 'Find your <em>nearest centre.</em>', 'Hover a card for the full address. Tap any card to book a free consultation.') + citytiles(), '', 'Our locations', 'Coimbatore, Chennai, Bengaluru, Hyderabad, Erode and Guwahati.')
 city_qas, city_ld = [], []
-for i, c in enumerate(CITIES):
-    st, loc, reg, pin = STREET[c['slug']]
-    maps = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(c['address'])
-    city_qas.append(('Where is the Homworks %s centre?' % c['name'], 'The Homworks %s centre (%s) is at %s.' % (c['name'], c['tag'].replace('·', '–'), c['address'])))
-    lb = dict(ORG); lb.update({'@id': '%s/locations.html#%s' % (SITE, c['slug']), 'name': 'Homworks ' + c['name'], 'url': '%s/locations.html' % SITE, 'hasMap': 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(c['address']),
-                               'address': {'@type': 'PostalAddress', 'streetAddress': st, 'addressLocality': loc, 'addressRegion': reg, 'postalCode': pin, 'addressCountry': 'IN'},
-                               'areaServed': c['name'], 'parentOrganization': {'@id': SITE + '/#org'}})
+for anchor, city, area, address, street, loc, reg, pin, phone, pic, alt, short in LOCS:
+    city_qas.append(('Where is Homworks %s (%s)?' % (city, area), 'Homworks %s, %s, is at %s.' % (city, area, address)))
+    lb = dict(ORG); lb.update({'@id': '%s/locations.html#%s' % (SITE, anchor), 'name': 'Homworks %s – %s' % (city, area), 'url': '%s/locations.html' % SITE,
+                               'telephone': phone or PHONE, 'address': {'@type': 'PostalAddress', 'streetAddress': street, 'addressLocality': loc, 'addressRegion': reg, 'postalCode': pin, 'addressCountry': 'IN'},
+                               'areaServed': city, 'parentOrganization': {'@id': SITE + '/#org'}})
     lb.pop('@context')
     city_ld.append(dict({'@context': 'https://schema.org'}, **lb))
-body += statband([('6', 'cities'), ('1', 'factory, in Coimbatore'), ('30', 'days from sign-off*'), ('10 years', 'warranty everywhere')], 'dark')
 LQ = F('cities', 'start', 'factory', 'time') + city_qas
-body += section(faq_block('Location <em>questions</em>', 'Questions', LQ), '', 'Questions', 'Cities, how to start, the factory, timeline and each centre.')
-body += recap() + cta('Find your nearest <em>Homworks team.</em>', 'Call for a free design and we will connect you to your city centre.')
-ORG_LOCS = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Homworks centres', 'itemListElement': [
-    {'@type': 'ListItem', 'position': i + 1, 'name': 'Homworks ' + c['name'], 'url': '%s/locations.html#%s' % (SITE, c['slug'])} for i, c in enumerate(CITIES)]}
-add('locations', 'Homworks Centres: Coimbatore, Chennai, Bangalore, Erode, Hyderabad, Guwahati', 'Find a Homworks interior design centre in Coimbatore, Chennai, Bangalore, Erode, Hyderabad or Guwahati. Addresses, phone number and directions on one page.',
-    body, 'locations.html', LQ, extra_ld=[ORG_LOCS] + city_ld, crumbs=[HOME, ('Location', 'locations.html')], og=ST('kit-white'), typ='CollectionPage')
+body += section(faq_block('Location <em>questions</em>', 'Questions', LQ), 'alt', 'Questions', 'Cities, how to start, the factory, timeline and each location.')
+body += recap() + cta('Find your nearest <em>Homworks team.</em>', 'Call for a free design and we will connect you to your city.')
+ORG_LOCS = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Homworks locations', 'itemListElement': [
+    {'@type': 'ListItem', 'position': i + 1, 'name': 'Homworks %s – %s' % (l[1], l[2]), 'url': '%s/locations.html#%s' % (SITE, l[0])} for i, l in enumerate(LOCS)]}
+add('locations', 'Homworks Locations: Coimbatore, Chennai, Bengaluru, Erode, Hyderabad, Guwahati', 'Find Homworks in Coimbatore, Chennai, Bengaluru, Erode, Hyderabad or Guwahati. See each address and book a free design consultation.',
+    body, 'locations.html', LQ, extra_ld=[ORG_LOCS] + city_ld, crumbs=[HOME, ('Location', 'locations.html')], og=ST('lm-bangalore-bw'), typ='CollectionPage')
 
 # ------------------------------------------------------------------ FAQS
 faq_groups = [('The basics', [FAQ['cost'], FAQ['time'], FAQ['start'], FAQ['cities']]),
@@ -923,7 +876,7 @@ opts = ''.join('<option>%s</option>' % c['name'] for c in CITIES) + '<option>Oth
 needs = ''.join('<option>%s</option>' % n for n in ['Full home interiors', 'Modular kitchen', 'Wardrobes', 'Living room', 'Bedroom', 'Renovation'])
 body = hero_split([HOME, ('Contact', None)], 'Contact', 'Make room for <em>finer living.</em>', 'Beautiful homes begin with Homworks. Tell us about your home and a designer will call you within 24 hours.',
                   [('Call %s' % PHONE, 'tel:' + PHONE_TEL, 'solid'), ('Email us', 'mailto:' + EMAIL, 'line')],
-                  [('24 hrs', 'we call you back'), ('6', 'cities'), ('Free', 'design consultation')], ST('fac-1'), 'Workers on a modern woodworking factory floor in Coimbatore', pill='Made in our own factory')
+                  ST('fac-1'), 'Workers on a modern woodworking factory floor in Coimbatore', pill='Made in our own factory')
 body += section('<div class="contact"><form class="formcard rv" id="leadForm" novalidate><h2>Tell us a little about your home</h2><p class="fs">Our Homworks designer will call you within 24 hours to arrange your complimentary consultation.</p>'
                 '<input required name="name" placeholder="Your full name" autocomplete="name" aria-label="Your full name"><div class="row"><input required type="tel" name="phone" placeholder="Phone number" autocomplete="tel" aria-label="Phone number"><input required type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address"></div>'
                 '<select name="city" aria-label="Select your city"><option value="">Select your city</option>%s</select><select name="need" aria-label="What are you planning?"><option value="">What are you planning?</option>%s</select>'
@@ -934,13 +887,14 @@ body += section('<div class="contact"><form class="formcard rv" id="leadForm" no
                 ' · '.join('<a href="locations.html#%s">%s</a>' % (c['slug'], c['name']) for c in CITIES[1:])), '', 'Get in touch', 'Form, phone, email and our Coimbatore office.')
 body += section(sh('Where your home is made', 'From this call to <em>our factory floor.</em>', 'Your interiors are engineered in our own Coimbatore factory, then fitted at your home by our installation team.') + bento([
     ('img', ST('fac-1'), 'Workers on a modern woodworking factory floor', 'Own factory, Coimbatore', 'CNC and flat-lamination machinery imported from Italy and Germany.', 'w2 h2'),
-    ('img', ST('cnc-1'), 'An automated drilling and machining line', 'Made to the millimetre', 'Furniture parts are cut and fabricated off-site, so your home is not turned into a workshop.', ''),
-    ('img', ST('fac-4'), 'Board stock being inspected in a materials warehouse', 'Tested twice', 'On arrival at the factory, and again when issued to a project.', ''),
-    ('stat', '10 years', 'warranty on every project', 'dark w2')]), '', 'Our factory', 'Own Coimbatore factory, CNC machinery, material testing and a 10-year warranty.')
+    ('img', ST('cnc-1'), 'An automated drilling and machining line', 'Made to the millimetre', 'Furniture parts are cut and fabricated off-site, so your home is not turned into a workshop.', 'w2'),
+    ('img', ST('fac-4'), 'Board stock being inspected in a materials warehouse', 'Tested twice', 'On arrival at the factory, and again when issued to a project.', 'w2')]), '', 'Our factory', 'Own Coimbatore factory, CNC machinery and material testing.')
 body += section(faq_block('Before you <em>call</em>', 'Questions', F('start', 'time', 'cost', 'cities')), 'alt', 'Questions', 'How to start, timeline, cost and cities.')
 body += recap()
-add('contact', 'Contact Homworks | Book a Free Design Consultation', 'Contact Homworks: call 1800 833 4500, email enquiry@homworks.com or book a free design consultation. A designer calls within 24 hours.',
+add('contact', 'Contact Homworks | Book a Free Design Consultation', 'Contact Homworks: call %s, email %s or book a free design consultation. A designer calls within 24 hours.' % (PHONE, EMAIL),
     body, 'contact.html', F('start', 'time', 'cost', 'cities'), crumbs=[HOME, ('Contact', 'contact.html')], og=ST('fac-1'), typ='ContactPage')
+if not SHOW_CONTACT:
+    BUILT.discard('contact.html')
 
 
 # ------------------------------------------------------------------ write
@@ -967,7 +921,7 @@ def page_html(slug_, p):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Manrope:wght@200..800&family=Public+Sans:wght@600&display=swap" rel="stylesheet">
   <script>(function(d){var e=d.documentElement;e.className+=' js';setTimeout(function(){if(!window.__hw5)e.classList.add('motion-off')},2600)})(document)</script>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/home5.css?v=r32"><link rel="stylesheet" href="assets/inner.css?v=r5"><link rel="stylesheet" href="assets/inner-fx.css?v=r12">%s
+  <link rel="stylesheet" href="assets/home5.css?v=r42"><link rel="stylesheet" href="assets/inner.css?v=r6"><link rel="stylesheet" href="assets/inner-fx.css?v=r13">%s
   %s
 </head>
 <body class="inner">
@@ -977,16 +931,35 @@ def page_html(slug_, p):
 %s
 </main>
 %s
-<script src="assets/inner.js?v=r6"></script>%s
+%s<script src="assets/inner.js?v=r6"></script>%s
 </body>
 </html>
-''' % (e(p['title']), e(p['desc']), url, e(p['title']), e(p['desc']), url, SITE, p['og'], '<link rel="stylesheet" href="assets/%s.css?v=u1">' % p['ext'] if p['ext'] else '', '\n  '.join(ld(x) for x in lds), header_html(p['active'] if p['active'] in ('interiors.html', 'projects.html', 'locations.html', 'about-us.html', 'contact.html') else ''), p['body'], footer_html(), '<script src="assets/%s.js?v=u1"></script>' % p['ext'] if p['ext'] else '')
+''' % (e(p['title']), e(p['desc']), url, e(p['title']), e(p['desc']), url, SITE, p['og'], '<link rel="stylesheet" href="assets/%s.css?v=u2">' % p['ext'] if p['ext'] else '', '\n  '.join(ld(x) for x in lds), header_html(p['active'] if p['active'] in ('interiors.html', 'projects.html', 'locations.html', 'about-us.html', 'contact.html') else ''), p['body'], footer_html(), '<script src="assets/%s.js?v=r1"></script>\n' % p['pre'] if p['pre'] else '', '<script src="assets/%s.js?v=u1"></script>' % p['ext'] if p['ext'] else '')
 
+
+FORWARD = '''<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Book a FREE Consultation | Homworks</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="%s/">
+  <script>location.replace('index.html#contact')</script>
+  <meta http-equiv="refresh" content="0;url=index.html#contact">
+</head>
+<body><p><a href="index.html#contact">Book a FREE consultation</a></p></body>
+</html>
+''' % SITE
+HIDDEN = set() if SHOW_CONTACT else {'contact'}
 
 for slug_, p in PAGES.items():
-    open(os.path.join(ROOT, slug_ + '.html'), 'w', encoding='utf-8').write(page_html(slug_, p))
+    out = FORWARD if slug_ in HIDDEN else page_html(slug_, p)
+    if not SHOW_CONTACT:
+        out = out.replace('href="contact.html"', 'href="%s"' % CONTACT)
+    open(os.path.join(ROOT, slug_ + '.html'), 'w', encoding='utf-8').write(out)
 
-urls = [(SITE + '/', '1.0')] + [(SITE + '/' + s + '.html', '0.8' if s in ('interiors', 'why-homworks', 'faqs', 'contact', 'locations') else '0.7') for s in PAGES]
+urls = [(SITE + '/', '1.0')] + [(SITE + '/' + s + '.html', '0.8' if s in ('interiors', 'why-homworks', 'faqs', 'contact', 'locations') else '0.7') for s in PAGES if s not in HIDDEN]
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     '  <url><loc>%s</loc><priority>%s</priority></url>\n' % u for u in urls) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)

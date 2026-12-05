@@ -33,12 +33,6 @@
 - fam-2: https://www.pexels.com/photo/8819065/
 - cook-1: https://www.pexels.com/photo/9346161/
 - cook-2: https://www.pexels.com/photo/9345640/
-- lm-coimbatore: https://www.pexels.com/photo/17812112/
-- lm-chennai: https://www.pexels.com/photo/31653799/
-- lm-bangalore: https://www.pexels.com/photo/29183751/
-- lm-erode: https://www.pexels.com/photo/29297994/
-- lm-hyderabad: https://www.pexels.com/photo/12354645/
-- lm-guwahati: https://www.pexels.com/photo/34198409/
 - fac-1: https://www.pexels.com/photo/15016528/
 - fac-2: https://www.pexels.com/photo/7480448/
 - fac-3: https://www.pexels.com/photo/17937671/
@@ -50,3 +44,11 @@
 - entry-1: https://www.pexels.com/photo/6758782/
 - entry-2: https://www.pexels.com/photo/7546771/
 - entry-3: https://www.pexels.com/photo/7061065/
+- lm-coimbatore-bw: https://www.pexels.com/photo/12088462/ (cropped, black and white)
+- lm-coimbatore-2-bw: https://www.pexels.com/photo/17287400/ (cropped, black and white)
+- lm-chennai-bw: https://www.pexels.com/photo/40624018/ (cropped, black and white)
+- lm-chennai-2-bw: https://www.pexels.com/photo/19108219/ (cropped, black and white)
+- lm-bangalore-bw: https://www.pexels.com/photo/29183751/ (cropped, black and white)
+- lm-hyderabad-bw: https://www.pexels.com/photo/12436005/ (cropped, black and white)
+- lm-erode-bw: https://www.pexels.com/photo/29297994/ (cropped, black and white)
+- lm-guwahati-bw: https://www.pexels.com/photo/31726787/ (cropped, black and white)

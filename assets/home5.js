@@ -7,7 +7,7 @@
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   /* Sub-pages are not part of the review build: links stay inert (href="#") until SUBPAGES is switched on. */
-  /*LIVE*/var LIVE=["30-day-delivery.html", "about-us.html", "bedrooms.html", "contact.html", "faqs.html", "full-home-interiors.html", "how-it-works.html", "interiors.html", "kitchen-galley.html", "kitchen-island.html", "kitchen-l-shaped.html", "kitchen-one-wall.html", "kitchen-peninsular.html", "kitchen-u-shaped.html", "living-rooms.html", "locations.html", "modular-kitchens.html", "projects.html", "quality-factory.html", "wardrobes.html", "warranty-after-sales.html", "why-homworks.html"];function lk(u){return LIVE.indexOf(u)>-1?u:'#'}$$('a[data-href]').forEach(function(a){var u=a.getAttribute('data-href');if(LIVE.indexOf(u.split('#')[0])>-1)a.setAttribute('href',u)});/*/LIVE*/
+  /*LIVE*/var LIVE=["30-day-delivery.html", "about-us.html", "bedrooms.html", "faqs.html", "full-home-interiors.html", "how-it-works.html", "interiors.html", "kitchen-galley.html", "kitchen-island.html", "kitchen-l-shaped.html", "kitchen-one-wall.html", "kitchen-peninsular.html", "kitchen-u-shaped.html", "living-rooms.html", "locations.html", "modular-kitchens.html", "projects.html", "quality-factory.html", "wardrobes.html", "warranty-after-sales.html", "why-homworks.html"];function lk(u){return LIVE.indexOf(u)>-1?u:'#'}$$('a[data-href]').forEach(function(a){var u=a.getAttribute('data-href');if(LIVE.indexOf(u.split('#')[0])>-1)a.setAttribute('href',u)});/*/LIVE*/
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a&&a.getAttribute('href')==='#')e.preventDefault()});
 
   /* nav */
@@ -161,12 +161,12 @@
       ['tv-units.html','home/tv-floor-standing.jpg','TV unit · floor-standing','Low cabinets on a baseboard, for a contemporary look.'],
       ['tv-units.html','home/tv-wall-hung.jpg','TV unit · wall-hung','Floating cabinets that leave the floor clear; a plinth can be added.']]},
     {h:'The kitchen of your dreams',p:'Once only a place to cook, the kitchen is now where families gather. Choose from six layouts in six styles, shaped around the people who use it.',pills:['Indian Classic','Contemporary','Indian Traditional','Minimalistic','Modern','English Classic'],link:['Explore modular kitchens','modular-kitchens.html'],cards:[
-      ['kitchen-l-shaped.html','home/kitchen-l-shaped.jpg','L-shaped','A popular corner layout with an efficient work triangle and room for an island.',['#b4a9a0','#756d69','#534b46','#ce9f6c']],
-      ['kitchen-u-shaped.html','home/kitchen-u-shaped.jpg','U-shaped','Three-sided cabinetry saves space and adds storage for shared cooking.',['#b59f8c','#6f6e6c','#73675f','#50422b']],
-      ['kitchen-galley.html','home/kitchen-galley.jpg','Galley','Facing walls maximize storage and create an efficient work triangle in narrow spaces.',['#d4c9c3','#8b746c','#7f6c63','#9a5b3f']],
-      ['kitchen-one-wall.html','home/kitchen-straight.jpg','One-wall','Every workstation along a single wall – simple, unobstructed and ideal for a smaller villa or condo.',['#dbd1ca','#6b6661','#222120','#473e38']],
-      ['kitchen-peninsular.html','home/kitchen-peninsular.jpg','Peninsular','A U-shape with a connected extension – extra counter, a breakfast corner and a defined open-plan space.',['#b3aca4','#353236','#3f4860','#8a837d']],
-      ['kitchen-island.html','home/kitchen-island.jpg','Island','Any layout, plus a freestanding island for prep, socialising and appliances.',['#cfc2b8','#7a5e49','#342718','#b8824e']]]},
+      ['kitchen-l-shaped.html','home/kitchen-l-shaped.jpg','L-shaped','A popular corner layout with an efficient work triangle and room for an island.'],
+      ['kitchen-u-shaped.html','home/kitchen-u-shaped.jpg','U-shaped','Three-sided cabinetry saves space and adds storage for shared cooking.'],
+      ['kitchen-galley.html','home/kitchen-galley.jpg','Galley','Facing walls maximize storage and create an efficient work triangle in narrow spaces.'],
+      ['kitchen-one-wall.html','home/kitchen-straight.jpg','One-wall','Every workstation along a single wall – simple, unobstructed and ideal for a smaller villa or condo.'],
+      ['kitchen-peninsular.html','home/kitchen-peninsular.jpg','Peninsular','A U-shape with a connected extension – extra counter, a breakfast corner and a defined open-plan space.'],
+      ['kitchen-island.html','home/kitchen-island.jpg','Island','Any layout, plus a freestanding island for prep, socialising and appliances.']]},
     {h:'Cots crafted for comfort',p:'Made from quality materials, our cots are the foundation for your dreams – styled to suit your interior.',pills:['Indian Classic','Contemporary','Indian Traditional','Minimalistic','Modern','English Classic'],link:['Explore bedrooms','bedrooms.html'],cards:[
       ['bedrooms.html','home/bedroom-indian-classic.jpg','Indian Classic Style','Luxury and sophistication, with rich textured fabrics, intricate patterns and warm cream and beige tones.'],
       ['bedrooms.html','home/bedroom-contemporary.jpg','Contemporary Style','A calm, contemporary look with clean lines, sleek surfaces and minimal aesthetics.'],
@@ -190,8 +190,7 @@
     $('#kitPills').innerHTML=d.pills.map(function(t){return '<a href="'+lk('design-styles.html')+'">'+esc(t)+'</a>'}).join('');
     var l=$('#kitLink');l.href=lk(d.link[1]);l.innerHTML='<span>'+esc(d.link[0])+'</span><span>›</span>';
     kt.innerHTML=d.cards.map(function(c){
-      return '<a class="kcard" href="'+lk(c[0])+'"><figure><img src="assets/'+c[1]+'" alt="'+esc(c[2])+'" loading="lazy"></figure><div><h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p>'+
-        (c[4]?'<span class="pal">'+c[4].map(function(x){return '<i style="--c:'+x+'"></i>'}).join('')+'</span>':'')+'</div></a>'}).join('');
+      return '<a class="kcard" href="'+lk(c[0])+'"><figure><img src="assets/'+c[1]+'" alt="'+esc(c[2])+'" loading="lazy"></figure><div><h3>'+esc(c[2])+'</h3><p>'+esc(c[3])+'</p></div></a>'}).join('');
     kcards=$$('.kcard',kt);ki=0;kUpdate();
   }
   var cards=$('#cards'),cats=$$('.cat',cards),cur=cats.findIndex(function(c){return c.classList.contains('on')}),timer,shown=cur,DUR=6000;
@@ -245,77 +244,6 @@
   kt.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
   kt.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40){ki+=d<0?1:-1;kUpdate()}tx=null});
 
-  /* interior guide: 16 questions in two columns, hover / tap for the detail card */
-  var IC={
-    layers:'M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5',
-    palette:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-5-4-11-8-11ZM8 11h.01M12 8h.01M16 11h.01'
-  };
-  var A='assets/';
-  var GD=[
-    ['50% 50%','The board behind the surface','The colour and finish are what you see. The core board underneath is what gives your furniture its strength.','Wardrobes are filled with clothes, kitchen cabinets carry vessels, and shutters are opened and closed every day.','The wrong board for the application can sag, lose screw grip or deform over time – leading to loose hinges and misaligned shutters.','BIS-certified BWP and HDHMR E0 core materials with zero-formaldehyde specification, selected according to the application. Boards are post-laminated on both sides for better balance and stability, with high screw-holding strength.','Which core board are you using here, and why is it right for this application?',A+'home5/guide/q01.webp','Core board',''],
-    ['50% 50%','Moisture, and the 72-hour boiling test','Kitchens and bathrooms face steam, spills and dampness.','The cabinet under your sink deals with leaks, wet vessel pile-ups, and monsoon-related issues for years.','Ordinary board swells, edges open, and screws loosen.','BWP boards undergo a 72-hour boiling-water resistance test. An 18 mm service gap keeps cabinetry off damp walls, and ensures longevity of the product. We also retain long-duration immersion samples, so that you can see how materials behave over time.','Is the board actually water-tested? And how is the cabinet protected from wall dampness?',A+'home5/guide/q02.webp','Water resistance',''],
-    ['50% 50%','Healthy indoor air','Some boards and adhesives can release small amounts of chemicals into indoor air.','A closed wardrobe is in a bedroom where your family spends eight hours every night.','Poorly specified materials in an enclosed space can add unwanted odour. More importantly, it could emit chemicals that might make the air toxic.','We specify E0 emission core materials for relevant applications – ensuring zero formaldehyde, and more safety for your family.','What formaldehyde-emission standard does this board meet?',A+'home5/guide/q03.webp','Everyday living',''],
-    ['50% 50%','Certified and independently tested','A certificate is an outside expert confirming a standard – not the seller’s word.','You hear claims of “premium” and “certified”.','A logo alone proves nothing until you know what it covers. You could be paying a substantial amount for a standard you never really got.','We use certified materials to applicable standards, keep the relevant test reports and certificates, and use independent validation where applicable. You’re welcome to see the materials, the tests and the factory.','What exactly is certified? Which material, which standard, and what was tested?',A+'home5/guide/q04.webp','Material checks',''],
-    ['60% 50%','Sealed edges','The edge is the strip around every shutter. It peels first.','Your hand brushes the wardrobe edge every day, and dampness settles on the edge by the sink.','Hand-pasted or EVA edges peel fast, show white lines, and let water into the board.','German REHAU edge bands, manufactured using IMA machines with PUR hot-melt glue, ensure unmatched water resistance and superior bonding strength. Peel strength is checked to ensure it surpasses 7 Newtons. ‘Peel Off’ tests are conducted every two hours on edge-banding lines.','Is the edge machine-banded with PUR, or manually pasted?',A+'home5/guide/q05.webp','Edge detail',''],
-    ['50% 50%','The glue you never see','Different parts of your furniture need different bonding systems.','Heat and steam from the kitchen, water splashing on it while cleaning, and years of everyday use affect the quality of furniture.','Poor bonding can lead to laminate lifting, bubbling, or edges coming loose.','Henkel D3 adhesive for laminate pressing, and PUR hot-melt glue, for machine edge-banding and specified lamination – ideal for high-temperature environments like kitchens, withstanding up to 80° C.','What adhesive do you use for pressing, and what for edge-banding?',A+'home5/guide/q06.webp','Edge-banding detail',''],
-    ['60% 45%','Hardware and joints','Hinges, runners and joints are the parts you use the most.','Children open the same drawer dozens of times a day, wardrobe doors are open and shut very often, and kitchen shutters get pulled multiple times while cooking.','Cheap hardware sags. Screw-only joints strip if a unit is reopened, and cannot be refixed.','Minifix connectors with dowels create accurate, repeatable joints and let units be dismantled and reassembled more safely than screws alone. Hinges and drawer systems are cycle-tested to defined usage and load specs, and to measure their strength and durability.','Is the hardware cycle-tested? Are units built with proper connectors, or only screws?',A+'home5/guide/q07.webp','Joints and fittings',''],
-    ['50% 50%','Strength and load','Shelves must be strong enough to carry real weight, day after day, without bending or cracking.','The shelf holds steel vessels, pressure cooker, and other heavy objects – all through the year.','Under-built shelves bow, brackets loosen and can drop.','Specified components are load-tested up to 50 kg, along with compression, vertical-force and leg-strength tests where applicable.','How much load can your shelves take? Are they tested properly?',A+'home5/guide/q08.webp','Assembly check',''],
-    ['50% 50%','Finish','The finish decides how new your interior keeps looking for years.','Heat, humidity, constant wiping, wet hands, rough handling, and accidental knocks truly test the endurance of every surface in your home.','Low-grade finishes shorten the lifespan of your materials.','High-quality membrane films. Multi-coat, robotically applied PU paints. High-thickness laminate and acrylic sheets. Every finish is built and tested to endure daily wear.','What grade of film is used for membrane, and what paint quality is used for PU? How many coats are applied, and is the process robotic or manual? What are the thickness and quality of laminate and acrylic sheets?',A+'home5/guide/q09.webp','Surface finish','These factors will determine the look and lifespan of your finish.'],
-    ['50% 50%','Factory-made precision','Machine-made parts fit far more accurately than pieces cut at your site.','You have rows of doors that are well-levelled and close perfectly. You open a wardrobe door fifty times a week, and yet it should line up and close the same way, every single time.','A few millimetres of error creates uneven gaps. On-site work could end up untidy. It can never match the clean precision of a factory finish achieved with advanced tools.','Our own 6,00,000 sq ft facility runs CNC machinery, German & Italian systems, iMos design-to-production software and QR-tracked components. We supervise the process ourselves, from start to finish, and nothing is outsourced. Your approved design becomes production data, so that every cut and drill repeats accurately.','Do you manufacture this in your own factory, or do you outsource it?',A+'home5/guide/q10.webp','In our factory',''],
-    ['50% 50%','Double-carcass boxes','Each cabinet is built as its own complete box.','Over time, a slow leak could damage just one cabinet unit.','A single-carcass, shared-wall system means you have to change the entire unit instead of just the one damaged cabinet unit, resulting in more effort and extra cost.','A Double Carcass System, in which each cabinet is an independent unit. One unit can be replaced without disturbing the rest. Properly finished back panels also protect the part of the cabinet that is hidden from your view.','Are these independent cabinet boxes? And how is the back of the unit finished and protected?',A+'home5/guide/q11.webp','Precision machining',''],
-    ['50% 50%','Range of finishes','The more options you have, the less you have to compromise.','You prefer a certain kind of finish, but you can’t find it in the showroom. Or, you may be concerned about maintaining it. So you pick something else, and let go of the look you actually wanted.','Having to choose from a limited range of finishes might leave you with a feeling of having compromised.','A wide range of finishes — laminate, acrylic, membrane, PU and other specified surfaces — that are sure to meet your expectations and match your tastes.','Do you offer multiple options for finishes, that match the look I want for my home?',A+'home5/guide/q12.webp','Installation',''],
-    ['50% 50%','Customized for your family','Same-size rooms suit different families very differently.','One home keeps big cookers and steel vessels in the kitchen. Another has a coffee corner and built-ins. One family fills a wardrobe with sarees and shawls. Another needs space for suits and shoes.','Standard layouts waste corners, leave shelves at the wrong heights, and clutter the entire space.','Designed around your vessels, appliances, storage habits, working heights, movement, and the people who use the space — planned module by module, not forced into a standard layout.','Will this be designed around how our family actually lives?',A+'home5/guide/q13.webp','Material samples',''],
-    ['50% 50%','Module-wise pricing','You should know exactly what you are paying for.','You get a lump-sum quote, sign off on it, and get to see the real breakdown only after the work starts.','You don’t know the cost of each material or fitting. So, when something is added midway, you will find it difficult to check if the price is fair.','Module-wise pricing – because each space requires specific materials, hardware, and accessories, and costs differ from module to module. With Homworks, you get complete transparency on what you are paying for.','Can I see what is included in each module, and not just the total price?',A+'home5/guide/q14.webp','Module by module',''],
-    ['50% 50%','The 234-point check','These checks will ensure that even small issues are spotted before they reach your home.','A drawer that rubs, a shutter that sticks, a loose handle…','If the manufacturer doesn’t check it, you will end up identifying it – but, by then, it would already be in your home.','234-point quality-control system — across material inward, material issue, manufacturing, pre-assembly, packing, installation and final handover.','Do you have a documented quality checklist, and can you show me what gets checked?',A+'home5/guide/q15.webp','Handover',''],
-    ['50% 50%','Delivered right, supported after','How it is packed, installed and supported is the finish you live with.','Boxes arrive on site, and a hinge needs a small tweak a year later.','Packing gets mixed up, fitting goes crooked, and no one answers when you call afterwards.','Room-wise QR-coded packing, checked at factory and again at site. Installed according to approved drawings, installation QC, handover, written warranty and after-sales support.','How do you track my materials, and who do I call after handover if something needs attention?',A+'home5/guide/q16.webp','Finish swatches','']
-  ];
-  var gGrid=$('#gGrid'),gPop=$('#gPop'),gWrap=$('#gWrap'),gBack=$('#gBack'),gCur=-1,gTimer=0,gCells=[];
-  function mobileG(){return window.innerWidth<=980||(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&window.innerWidth<=1100)}
-  function gNo(i){return ('0'+(i+1)).slice(-2)}
-  GD.forEach(function(g,i){
-    var b=document.createElement('button');
-    b.type='button';b.className='g2c';b.setAttribute('aria-haspopup','dialog');
-    b.innerHTML='<span class="g2c-ph"><img src="'+(i===5?g[7].replace('.webp','t.webp'):g[7])+'" alt="" loading="lazy" style="object-position:'+g[0]+'"></span><span class="g2c-tx"><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></span><i class="g2c-no">'+gNo(i)+'</i>';
-    gGrid.appendChild(b);gCells.push(b);
-    b.addEventListener('mouseenter',function(){if(!mobileG()){clearTimeout(gTimer);gTimer=setTimeout(function(){showG(i)},90)}});
-    b.addEventListener('focus',function(){if(!mobileG())showG(i)});
-    b.addEventListener('click',function(){if(mobileG()&&gCur===i){hideG()}else showG(i)});
-  });
-  function showG(i){
-    var g=GD[i],cell=gCells[i];
-    gCur=i;gCells.forEach(function(c,k){c.classList.toggle('on',k===i)});
-    gPop.innerHTML='<button type="button" class="pop-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'+
-      '<div class="pop-i" style="background:url('+g[7]+') '+g[0]+'/cover"><img src="'+g[7].replace('.webp','-hd.webp')+'" alt="" style="object-position:'+g[0]+'"><div class="cap">'+esc(g[8])+'</div></div>'+
-      '<div class="pop-t"><p class="pop-n">'+gNo(i)+'</p><h3>'+esc(g[1])+'</h3><p>'+esc(g[2])+'</p>'+
-      '<h4>In daily life:</h4><p>'+esc(g[3])+'</p><h4>The risk:</h4><p>'+esc(g[4])+'</p><h4>The Homworks standard:</h4><p>'+esc(g[5])+'</p><h4>What to ask:</h4><p>“'+esc(g[6])+'”</p>'+(g[9]?'<p>'+esc(g[9])+'</p>':'')+'</div>';
-    var tip=!mobileG();
-    gPop.classList.toggle('tip',tip);$('#guide').classList.toggle('tipping',tip);
-    gPop.style.width='';gPop.style.removeProperty('--p');
-    gPop.hidden=false;gPop.setAttribute('role',tip?'tooltip':'dialog');gPop.setAttribute('aria-label',g[1]);
-    $('.pop-x',gPop).addEventListener('click',hideG);
-    if(!tip){gPop.style.left=gPop.style.top='';gPop.scrollTop=0;gBack.hidden=false;return}
-    gBack.hidden=true;
-    /* the card sits inside the hovered column, a little below the row, and stays on screen */
-    var nav=$('#nav'),nb=nav?Math.max(0,nav.getBoundingClientRect().bottom):0,room=window.innerHeight-nb-16;
-    /* long cards: scale down first, then widen the text column until the card fits the screen */
-    if(gPop.offsetHeight>room)gPop.style.setProperty('--p',Math.max(.6,gPop.offsetWidth/897*room/gPop.offsetHeight)+'px');
-    for(var k=0;k<10&&gPop.offsetHeight>room&&gPop.offsetWidth+40<=gWrap.offsetWidth;k++)gPop.style.width=(gPop.offsetWidth+40)+'px';
-    var inset=cell.offsetWidth*75/744,pw=gPop.offsetWidth,ph=gPop.offsetHeight;
-    var left=i<8?cell.offsetLeft+inset:cell.offsetLeft+cell.offsetWidth-inset-pw;
-    left=Math.max(0,Math.min(left,gWrap.offsetWidth-pw));
-    var wt=gWrap.getBoundingClientRect().top;
-    var top=cell.offsetTop+cell.offsetHeight*122/185;
-    top=Math.min(top,window.innerHeight-8-ph-wt);
-    top=Math.max(top,nb+8-wt);
-    gPop.style.left=left+'px';gPop.style.top=top+'px';
-  }
-  function hideG(){clearTimeout(gTimer);gPop.hidden=true;gBack.hidden=true;gCells.forEach(function(c){c.classList.remove('on')});gCur=-1}
-  gWrap.addEventListener('mouseleave',function(){if(!mobileG()){clearTimeout(gTimer);gTimer=setTimeout(hideG,260)}});
-  gWrap.addEventListener('mouseenter',function(){clearTimeout(gTimer)});
-  gBack.addEventListener('click',hideG);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideG()});
-  document.addEventListener('click',function(e){if(gCur>-1&&!e.target.closest('#gWrap'))hideG()});
-
   /* philosophy quote: words light up as you scroll */
   (function(){
     var q=$('.quote blockquote'),sec=$('.quote');if(!q)return;
@@ -332,46 +260,91 @@
     window.addEventListener('resize',upd);upd();
   })();
 
-  /* testimonials */
-  var tt=$('#ttrack'),ts=$$('.tc',tt),ti=0;
-  function tUpdate(){
-    var step=ts[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(tt).columnGap)||120);
-    tt.style.transform='translateX('+(-ti*step)+'px)';
-    ts.forEach(function(s,k){s.classList.toggle('on',k===ti);var v=$('video',s);if(v){if(k===ti){var pl=v.play();if(pl&&pl.catch)pl.catch(function(){})}else v.pause()}});
-  }
-  $('#tprev').addEventListener('click',function(){ti=(ti-1+ts.length)%ts.length;tUpdate()});
-  $('#tnext').addEventListener('click',function(){ti=(ti+1)%ts.length;tUpdate()});
-  ts.forEach(function(s,k){s.addEventListener('click',function(){if(k!==ti){ti=k;tUpdate()}})});
-  window.addEventListener('resize',tUpdate);window.addEventListener('load',tUpdate);tUpdate();
-  requestAnimationFrame(function(){requestAnimationFrame(function(){tt.classList.add('ready')})});
-  var sx=null;
-  tt.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-  tt.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50){ti=Math.min(ts.length-1,Math.max(0,ti+(d<0?1:-1)));tUpdate()}sx=null});
-
-  /* count-up numbers */
+  /* factory film: takes the photo's place and plays silently while it is on screen */
   (function(){
-    var els=$$('.cnt');if(!els.length)return;
-    function fmt(n){return n.toLocaleString('en-US')}
-    function run(el){
-      var to=+el.dataset.to,suf=el.dataset.suf||'',t0=null,dur=1800;
-      function step(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e))+suf;if(p<1)requestAnimationFrame(step)}
-      el.textContent='0'+suf;requestAnimationFrame(step);
-    }
-    if(reduce||!('IntersectionObserver' in window))return;
-    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);run(e.target)}})},{threshold:.4});
-    els.forEach(function(el){o.observe(el)});
+    var frame=$('#facPhoto');if(!frame)return;
+    var photo=$('img',frame),button=$('#facSound'),label=$('span',button),film=frame.getAttribute('data-film');
+    var v=document.createElement('video'),source=document.createElement('source'),watching=false;
+    var quiet=!reduce&&!(navigator.connection&&navigator.connection.saveData)&&'IntersectionObserver' in window; /* no self-starting film for less-motion or data-saver visitors */
+    v.className='fac-video';v.muted=v.defaultMuted=v.loop=true;v.preload='none';
+    v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-label','Film: inside the Homworks factory');
+    v.poster=photo.getAttribute('src');
+    source.src=film;source.type='video/mp4';v.appendChild(source);
+    source.addEventListener('error',function(){                /* the film did not load: show the photo, but keep a way to play */
+      if(v.parentNode!==frame)return;
+      watching=false;v.controls=false;
+      frame.replaceChild(photo,v);frame.classList.remove('has-video');
+      label.textContent='Play the film';button.hidden=false;
+    });
+    function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    function fullScreen(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+    frame.replaceChild(v,photo);frame.classList.add('has-video');button.hidden=false;
+    if(!quiet)label.textContent='Play the film';
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){
+      var on=es[es.length-1].isIntersecting;
+      if(!on){if(!fullScreen())v.pause()}
+      else if(!watching&&quiet&&v.parentNode===frame)play();
+    },{threshold:.25}).observe(frame);
+    button.addEventListener('click',function(){                /* from the start, with sound and the usual controls */
+      if(v.parentNode!==frame){source.src=film+'?v='+Date.now();frame.replaceChild(v,photo);frame.classList.add('has-video');v.load()}
+      watching=true;button.hidden=true;
+      v.loop=false;v.muted=false;v.controls=true;
+      if(v.readyState)v.currentTime=0;
+      pauseStories(v);play();v.focus({preventScroll:true});
+    });
   })();
 
-  /* why homworks: expandable feature list */
+  /* testimonial videos: pressing a frame plays that video inside it */
+  var YT='https://www.youtube-nocookie.com';
+  function pauseStories(except){
+    $$('.vid video,.fac-video').forEach(function(v){if(v!==except&&!v.muted)v.pause()});
+    $$('.vid iframe').forEach(function(f){if(f!==except&&f.contentWindow)f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}',YT)});
+  }
+  function playInFrame(btn){
+    var holder=btn.parentNode,id=btn.getAttribute('data-youtube'),el;
+    if(id){
+      el=document.createElement('iframe');
+      el.title=btn.getAttribute('aria-label').replace('Play video: ','');
+      el.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+      el.setAttribute('allowfullscreen','');
+      el.referrerPolicy='strict-origin-when-cross-origin';     /* YouTube refuses to play without it */
+      el.src=YT+'/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
+    }else{
+      var file=btn.getAttribute('data-video'),s=document.createElement('source');
+      el=document.createElement('video');el.controls=true;el.autoplay=true;el.setAttribute('playsinline','');
+      s.src=btn.hasAttribute('data-failed')?file+'?v='+Date.now():file;s.type='video/mp4';el.appendChild(s);
+      el.poster=$('img',btn).getAttribute('src');
+      el.addEventListener('play',function(){pauseStories(el)});
+      s.addEventListener('error',function(){                   /* it did not load: give the frame back, ready to try again */
+        if(el.parentNode!==holder)return;
+        btn.setAttribute('data-failed','');holder.replaceChild(btn,el);
+      });
+    }
+    pauseStories(el);
+    holder.replaceChild(el,btn);
+    el.focus({preventScroll:true});
+  }
+  $$('.vid-play').forEach(function(btn){btn.addEventListener('click',function(){playInFrame(btn)})});
+  /* a testimonial that is scrolled out of sight stops talking */
+  if('IntersectionObserver' in window){
+    var away=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting||document.fullscreenElement||document.webkitFullscreenElement)return;
+      var v=$('video',en.target),f=$('iframe',en.target);
+      if(v)v.pause();
+      if(f&&f.contentWindow)f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}',YT);
+    })});
+    $$('.vid').forEach(function(li){away.observe(li)});
+  }
+
+  /* arriving with a section in the address (index.html#contact from another page): the page above is
+     still settling while it loads, so land on the section again until the visitor takes over */
   (function(){
-    var l=$('#wlist'),b=$('#wmore');if(!l||!b)return;
-    var base=null;
-    b.addEventListener('click',function(){
-      var open=l.classList.toggle('open');b.setAttribute('aria-expanded',open);
-      if(base===null)base=getComputedStyle(l).maxHeight;
-      l.style.maxHeight=open?l.scrollHeight+'px':'';
-      $('span',b).textContent=open?'Show fewer':'See all features';
-    });
+    var el=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    if(!el||el.tagName==='DIALOG')return;
+    var taken=false;
+    ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){window.addEventListener(ev,function(){taken=true},{passive:true,once:true})});
+    function land(){if(!taken)el.scrollIntoView({behavior:'instant',block:'start'})}
+    window.addEventListener('load',function(){[0,350,1000,2200].forEach(function(t){setTimeout(land,t)})});
   })();
 
   /* FAQ */

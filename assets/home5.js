@@ -103,7 +103,7 @@
 
   /* how it works: scroll-driven steps (desktop) / click accordion (mobile) */
   /* three stages (GET / SET / GO) of five points each; one photo per point */
-  var stages=$$('.stage'),pvImgs=$$('.pv-img img'),pillSpan=$('#pvPill span'),WORDS=['Get','Set','Go'];
+  var stages=$$('.stage'),pvImgs=$$('.pv-img img'),WORDS=['Get','Set','Go'];
   var ptTitle=$('#ptTitle'),ptWord=$('#ptWord'),ptNum=$('#ptNum'),ptFill=$('#ptCard .pbar i'),NPT=15,cur3=-1;
   function showPoint(n){
     if(n===cur3)return;cur3=n;
@@ -114,7 +114,6 @@
       $$('.stage-img img',s).forEach(function(im,j){im.classList.toggle('on',j===pt)});
     });
     pvImgs.forEach(function(im,k){im.classList.toggle('on',k===n)});
-    pillSpan.textContent='Stage '+(st+1)+' of 3 · '+WORDS[st];
     ptTitle.textContent=$('.bul li.on b',stages[st]).textContent;
     ptWord.textContent=WORDS[st].toUpperCase();ptNum.textContent=(pt+1)+' of 5';
     ptFill.style.width=((pt+1)*20)+'%';

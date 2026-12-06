@@ -194,14 +194,18 @@
   function setTemp(i){temp=Math.max(0,Math.min(3,i));paintLight()}
   [ltSw,srLt].forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();lit=!lit;paintLight()})});
   srTemps.forEach(function(b,i){b.addEventListener('click',function(){setTemp(i)})});
-  var drag=false;
+  /* the knob follows the pointer smoothly while dragging; the light jumps to the nearest stop and the knob settles on it at release */
+  var drag=false,PAD=16;
   function tempAt(e){
-    var r=klTrack.getBoundingClientRect(),f=r.width>r.height?(e.clientX-r.left)/r.width:(e.clientY-r.top)/r.height;
-    setTemp(Math.round(Math.max(0,Math.min(1,f))*3));
+    var r=klTrack.getBoundingClientRect(),wide=r.width>r.height,len=(wide?r.width:r.height)-PAD*2,pos=(wide?e.clientX-r.left:e.clientY-r.top)-PAD;
+    var f=Math.max(0,Math.min(1,len>0?pos/len:0));
+    var t=Math.round(f*3);if(t!==temp)setTemp(t);
+    if(drag)kl.style.setProperty('--p',f);
   }
-  kl.addEventListener('pointerdown',function(e){if(!lit)return;drag=true;if(kl.setPointerCapture)kl.setPointerCapture(e.pointerId);tempAt(e)});
+  function endDrag(){if(!drag)return;drag=false;kl.classList.remove('drag');kl.style.setProperty('--p',temp/3)}
+  kl.addEventListener('pointerdown',function(e){if(!lit)return;if(e.button>0)return;e.preventDefault();kl.focus({preventScroll:true});drag=true;kl.classList.add('drag');if(kl.setPointerCapture)kl.setPointerCapture(e.pointerId);tempAt(e)});
   kl.addEventListener('pointermove',function(e){if(drag)tempAt(e)});
-  ['pointerup','pointercancel'].forEach(function(n){kl.addEventListener(n,function(){drag=false})});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){kl.addEventListener(n,endDrag)});
   kl.addEventListener('keydown',function(e){
     if(!lit)return;
     var wide=klTrack.offsetWidth>klTrack.offsetHeight,k=e.key,to=null;

@@ -102,15 +102,24 @@
   }else $$('.rv').forEach(function(el){el.classList.add('in')});
 
   /* how it works: scroll-driven steps (desktop) / click accordion (mobile) */
-  var stages=$$('.stage'),pvImgs=$$('.pv-img img'),sCards=$$('.style-card'),pill=$('#pvPill'),pillSpan=$('span',pill);
-  var PILL=['Explore Designs','Approve your design','Fitted by our team'],cur3=-1;
-  function openStage(i){
-    if(i===cur3)return;cur3=i;
-    stages.forEach(function(s,k){var on=k===i;s.classList.toggle('open',on);$('.stage-btn',s).setAttribute('aria-expanded',on)});
-    pvImgs.forEach(function(im,k){im.classList.toggle('on',k===i)});
-    sCards.forEach(function(c,k){c.classList.toggle('off',k!==i)});
-    pillSpan.textContent=PILL[i];
+  /* three stages (GET / SET / GO) of five points each; one photo per point */
+  var stages=$$('.stage'),pvImgs=$$('.pv-img img'),pillSpan=$('#pvPill span'),WORDS=['Get','Set','Go'];
+  var ptTitle=$('#ptTitle'),ptWord=$('#ptWord'),ptNum=$('#ptNum'),ptFill=$('#ptCard .pbar i'),NPT=15,cur3=-1;
+  function showPoint(n){
+    if(n===cur3)return;cur3=n;
+    var st=Math.floor(n/5),pt=n%5;
+    stages.forEach(function(s,k){
+      var on=k===st;s.classList.toggle('open',on);$('.stage-btn',s).setAttribute('aria-expanded',on);
+      $$('.bul li',s).forEach(function(li,j){li.classList.toggle('on',on&&j===pt)});
+      $$('.stage-img img',s).forEach(function(im,j){im.classList.toggle('on',j===pt)});
+    });
+    pvImgs.forEach(function(im,k){im.classList.toggle('on',k===n)});
+    pillSpan.textContent='Stage '+(st+1)+' of 3 · '+WORDS[st];
+    ptTitle.textContent=$('.bul li.on b',stages[st]).textContent;
+    ptWord.textContent=WORDS[st].toUpperCase();ptNum.textContent=(pt+1)+' of 5';
+    ptFill.style.width=((pt+1)*20)+'%';
   }
+  function openStage(i){showPoint(i*5)}
   var track=$('#stepsTrack'),stepsEl=$('#steps'),headEl=$('.hiw-head'),deskQ=window.matchMedia('(min-width:981px)');
   function layoutSteps(){
     var hh=headEl.offsetHeight;document.documentElement.style.setProperty('--hh',hh+'px');
@@ -123,29 +132,24 @@
     var navH=headEl.offsetHeight;
     var p=(navH-r.top)/range; /* r.top reaches navH when pinned */
     p=Math.min(.9999,Math.max(0,p));
-    openStage(Math.floor(p*3));
+    showPoint(Math.floor(p*NPT));
+  }
+  function goPoint(n){
+    if(deskQ.matches){
+      var range=track.offsetHeight-stepsEl.offsetHeight,navH=headEl.offsetHeight;
+      var start=track.getBoundingClientRect().top+scrollY-navH;
+      window.scrollTo({top:start+range*((n+.5)/NPT),behavior:'smooth'});
+    }else showPoint(n);
   }
   stages.forEach(function(s,i){
-    $('.stage-btn',s).addEventListener('click',function(){
-      if(deskQ.matches){
-        var range=track.offsetHeight-stepsEl.offsetHeight,navH=headEl.offsetHeight;
-        var start=track.getBoundingClientRect().top+scrollY-navH;
-        window.scrollTo({top:start+range*((i+.5)/3),behavior:'smooth'});
-      }else openStage(i);
-    });
+    $('.stage-btn',s).addEventListener('click',function(){goPoint(i*5)});
+    $$('.bul li',s).forEach(function(li){li.addEventListener('click',function(){goPoint(+li.dataset.n)})});
   });
   layoutSteps();window.addEventListener('resize',function(){layoutSteps();stepScroll()});
   window.addEventListener('load',function(){layoutSteps();stepScroll()});
   window.addEventListener('scroll',stepScroll,{passive:true});
   deskQ.addEventListener&&deskQ.addEventListener('change',function(){cur3=-1;openStage(0);stepScroll()});
   stepScroll();
-  sCards.forEach(function(card){
-    var tiles=$$('.tile',card),pfill=$('.pbar i',card);
-    pfill.style.width=tiles[0].dataset.p+'%';
-    tiles.forEach(function(t){
-      t.addEventListener('mouseenter',function(){tiles.forEach(function(x){x.classList.remove('on')});t.classList.add('on');pfill.style.width=t.dataset.p+'%'});
-    });
-  });
 
   /* what we design: expanding cards (autoplay) that also drive the lower showcase */
   var P=[

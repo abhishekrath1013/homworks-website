@@ -426,7 +426,7 @@ body += full('<div class="wrap">%s</div>%s' % (sh('Units & styles', 'Cabinets th
     (None, ST('ward-2'), 'A walk-in wardrobe with open shelves', 'Wardrobe', 'Walk-in wardrobe', 'The dream wardrobe and an epitome of luxury.'),
     (None, ST('ward-3'), 'An L-shaped wardrobe corner', 'Wardrobe', 'L-shaped wardrobe', 'For those who want to use every bedroom corner.'),
     (None, ST('bed-3'), 'A bedroom with a cot and headboard', 'Bedroom', 'Cots', 'Hydraulic, storage and fabric-headboard cots.'),
-    (None, ST('kids-1'), 'A kids’ room with a bunk bed', 'Kids’ room', 'Bunk bed with steps', 'A bunk bed with a built-in staircase.')], 'Images are illustrative stock photography.')),
+    (None, ST('kids-1'), 'A kids’ room with a bunk bed', 'Kids’ room', 'Bunk bed with steps', 'A bunk bed with a built-in staircase.')])),
     'units', 'Units & styles', 'Console, partition, wall panel, TV, wardrobe, cot and bunk-bed units.')
 body += pxb(ST('kit-modern'), 'A modern kitchen with pendant lights', 'A spectrum of <em>texture &amp; colour.</em>', 'Lamination, membrane, acrylic and PU paint, in a wide range of designs, colours and finishes.')
 body += section(sh('Finishes', 'Four finishes, <em>every room.</em>') + bento([
@@ -463,8 +463,7 @@ body += full('<div class="wrap">%s</div>%s' % (sh('Room by room', 'Let’s start
     ('living-rooms.html', ST('living-tv'), 'A living room TV wall with a partition', 'Living', 'Living Room', 'From TV units to wall panels and partitions, we make your living room look good and work better.', 'Explore Living Rooms'),
     ('bedrooms.html', ST('bed-1'), 'A bedroom with a wooden headboard', 'Bedroom', 'Bedroom', 'From comfortable cots to stylish headboards, we design bedrooms that help you relax and unwind.', 'Explore Bedrooms'),
     ('wardrobes.html', ST('ward-2'), 'A walk-in wardrobe with open shelves', 'Storage', 'Wardrobes', 'Make the most of your space with wardrobes designed around your room and everyday needs.', 'Explore Wardrobes'),
-    ('bedrooms.html#kids-rooms', ST('kids-1'), 'A kids’ room with a bunk bed', 'Kids’ room', 'Kids’ Rooms', 'From beds and study tables to storage, we create spaces where children can sleep, study and play.', 'Explore Kids’ Rooms')],
-    'Images are illustrative stock photography.')), '', 'Room by room', 'Kitchen, living room, bedroom, wardrobes and kids’ rooms.')
+    ('bedrooms.html#kids-rooms', ST('kids-1'), 'A kids’ room with a bunk bed', 'Kids’ room', 'Kids’ Rooms', 'From beds and study tables to storage, we create spaces where children can sleep, study and play.', 'Explore Kids’ Rooms')])), '', 'Room by room', 'Kitchen, living room, bedroom, wardrobes and kids’ rooms.')
 body += section(sh('And more', 'Rooms made <em>to measure.</em>', 'We also design the little spaces that make your house feel like home.') + bento([
     ('text', '01', 'Home Office', 'A comfortable workspace with the right desk, shelves and storage to keep you organised.', 'w2'),
     ('text', '02', 'Pooja Room', 'Create a peaceful interior that brings a positive vibration to your home, with vastu-based planning if required.', 'w2'),
@@ -502,7 +501,7 @@ body += answer('Modular kitchens at Homworks', 'Every home has a different kitch
                'Choose from 6 layouts and 6 styles, made using quality materials and designed for everyday use.',
                'Designed around your kitchen. Made for everyday cooking.')
 body += full('<div class="wrap">%s</div>%s' % (sh('Six kitchen layouts', '6 layouts. <em>Find the one that fits your home.</em>', 'Whether you have a compact kitchen or a spacious one, we have a layout that works for your space.'),
-             rail([('kitchen-%s.html' % l['slug'], ST(KSTOCK[l['slug']]), '%s modular kitchen' % l['name'], 'Best for ' + KITCHEN_COPY[l['slug']][0], KITCHEN_COPY[l['slug']][1], KITCHEN_COPY[l['slug']][2]) for l in KL], 'Images are illustrative stock photography.')),
+             rail([('kitchen-%s.html' % l['slug'], ST(KSTOCK[l['slug']]), '%s modular kitchen' % l['name'], 'Best for ' + KITCHEN_COPY[l['slug']][0], KITCHEN_COPY[l['slug']][1], KITCHEN_COPY[l['slug']][2]) for l in KL])),
              '', 'Layouts', 'L-shaped, U-shaped, galley, one-wall, peninsular and island.')
 body += marquee(STYLES, 'big')
 body += section(sh('Six kitchen styles', '6 styles. <em>Pick the look you love.</em>', 'From traditional designs to modern finishes, choose a style that matches your home and personal taste.') + '<ul class="chips rv">' + ''.join('<li>%s</li>' % s for s in STYLES) + '</ul>', 'tight', 'Styles', 'Indian Classic to English Classic.')
@@ -562,7 +561,7 @@ body = hero_full([HOME, ('Interiors', 'interiors.html'), ('Living Rooms', None)]
 body += section(split(ST('living-2'), 'A modern living room with a wall-hung TV', 'Living rooms', 'A living room <em>that feels like home.</em>',
                       ['Your living room is where conversations happen, families come together and everyday moments become memories.',
                        'At Homworks, we create living spaces that balance comfort, functionality and design. From customised TV units and elegant wall panels to console tables and living partitions, every element is planned to complement your space and lifestyle.']))
-body += section(sh('The living room range', 'Find the right fit <em>for your living room.</em>', 'Explore our range of living room furniture and choose what works best for your space.') + rows([(u[0], u[1], ST(u[2]), u[3], None) for u in LR_UNITS]) + '<p class="note">Images are illustrative stock photography.</p>',
+body += section(sh('The living room range', 'Find the right fit <em>for your living room.</em>', 'Explore our range of living room furniture and choose what works best for your space.') + rows([(u[0], u[1], ST(u[2]), u[3], None) for u in LR_UNITS]),
                 '', 'The range', 'Console units, living partitions, wall panels and two types of TV units.')
 body += marquee(['Console', 'Partition', 'Wall panel', 'TV unit'], 'big')
 body += section(split(ST('living-3'), 'A floor-standing TV unit with shelves', 'TV units', 'Choose the TV unit <em>that fits your style.</em>',
@@ -598,8 +597,7 @@ body += full('<div class="wrap">%s</div>%s' % (sh('Bedroom furniture range', 'De
     (None, ST('bed-2'), 'A bed with a fabric headboard', 'A softer look for your bedroom.', 'Fabric Headboard', 'Add comfort and character to your bed with a fabric headboard. Choose a design and finish that complements your bedroom interiors.'),
     ('wardrobes.html', ST('ward-3'), 'An L-shaped wardrobe', 'Make every corner count.', 'L-Shaped Wardrobe', 'Use your bedroom corners better with an L-shaped wardrobe. Designed to make the most of available space while giving you room to organise your everyday essentials.'),
     ('wardrobes.html', ST('ward-2'), 'A walk-in wardrobe', 'Your own space for everything.', 'Walk-in Wardrobe', 'Create a dedicated space for your clothes, accessories and everyday essentials. A walk-in wardrobe can be planned with shelves, hanging spaces and storage sections to suit your needs.'),
-    (None, ST('kids-2'), 'A kids’ bunk bed', 'More room for little adventures.', 'Kids’ Bunk Bed with Steps', 'Make shared bedrooms more practical with a bunk bed and built-in staircase. A smart way to create separate sleeping spaces while making better use of the room.')],
-    'Images are illustrative stock photography.')), '', 'Cots & Headboards', 'Hydraulic cots, storage cots and fabric headboards.')
+    (None, ST('kids-2'), 'A kids’ bunk bed', 'More room for little adventures.', 'Kids’ Bunk Bed with Steps', 'Make shared bedrooms more practical with a bunk bed and built-in staircase. A smart way to create separate sleeping spaces while making better use of the room.')])), '', 'Cots & Headboards', 'Hydraulic cots, storage cots and fabric headboards.')
 body += section(split(ST('ward-1'), 'A walk-in wardrobe with wooden shelves', 'Wardrobes', 'A place <em>for everything.</em>',
                       ['A well-planned wardrobe makes your everyday routine easier. Whether you prefer an L-shaped wardrobe or a walk-in design, we help you make the most of your available space.'],
                       ['L-shaped and walk-in wardrobe designs', 'Storage planned around your everyday needs', 'E0-grade boards', '10-year warranty'], links=[('Explore Wardrobes', 'wardrobes.html', 'solid')], rev=True),
@@ -826,7 +824,7 @@ body += section(sh('Find your room', 'Start with the room <em>that matters most.
     ('living-rooms.html', ST('living-tv'), 'A living room TV wall', 'Living', 'Living rooms', P[1]['p']),
     ('bedrooms.html', ST('bed-1'), 'A bedroom', 'Bedroom', 'Bedrooms', P[3]['p']),
     ('wardrobes.html', ST('ward-2'), 'A walk-in wardrobe', 'Storage', 'Wardrobes', 'L-shaped corner wardrobes and walk-ins.'),
-    ('full-home-interiors.html', ST('living-2'), 'A finished living and dining room', 'Whole home', 'Full home interiors', P[0]['p'])], 'Room photos are illustrative stock photography.'), 'alt', 'Find your room', 'Kitchens, living rooms, bedrooms, wardrobes and full homes.')
+    ('full-home-interiors.html', ST('living-2'), 'A finished living and dining room', 'Whole home', 'Full home interiors', P[0]['p'])]), 'alt', 'Find your room', 'Kitchens, living rooms, bedrooms, wardrobes and full homes.')
 body += recap() + cta('Let’s build <em>yours next.</em>', 'Call for a free design and meet a Homworks designer within 24 hours.')
 add('projects', 'Completed Homes & Featured Works | Homworks', 'Featured Homworks homes in Bengaluru, Chennai and Hyderabad – bespoke interiors designed, made in our factory and installed by our own team.',
     body, 'projects.html', None, crumbs=[HOME, ('Projects', 'projects.html')], og='assets/home5/work-1.webp', typ='CollectionPage')

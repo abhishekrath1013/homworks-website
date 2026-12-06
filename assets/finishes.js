@@ -66,6 +66,7 @@
   ];
   var ICON={check:'M12 3 5 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3ZM9 12l2 2 4-4',layers:'M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5',leaf:'M5 19c0-8 5-14 15-14 0 9-5 15-13 14M5 19c3-5 6-8 10-10',home:'M4 11 12 4l8 7M6 10v9h12v-9M10 19v-5h4v5',palette:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-5-4-11-8-11ZM8 11h.01M12 8h.01M16 11h.01'};
   var LT=[['Extra Warm White','2700K'],['Warm White','3000K'],['Neutral White','4000K'],['Cool Daylight','6500K']];
+  var KC=['#f2a03a','#f7c066','#ebe4d6','#a9c8fa']; /* knob colour follows the light it selects */
 
   var F=[];
   GROUPS.forEach(function(g){g[1].forEach(function(f){F.push({s:f[0],n:f[1],d:f[2],g:g[0],full:f[3],pts:f[4]})})});
@@ -184,7 +185,8 @@
     niches.forEach(function(n){n.classList.toggle('off',!lit);n.setAttribute('data-temp',temp)});
     [ltSw,srLt].forEach(function(b){b.setAttribute('aria-checked',lit);$('.lt-t',b).textContent=lit?'Lights on':'Lights off'});
     $('#finLight').classList.toggle('off',!lit);kl.setAttribute('aria-disabled',!lit);
-    kl.style.setProperty('--p',temp/3);
+    kl.style.setProperty('--p',temp/3);kl.style.setProperty('--kc',KC[temp]);
+    $$('.kl-stop',kl).forEach(function(s,i){s.classList.toggle('on',i===temp)});
     $('#klName').textContent=LT[temp][0];$('#klK').textContent=LT[temp][1];
     kl.setAttribute('aria-valuenow',temp+1);kl.setAttribute('aria-valuetext',LT[temp][0]+', '+LT[temp][1]);
     srTemps.forEach(function(b,i){b.setAttribute('aria-pressed',i===temp);b.disabled=!lit});

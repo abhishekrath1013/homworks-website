@@ -35,6 +35,7 @@
 .sf-count{flex:none;text-align:right;margin-bottom:clamp(14px,1.7vw,28px);font:300 clamp(12px,.9vw,16px)/1 var(--jak);letter-spacing:.12em;color:rgba(251,247,241,.7)}
 .sf-count b{font-weight:400;color:#fbf7f1}
 .sf-count span{display:block;margin-top:11px;font:500 clamp(10px,.72vw,12.5px)/1 var(--jak);letter-spacing:.24em;text-transform:uppercase;color:rgba(251,247,241,.82)}
+@supports not (aspect-ratio:1/1){.sf-thumb:before{content:"";display:block;padding-top:66.67%}.sf-thumb img{position:absolute;inset:0}}
 @media(prefers-reduced-motion:reduce){
   .sf-slide,.sf-slide.on{transition:opacity .01s}
   .sf-slide .sf-fg,.sf-slide.on .sf-fg{transform:none;transition:none}

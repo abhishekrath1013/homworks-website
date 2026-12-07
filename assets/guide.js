@@ -1,19 +1,8 @@
-/* Shared by the homepage and the About page: the 16-question Interior Guide and the Why Homworks feature list. */
+/* Shared by the homepage and the About page: the 16-question Interior Guide. */
 (function(){
   'use strict';
   var $=function(s,r){return (r||document).querySelector(s)};
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-
-  /* why homworks: expandable feature list */
-  (function(){
-    var l=$('#wlist'),b=$('#wmore');if(!l||!b)return;
-    b.addEventListener('click',function(){
-      var open=l.classList.toggle('open');b.setAttribute('aria-expanded',open);
-      l.style.maxHeight=open?l.scrollHeight+'px':'';
-      $('span',b).textContent=open?'Show less':'See all features';
-    });
-    window.addEventListener('resize',function(){if(l.classList.contains('open')){l.style.maxHeight='none';l.style.maxHeight=l.scrollHeight+'px'}});
-  })();
 
   if(!$('#gGrid'))return;
   /* interior guide: 16 questions in two columns, hover / tap for the detail card */

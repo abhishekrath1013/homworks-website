@@ -424,9 +424,9 @@ em.ser{font-family:var(--serif);font-style:italic;font-weight:300;font-variation
 @media(max-width:1000px){.foot-cols{grid-template-columns:1fr 1fr;gap:34px 20px}.fc-brand,.fc-contact{grid-column:1/-1}}
 @media(max-width:600px){.foot-bot{flex-direction:column;align-items:flex-start}}
 
-.wa{position:fixed;right:22px;bottom:22px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--teal);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .25s}
+.wa{position:fixed;right:22px;bottom:22px;z-index:40;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .25s}
 .wa:hover{transform:scale(1.07)}
-.wa svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wa svg{width:32px;height:32px;fill:#fff}
 
 /* ============ ARROW BUTTONS (one style site-wide) ============ */
 .rail-nav button,.fan-nav button,.t-nav button{width:43px;height:43px;border-radius:50%;border:1px solid #494949;display:grid;place-items:center;background:transparent;transition:background .2s,border-color .2s,transform .15s,opacity .2s}
@@ -712,12 +712,12 @@ em.ser{font-family:var(--serif);font-style:italic;font-weight:300;font-variation
 .lt-trk b{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .25s}
 .lt-sw[aria-checked=true] .lt-trk{background:#e497a3}
 .lt-sw[aria-checked=true] .lt-trk b{transform:translateX(16px)}
-.kl{--p:.3333;--kc:#f6bd5e;display:flex;justify-content:flex-start;width:100%;height:calc(var(--u)*252);margin-top:calc(var(--u)*24);padding:0 0 0 calc(var(--u)*34);cursor:pointer;touch-action:none;outline:0;transition:opacity .35s}
-.kl-track{--pad:16px;--rng:calc(100% - var(--pad)*2);position:relative;flex:none;width:14px;height:100%;border-radius:999px;background:linear-gradient(180deg,#f4a23a calc(var(--pad)),#fcd08a calc(var(--pad) + var(--rng)*.3333),#f7f3ec calc(var(--pad) + var(--rng)*.6667),#b4d0ff calc(100% - var(--pad)));box-shadow:0 0 0 2px rgba(255,255,255,.85),0 3px 10px rgba(90,70,40,.18)}
-.kl-stop{position:absolute;left:50%;top:calc(var(--pad) + var(--rng)*var(--s));width:4px;height:4px;border-radius:50%;background:rgba(70,60,45,.35);transform:translate(-50%,-50%)}
+.kl{--p:.3333;--kc:#f6bd5e;display:flex;justify-content:flex-start;width:100%;height:calc(var(--u)*252);margin-top:calc(var(--u)*24);padding:0 0 0 calc(var(--u)*34 + 5px);cursor:pointer;touch-action:none;outline:0;transition:opacity .35s}
+.kl-track{--pad:16px;--rng:calc(100% - var(--pad)*2);position:relative;flex:none;width:4px;height:100%;border-radius:999px;background:linear-gradient(180deg,#f4a23a calc(var(--pad)),#fcd08a calc(var(--pad) + var(--rng)*.3333),#f7f3ec calc(var(--pad) + var(--rng)*.6667),#b4d0ff calc(100% - var(--pad)));box-shadow:0 0 0 1px rgba(90,70,40,.14)}
+.kl-stop{position:absolute;left:50%;top:calc(var(--pad) + var(--rng)*var(--s));width:2px;height:2px;border-radius:50%;background:rgba(60,50,35,.55);transform:translate(-50%,-50%)}
 .kl-stop::after{content:attr(data-k);position:absolute;left:calc(var(--u)*38);top:50%;transform:translateY(-50%);font:500 max(10.5px,calc(var(--t)*12.5))/1 var(--man);letter-spacing:.04em;color:#8a847a;transition:color .25s}
 .kl-stop.on::after{color:#2c2a26;font-weight:700}
-.kl-knob{position:absolute;left:50%;top:calc(var(--pad) + var(--rng)*var(--p));width:24px;height:24px;border:4px solid #fff;border-radius:50%;background:var(--kc);box-shadow:0 0 0 1px rgba(60,50,35,.12),0 0 18px var(--kc),0 4px 10px rgba(60,45,25,.22);transform:translate(-50%,-50%);transition:top .25s,left .25s,background .25s,box-shadow .25s}
+.kl-knob{position:absolute;left:50%;top:calc(var(--pad) + var(--rng)*var(--p));width:22px;height:22px;border:4px solid #fff;border-radius:50%;background:var(--kc);box-shadow:0 0 0 1px rgba(60,50,35,.12),0 0 18px var(--kc),0 4px 10px rgba(60,45,25,.22);transform:translate(-50%,-50%);transition:top .25s,left .25s,background .25s,box-shadow .25s}
 .kl.drag .kl-knob{transition:background .25s,box-shadow .25s;cursor:grabbing}
 .kl-knob svg{display:none}
 .kl:focus-visible .kl-knob{outline:2px solid var(--teal);outline-offset:3px}
@@ -754,9 +754,9 @@ em.ser{font-family:var(--serif);font-style:italic;font-weight:300;font-variation
   .fin-rail{width:min(100%,440px);align-self:center;margin-top:18px}
   .fin-light{width:min(100%,340px);margin-top:0;padding:16px 20px 18px;border-radius:26px}
   .kl{width:100%;height:62px;margin-top:10px;padding:0 14px;align-items:flex-start;touch-action:pan-y}
-  .kl-track{width:100%;height:14px;margin-top:8px;background:linear-gradient(90deg,#f4a23a calc(var(--pad)),#fcd08a calc(var(--pad) + var(--rng)*.3333),#f7f3ec calc(var(--pad) + var(--rng)*.6667),#b4d0ff calc(100% - var(--pad)))}
+  .kl-track{width:100%;height:4px;margin-top:13px;background:linear-gradient(90deg,#f4a23a calc(var(--pad)),#fcd08a calc(var(--pad) + var(--rng)*.3333),#f7f3ec calc(var(--pad) + var(--rng)*.6667),#b4d0ff calc(100% - var(--pad)))}
   .kl-stop{left:calc(var(--pad) + var(--rng)*var(--s));top:50%}
-  .kl-stop::after{left:50%;top:calc(100% + 14px);transform:translateX(-50%);font-size:10.5px}
+  .kl-stop::after{left:50%;top:calc(100% + 15px);transform:translateX(-50%);font-size:10.5px}
   .kl-knob{left:calc(var(--pad) + var(--rng)*var(--p));top:50%}
   .kl-lab{margin-top:4px}
   .kl-lab>span,.kl-lab small{display:inline;font-size:13px}

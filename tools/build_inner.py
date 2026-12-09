@@ -930,7 +930,7 @@ def page_html(slug_, p):
 </main>
 %s
 %s%s<script src="assets/inner.js?v=r8"></script>%s
-<script src="assets/expo.js?v=2"></script>
+<script src="assets/expo.js?v=3"></script>
 </body>
 </html>
 ''' % (e(p['title']), e(p['desc']), url, e(p['title']), e(p['desc']), url, SITE, p['og'], '<link rel="stylesheet" href="assets/%s.css?v=u2">' % p['ext'] if p['ext'] else '', '\n  '.join(ld(x) for x in lds), header_html(p['active'] if p['active'] in ('interiors.html', 'projects.html', 'locations.html', 'about-us.html', 'contact.html') else ''), p['body'], footer_html(), '<script src="assets/%s.js?v=r3"></script>\n' % p['pre'] if p['pre'] else '', '<script defer src="https://commonscripts.in/news-ad-2026/submit.js?v=20261201-reconnected"></script>' if 'id="leadForm"' in p['body'] else '', '<script src="assets/%s.js?v=u1"></script>' % p['ext'] if p['ext'] else '')
@@ -952,17 +952,39 @@ FORWARD = '''<!doctype html>
 ''' % SITE
 HIDDEN = set() if SHOW_CONTACT else {'contact'}
 
+# ------------------------------------------------------------------ 404 page (not in the sitemap, not linked, not in BUILT)
+_b404 = hero_type([], 'Error 404', 'This page could not be found',
+                  'The address may have changed, or the page may no longer exist. Head back to the homepage, or pick one of these.',
+                  [('Back to the homepage', 'index.html', 'solid'), ('Book a FREE consultation', 'contact.html', 'line')])
+_b404 += section('<ul class="nf-links rv" style="display:flex;flex-wrap:wrap;gap:12px 28px;list-style:none;margin:0;padding:0;justify-content:center">%s</ul>' % ''.join(
+    '<li><a href="%s">%s</a></li>' % (u, e(t)) for t, u in [('Interiors', 'interiors.html'), ('Modular kitchens', 'modular-kitchens.html'), ('Living rooms', 'living-rooms.html'),
+                                                              ('Bedrooms', 'bedrooms.html'), ('Wardrobes', 'wardrobes.html'), ('Why Homworks', 'why-homworks.html'), ('Locations', 'locations.html')]))
+PAGES['404'] = dict(title='Page not found | Homworks', desc='This Homworks page could not be found.', body=_b404, active='', faq=None, extra=[], crumbs=[], og='assets/stock/kit-warm.webp', typ='WebPage', ext=None, pre=None)
+
+
+def make_404(h):
+    """The 404 is served at any address, so every local link becomes root-absolute; no canonical, no JSON-LD, noindex."""
+    h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', h)
+    h = re.sub(r'\s*<link rel="canonical"[^>]*>', '', h)
+    h = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', '', h, flags=re.S)
+    h = re.sub(r'(href|src|poster)="(?!https?:|//|#|mailto:|tel:|/|data:|javascript:)([^"]+)"', lambda m: '%s="/%s"' % (m.group(1), m.group(2)), h)
+    h = re.sub(r'(srcset|data-src)="(?!https?:|//|/)([^"]+)"', lambda m: '%s="/%s"' % (m.group(1), m.group(2)), h)
+    return h
+
+
 LOC_ONLY_CSS = ('<style>/* Locations page shows only the locations for now: the intro, header text and image strip are hidden. Delete this block to bring them back. */'
                 'main#top>.ht,main#top>.wrap.ans{display:none!important}main#top>#our-locations{padding-top:clamp(60px,5vw,90px)}</style>')
 for slug_, p in PAGES.items():
     out = FORWARD if slug_ in HIDDEN else page_html(slug_, p)
     if not SHOW_CONTACT:
         out = out.replace('href="contact.html"', 'href="%s"' % CONTACT)
+    if slug_ == '404':
+        out = make_404(out)
     if slug_ == 'locations':   # Locations page shows only the locations for now (kept here so a rebuild does not lose it)
         out = out.replace('</head>', LOC_ONLY_CSS + '\n</head>', 1)
     open(os.path.join(ROOT, slug_ + '.html'), 'w', encoding='utf-8').write(out)
 
-urls = [(SITE + '/', '1.0')] + [(SITE + '/' + s + '.html', '0.8' if s in ('interiors', 'why-homworks', 'faqs', 'contact', 'locations') else '0.7') for s in PAGES if s not in HIDDEN]
+urls = [(SITE + '/', '1.0')] + [(SITE + '/' + s + '.html', '0.8' if s in ('interiors', 'why-homworks', 'faqs', 'contact', 'locations') else '0.7') for s in PAGES if s not in HIDDEN and s != '404']
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     '  <url><loc>%s</loc><priority>%s</priority></url>\n' % u for u in urls) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)

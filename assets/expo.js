@@ -4,7 +4,7 @@
 (function(){
   var ENABLED=true, UNTIL='2026-12-12';   /* last day of the show (IST): the pop-up and the strip under the hero switch themselves off after it */
   var EVENT='ZAK Doors & Windows Expo', HALL='Hall No: 2', STALL='Stall DB1 & DB2';
-  var CTA_LABEL='Book a meeting', CTA_HREF='index.html#contact';
+  var CTA_LABEL='Book a meeting', CTA_HREF='/index.html#contact';
   var over=!ENABLED||(UNTIL&&Date.now()>new Date(UNTIL+'T23:59:59+05:30').getTime());
   if(over){var st=document.querySelector('.expo-strip');if(st)st.parentNode.removeChild(st);return}
 

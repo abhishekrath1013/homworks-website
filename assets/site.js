@@ -393,7 +393,7 @@ function navItem(href,label,mega){
  </div></div>`;
 }
 function mobileNavHTML(){
- const top=[['interiors.html','Interiors'],['projects.html','Projects'],['why-homworks.html','Why Homworks'],['locations.html','Locations'],['resources.html','Resources'],['contact.html','Contact']];
+ const top=[['interiors.html','Interiors'],['projects.html','Projects'],['why-homworks.html','Why Homworks'],['resources.html','Resources'],['contact.html','Contact']];
  return top.map(x=>`<a href="${x[0]}">${x[1]}</a>`).join('')+`<a href="get-a-quote.html" style="color:var(--ink)">Get a free quote <svg class='hw-i' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M5 12h14M13 6l6 6-6 6'/></svg></a>`;
 }
 function chromeHeader(){
@@ -405,7 +405,6 @@ function chromeHeader(){
  </nav>
  <a href="index.html" class="brand-center" aria-label="Homworks home"><img class="brand-logo" src="assets/logo-footer.png" alt="Homworks"></a>
  <div class="nav-side side-r">
- ${navItem('locations.html','Locations',MEGA.locations)}
  <div class="nav-item"><a href="resources.html">Resources</a></div>
  <div class="nav-item"><a href="contact.html">Contact</a></div>
  <a href="get-a-quote.html" class="nav-cta"><span>Get a free quote</span></a>

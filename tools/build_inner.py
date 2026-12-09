@@ -952,10 +952,14 @@ FORWARD = '''<!doctype html>
 ''' % SITE
 HIDDEN = set() if SHOW_CONTACT else {'contact'}
 
+LOC_ONLY_CSS = ('<style>/* Locations page shows only the locations for now: the intro, header text and image strip are hidden. Delete this block to bring them back. */'
+                'main#top>.ht,main#top>.wrap.ans{display:none!important}main#top>#our-locations{padding-top:clamp(60px,5vw,90px)}</style>')
 for slug_, p in PAGES.items():
     out = FORWARD if slug_ in HIDDEN else page_html(slug_, p)
     if not SHOW_CONTACT:
         out = out.replace('href="contact.html"', 'href="%s"' % CONTACT)
+    if slug_ == 'locations':   # Locations page shows only the locations for now (kept here so a rebuild does not lose it)
+        out = out.replace('</head>', LOC_ONLY_CSS + '\n</head>', 1)
     open(os.path.join(ROOT, slug_ + '.html'), 'w', encoding='utf-8').write(out)
 
 urls = [(SITE + '/', '1.0')] + [(SITE + '/' + s + '.html', '0.8' if s in ('interiors', 'why-homworks', 'faqs', 'contact', 'locations') else '0.7') for s in PAGES if s not in HIDDEN]

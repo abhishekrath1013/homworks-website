@@ -377,10 +377,19 @@
   });
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var bad=$$('input,select',form).filter(function(f){return !flag(f)});
+    var bad=$$('input,select',form).filter(function(f){return f.name!=='company'&&!flag(f)});
     if(bad.length){bad[0].focus();return}
-    $('#ok').classList.add('show');
-    $('button[type=submit]',form).firstChild.textContent='Request received ';
+    /* same intake as the WordPress landing page (commonscripts.in, brand "homworks"); an Indian number goes out as its 10 digits */
+    var ph=form.elements.phone,d=ph.value.replace(/\D/g,'');
+    if(ph.value.charAt(0)!=='+'||d.indexOf('91')===0){
+      if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);
+      if(d.length===11&&d.charAt(0)==='0')d=d.slice(1);
+      if(/^[6-9]\d{9}$/.test(d))ph.value=d;
+    }
+    var ok=$('#ok');
+    function say(m,err){ok.textContent=m;ok.classList.toggle('err',!!err);ok.classList.add('show')}
+    if(typeof window.newsAd2026Submit!=='function'){say('Please refresh the page and try again.',true);return}
+    window.newsAd2026Submit(form,'homworks',function(m){say(m,/could not|refresh/i.test(m))});
   });
 })();
 

@@ -878,7 +878,7 @@ body = hero_split([HOME, ('Contact', None)], 'Contact', 'Make room for <em>finer
 body += section('<div class="contact"><form class="formcard rv" id="leadForm" novalidate><h2>Tell us a little about your home</h2><p class="fs">Our Homworks designer will call you within 24 hours to arrange your complimentary consultation.</p>'
                 '<input required name="name" placeholder="Your full name" autocomplete="name" aria-label="Your full name"><div class="row"><input required type="tel" name="phone" placeholder="Phone number" autocomplete="tel" aria-label="Phone number"><input required type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address"></div>'
                 '<select name="city" aria-label="Select your city"><option value="">Select your city</option>%s</select><select name="need" aria-label="What are you planning?"><option value="">What are you planning?</option>%s</select>'
-                '<button class="btn pink" type="submit">Book my free consultation</button><p class="note">By submitting, you agree to receive a call or WhatsApp from Homworks about your project. We respect your privacy.</p>'
+                '<input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn pink" type="submit">Book my free consultation</button><p class="note">By submitting, you agree to receive a call or WhatsApp from Homworks about your project. We respect your privacy.</p>'
                 '<div class="ok" id="ok" role="status">Your consultation request is in. We will be in touch very soon.</div></form>'
                 '<ul class="cl rv d1"><li><b>Call us</b><span><a href="tel:%s">%s</a> (toll-free)</span></li><li><b>Email</b><span><a href="mailto:%s">%s</a></span></li><li><b>Coimbatore office</b><span>%s</span></li>'
                 '<li><b>Other centres</b><span>%s</span></li></ul></div>' % (opts, needs, PHONE_TEL, PHONE, EMAIL, EMAIL, CITIES[0]['address'],
@@ -919,7 +919,7 @@ def page_html(slug_, p):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Manrope:wght@200..800&family=Public+Sans:wght@600&display=swap" rel="stylesheet">
   <script>(function(d){var e=d.documentElement;e.className+=' js';setTimeout(function(){if(!window.__hw5)e.classList.add('motion-off')},2600)})(document)</script>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/home5.css?v=r53"><link rel="stylesheet" href="assets/inner.css?v=r7"><link rel="stylesheet" href="assets/inner-fx.css?v=r13">%s
+  <link rel="stylesheet" href="assets/home5.css?v=r54"><link rel="stylesheet" href="assets/inner.css?v=r8"><link rel="stylesheet" href="assets/inner-fx.css?v=r13">%s
   %s
 </head>
 <body class="inner">
@@ -929,10 +929,10 @@ def page_html(slug_, p):
 %s
 </main>
 %s
-%s<script src="assets/inner.js?v=r7"></script>%s
+%s%s<script src="assets/inner.js?v=r8"></script>%s
 </body>
 </html>
-''' % (e(p['title']), e(p['desc']), url, e(p['title']), e(p['desc']), url, SITE, p['og'], '<link rel="stylesheet" href="assets/%s.css?v=u2">' % p['ext'] if p['ext'] else '', '\n  '.join(ld(x) for x in lds), header_html(p['active'] if p['active'] in ('interiors.html', 'projects.html', 'locations.html', 'about-us.html', 'contact.html') else ''), p['body'], footer_html(), '<script src="assets/%s.js?v=r3"></script>\n' % p['pre'] if p['pre'] else '', '<script src="assets/%s.js?v=u1"></script>' % p['ext'] if p['ext'] else '')
+''' % (e(p['title']), e(p['desc']), url, e(p['title']), e(p['desc']), url, SITE, p['og'], '<link rel="stylesheet" href="assets/%s.css?v=u2">' % p['ext'] if p['ext'] else '', '\n  '.join(ld(x) for x in lds), header_html(p['active'] if p['active'] in ('interiors.html', 'projects.html', 'locations.html', 'about-us.html', 'contact.html') else ''), p['body'], footer_html(), '<script src="assets/%s.js?v=r3"></script>\n' % p['pre'] if p['pre'] else '', '<script defer src="https://commonscripts.in/news-ad-2026/submit.js?v=20261201-reconnected"></script>' if 'id="leadForm"' in p['body'] else '', '<script src="assets/%s.js?v=u1"></script>' % p['ext'] if p['ext'] else '')
 
 
 FORWARD = '''<!doctype html>

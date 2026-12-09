@@ -187,3 +187,5 @@ a.card:hover .more svg{transform:translateX(4px)}
 /* no italics on the inner pages: emphasised words read exactly like the rest of their heading */
 body.inner :is(h1,h2,h3) em{font:inherit;letter-spacing:inherit;color:inherit}
 body.inner :is(em,i,cite,address){font-style:normal}
+.formcard .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.formcard .ok.err{background:#fde8e8;color:#9b1c1c}

@@ -996,3 +996,9 @@ em.ser{font-family:var(--serif);font-style:italic;font-weight:300;font-variation
 @media(min-width:600px) and (max-width:900px){.loc-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
 .lead-form .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .lead-form .ok.err{background:#fde8e8;color:#9b1c1c}
+/* expo strip under the hero: full width on desktop, swipeable at a readable size on phones */
+.expo-strip{background:#e7f5ff}
+.expo-strip .es-scroll{max-width:1600px;margin:0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.expo-strip .es-scroll::-webkit-scrollbar{display:none}
+.expo-strip img{display:block;width:100%;height:auto}
+@media(max-width:900px){.expo-strip img{width:1030px;max-width:none}}

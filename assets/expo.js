@@ -1,12 +1,12 @@
 /* ZAK Doors & Windows Expo pop-up (same card as the Prominance UPVC site).
    Injects itself on every page and shows on EVERY load, about 2.8s after the page opens.
-   To take it down: set ENABLED=false, or set UNTIL to the last day of the show ('YYYY-MM-DD'). */
+   To take both down early: set ENABLED=false. To change the end of the show: set UNTIL ('YYYY-MM-DD'). */
 (function(){
-  var ENABLED=true, UNTIL=null;
+  var ENABLED=true, UNTIL='2026-12-12';   /* last day of the show (IST): the pop-up and the strip under the hero switch themselves off after it */
   var EVENT='ZAK Doors & Windows Expo', HALL='Hall No: 2', STALL='Stall DB1 & DB2';
   var CTA_LABEL='Book a meeting', CTA_HREF='index.html#contact';
-  if(!ENABLED)return;
-  if(UNTIL&&Date.now()>new Date(UNTIL+'T23:59:59').getTime())return;
+  var over=!ENABLED||(UNTIL&&Date.now()>new Date(UNTIL+'T23:59:59+05:30').getTime());
+  if(over){var st=document.querySelector('.expo-strip');if(st)st.parentNode.removeChild(st);return}
 
   var s=document.currentScript,base=s&&s.src?s.src.replace(/[^\/]*(\?.*)?$/,''):'assets/';
   var css=document.createElement('link');css.rel='stylesheet';css.href=base+'expo.css?v=1';document.head.appendChild(css);

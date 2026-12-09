@@ -930,7 +930,7 @@ def page_html(slug_, p):
 </main>
 %s
 %s%s<script src="assets/inner.js?v=r8"></script>%s
-<script src="assets/expo.js?v=1"></script>
+<script src="assets/expo.js?v=2"></script>
 </body>
 </html>
 ''' % (e(p['title']), e(p['desc']), url, e(p['title']), e(p['desc']), url, SITE, p['og'], '<link rel="stylesheet" href="assets/%s.css?v=u2">' % p['ext'] if p['ext'] else '', '\n  '.join(ld(x) for x in lds), header_html(p['active'] if p['active'] in ('interiors.html', 'projects.html', 'locations.html', 'about-us.html', 'contact.html') else ''), p['body'], footer_html(), '<script src="assets/%s.js?v=r3"></script>\n' % p['pre'] if p['pre'] else '', '<script defer src="https://commonscripts.in/news-ad-2026/submit.js?v=20261201-reconnected"></script>' if 'id="leadForm"' in p['body'] else '', '<script src="assets/%s.js?v=u1"></script>' % p['ext'] if p['ext'] else '')

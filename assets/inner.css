@@ -141,6 +141,7 @@ a.card:hover .more svg{transform:translateX(4px)}
 .formcard input,.formcard select,.formcard textarea{width:100%;background:#f7f8f8;border:1px solid #e1e6e4;border-radius:6px;padding:0 14px;height:52px;font:400 14px var(--jak);color:#222;outline:0;appearance:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .2s}
 .formcard textarea{height:110px;padding:14px;resize:vertical}
 .formcard input:focus,.formcard select:focus,.formcard textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(9,155,159,.18)}
+.formcard input.invalid,.formcard select.invalid,.formcard textarea.invalid,.formcard input.invalid:focus,.formcard select.invalid:focus{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.22)}
 .formcard select{background:#f7f8f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230a7b80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
 .formcard .ok{display:none;background:#e3f6ec;color:#17603c;border-radius:6px;padding:12px 14px;font:600 13px var(--man)}.formcard .ok.show{display:block}
 .formcard .note{font:400 11px/1.6 var(--jak);color:#7a8684;margin:0}

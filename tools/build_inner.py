@@ -919,7 +919,7 @@ def page_html(slug_, p):
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Manrope:wght@200..800&family=Public+Sans:wght@600&display=swap" rel="stylesheet">
   <script>(function(d){var e=d.documentElement;e.className+=' js';setTimeout(function(){if(!window.__hw5)e.classList.add('motion-off')},2600)})(document)</script>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/home5.css?v=r52"><link rel="stylesheet" href="assets/inner.css?v=r6"><link rel="stylesheet" href="assets/inner-fx.css?v=r13">%s
+  <link rel="stylesheet" href="assets/home5.css?v=r53"><link rel="stylesheet" href="assets/inner.css?v=r7"><link rel="stylesheet" href="assets/inner-fx.css?v=r13">%s
   %s
 </head>
 <body class="inner">
@@ -929,7 +929,7 @@ def page_html(slug_, p):
 %s
 </main>
 %s
-%s<script src="assets/inner.js?v=r6"></script>%s
+%s<script src="assets/inner.js?v=r7"></script>%s
 </body>
 </html>
 ''' % (e(p['title']), e(p['desc']), url, e(p['title']), e(p['desc']), url, SITE, p['og'], '<link rel="stylesheet" href="assets/%s.css?v=u2">' % p['ext'] if p['ext'] else '', '\n  '.join(ld(x) for x in lds), header_html(p['active'] if p['active'] in ('interiors.html', 'projects.html', 'locations.html', 'about-us.html', 'contact.html') else ''), p['body'], footer_html(), '<script src="assets/%s.js?v=r3"></script>\n' % p['pre'] if p['pre'] else '', '<script src="assets/%s.js?v=u1"></script>' % p['ext'] if p['ext'] else '')

@@ -114,15 +114,38 @@
     $$('#faqAll .faqg').forEach(function(g){fo.observe(g)});
   }
 
-  /* front-end form (same behaviour as the homepage form) */
+  /* front-end form (same behaviour as the homepage form): a wrong entry turns the box stroke red */
   var form=$('#leadForm');
-  if(form)form.addEventListener('submit',function(e){
+  if(form){
+  var NAME_RE=/^[\p{L}][\p{L}\p{M} .'’-]*$/u;
+  function okField(f){
+    var v=f.value.trim();
+    if(!v)return !f.required;
+    if(f.name==='name')return v.length>1&&NAME_RE.test(v);
+    if(f.name==='email')return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if(f.name==='phone'){
+      if(/[^\d\s()+-]/.test(v))return false;
+      var d=v.replace(/\D/g,'');
+      if(v.charAt(0)==='+'&&d.indexOf('91')!==0)return d.length>=8&&d.length<=15;
+      if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);
+      if(d.length===11&&d.charAt(0)==='0')d=d.slice(1);
+      return /^[6-9]\d{9}$/.test(d);
+    }
+    return true;
+  }
+  function flag(f){var ok=okField(f);f.classList.toggle('invalid',!ok);if(ok)f.removeAttribute('aria-invalid');else f.setAttribute('aria-invalid','true');return ok}
+  $$('input,select',form).forEach(function(f){
+    f.addEventListener('input',function(){if(f.classList.contains('invalid'))flag(f)});
+    f.addEventListener('change',function(){if(f.classList.contains('invalid'))flag(f)});
+    f.addEventListener('blur',function(){if(f.value.trim())flag(f)});
+  });
+  form.addEventListener('submit',function(e){
     e.preventDefault();
-    var bad=$$('[required]',form).filter(function(f){return !f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value))});
-    $$('input,select',form).forEach(function(f){f.style.borderColor=''});
-    if(bad.length){bad.forEach(function(f){f.style.borderColor='#d9534f'});bad[0].focus();return}
+    var bad=$$('input,select',form).filter(function(f){return !flag(f)});
+    if(bad.length){bad[0].focus();return}
     $('#ok').classList.add('show');
   });
+  }
 /* images: keep native lazy loading for the first paint, then pull every remaining image in
    (nearest to the viewport first) so nothing is still loading when you scroll to it */
 (function(){

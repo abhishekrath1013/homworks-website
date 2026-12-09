@@ -376,6 +376,7 @@ em.ser{font-family:var(--serif);font-style:italic;font-weight:300;font-variation
 .lead-form select{color:#0a7b80;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230a7b80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
 .lead-form input::placeholder{color:#9a9a9a}
 .lead-form input:focus,.lead-form select:focus{border-color:#14a3a0;box-shadow:0 0 0 3px rgba(20,163,160,.25)}
+.lead-form input.invalid,.lead-form select.invalid,.lead-form input.invalid:focus,.lead-form select.invalid:focus{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.3)}
 .lead-form button[type=submit]{height:clamp(52px,4.2vw,62px);margin-top:6px;background:#e8899b;color:#fff;border-radius:2px;font:600 clamp(10.56px,0.836vw,12.32px) var(--pub);letter-spacing:.05em;text-transform:uppercase;transition:background .25s,transform .25s}
 .lead-form button[type=submit]:hover{background:#dd7487;transform:translateY(-2px)}
 .lead-form .note{margin:6px 0 0;text-align:center;font:400 11px/1.6 var(--jak);color:rgba(255,255,255,.9)}

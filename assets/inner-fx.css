@@ -128,7 +128,7 @@
 /* ---------- bento ---------- */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(212px,auto);gap:clamp(12px,1.2vw,20px)}
 .bt{position:relative;margin:0;border-radius:22px;overflow:hidden}
-.bt.w2{grid-column:span 2}.bt.h2{grid-row:span 2}
+.bt.w2{grid-column:span 2}.bt.r2{grid-row:span 2}
 .bt-i{background:#173c3e;min-height:212px}
 .bt-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .bt-i:hover img{transform:scale(1.06)}
@@ -265,7 +265,7 @@
   .tlv{--lx:9px}.tv{padding-left:40px}.tv-d{position:static;display:block;width:auto;text-align:left;margin:0 0 6px;font-size:16px}
   .cmp-h{display:none}.cmp-r{grid-template-columns:1fr}
   .cmp-r .x:before{content:"What can go wrong: ";font-weight:700;color:#5a6462}.cmp-r .y:before{content:"The Homworks standard: ";font-weight:700;color:var(--teal-d)}
-  .cts,.rcps,.bento{grid-template-columns:1fr}.bt.w2{grid-column:auto}.bt.h2{grid-row:auto}
+  .cts,.rcps,.bento{grid-template-columns:1fr}.bt.w2{grid-column:auto}.bt.r2{grid-row:auto}
   .mos{column-count:1}
   .hf-facts li{flex:1 1 44%;padding-right:12px}
   .hf{min-height:calc(100svh - var(--nav-h))}
@@ -370,3 +370,6 @@
 #chennai .ct-bg{object-position:5% 50%}#hyderabad .ct-bg{object-position:100% 50%}   /* keep the dome and the minaret in the tall crop */
 @media(max-width:1199px){.cts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.cts.c4{grid-template-columns:1fr}.c4 .ct{min-height:300px}}
+
+/* r14: the 'In short / at a glance' recap blocks are hidden on every page. Markup is kept in each page; delete this rule to bring them back. */
+.recap{display:none!important}

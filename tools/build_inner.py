@@ -555,10 +555,11 @@ LR_FAQ = [('What finishes are available at Homworks?', 'Choose from lamination, 
           ('How are Homworks living room units made?', 'Your furniture is made at our Coimbatore facility using advanced CNC and flat-lamination machinery, then delivered and fitted at your home. Final adjustments and finishing are done at the site wherever needed.'),
           ('How long does it take to complete a Homworks project?', 'We aim to complete your interiors within 30 working days from design sign-off, as per our 30-day promise. Certain conditions and exclusions apply.'),
           ('How much do Homworks living room interiors cost?', 'The cost depends on the design, size, materials and finishes you choose. Book a free consultation to get a design and a clear quotation.')]
-body = hero_full([HOME, ('Interiors', 'interiors.html'), ('Living Rooms', None)], 'Living rooms', 'A space that brings <em>everyone together.</em>',
-                 'From TV units and wall panels to partitions and console units, create a living room that looks good and works for your everyday needs.',
-                 [('Call for a FREE Design', 'contact.html', 'pink'), ('See All Rooms', 'interiors.html', 'line')],
-                 ST('living-tv'), 'A living room with a partition and TV wall')
+body = hero_collage([HOME, ('Interiors', 'interiors.html'), ('Living Rooms', None)], 'Living rooms', 'A space that brings <em>everyone together.</em>',
+                    'From TV units and wall panels to partitions and console units, create a living room that looks good and works for your everyday needs.',
+                    [('Call for a FREE Design', 'contact.html', 'solid'), ('See All Rooms', 'interiors.html', 'line')],
+                    [(ST('living-tv'), 'A living room with a partition and TV wall'), (ST('living-2'), 'A modern living room with a wall-hung TV'), (ST('living-3'), 'A floor-standing TV unit in a living room')],
+                    pill='TV units · Wall panels · Partitions')
 body += section(split(ST('living-2'), 'A modern living room with a wall-hung TV', 'Living rooms', 'A living room <em>that feels like home.</em>',
                       ['Your living room is where conversations happen, families come together and everyday moments become memories.',
                        'At Homworks, we create living spaces that balance comfort, functionality and design. From customised TV units and elegant wall panels to console tables and living partitions, every element is planned to complement your space and lifestyle.']))

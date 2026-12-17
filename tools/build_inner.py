@@ -448,7 +448,7 @@ FH_FAQ = [('How long will it take to complete my home interiors?', 'We aim to co
 body = hero_collage([HOME, ('Interiors', 'interiors.html'), ('Full Home Interiors', None)], 'Full home interiors', 'Your entire home, <em>designed your way.</em>',
                     'From kitchens to bedrooms and living rooms, we design, make and install everything your home needs.',
                     [('Book a FREE Consultation', 'contact.html', 'solid'), ('Explore Our Process', '#our-process', 'line')],
-                    [(ST('living-2'), 'A finished living and dining room'), (ST('kit-island'), 'A modular kitchen with an island'), (ST('bed-1'), 'A bedroom with a wooden headboard')], pill='Kitchens · Living · Bedrooms')
+                    [('assets/rooms/home-living.webp', 'A living room with a fitted TV wall and storage'), ('assets/rooms/home-kitchen.webp', 'A modular kitchen with an island'), ('assets/rooms/home-bedroom.webp', 'A bedroom with a fitted wardrobe')], pill='Kitchens · Living · Bedrooms')
 body += section(split(ST('living-tv'), 'A living room with a partition and TV wall', 'Full home interiors', 'Everything your home needs, <em>under one roof.</em>',
                       ['Getting your home interiors done doesn’t have to be complicated. At Homworks, we take care of everything, from design and manufacturing to installation.',
                        'Every room is planned together, manufactured and installed by one team. Approve your design and quotation, and we’ll work towards completing your interiors in 30 working days*.'],
@@ -614,10 +614,10 @@ add('bedrooms', 'Bedroom Interiors, Cots & Kids’ Rooms | Homworks', 'Cots, hea
     body, 'interiors.html', BR_FAQ, crumbs=[HOME, ('Interiors', 'interiors.html'), ('Bedrooms', 'bedrooms.html')], og=ST('bed-1'), typ='Service')
 
 # ------------------------------------------------------------------ WARDROBES
-body = hero_full([HOME, ('Interiors', 'interiors.html'), ('Wardrobes', None)], 'Wardrobes', 'Storage that uses <em>every inch.</em>',
+body = hero_collage([HOME, ('Interiors', 'interiors.html'), ('Wardrobes', None)], 'Wardrobes', 'Storage that uses <em>every inch.</em>',
                  'From the L-shaped corner wardrobe to the walk-in, built to make the most of your bedroom.',
-                 [('Call for a FREE design', 'contact.html', 'pink'), ('Bedrooms', 'bedrooms.html', 'line')],
-                 ST('ward-1'), 'A walk-in wardrobe with wooden shelves', dark=True)
+                 [('Call for a FREE Design', 'contact.html', 'solid'), ('Bedrooms', 'bedrooms.html', 'line')],
+                 [(ST('ward-1'), 'A walk-in wardrobe with wooden shelves'), (ST('ward-2'), 'A walk-in wardrobe with open shelves'), (ST('ward-3'), 'An L-shaped wardrobe corner')], pill='Walk-in · L-shaped')
 body += answer('Wardrobes at Homworks', 'Homworks builds L-shaped corner wardrobes and walk-in wardrobes in its own factory, designed around your room dimensions and storage needs.',
                'Boards are E0 grade, and furniture is made to the millimetre so fitting is smooth.')
 body += section(sh('Wardrobe styles', 'Two ways to <em>store more.</em>') + bento([

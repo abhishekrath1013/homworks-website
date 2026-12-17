@@ -37,7 +37,11 @@ LOCS = [
      '108/1, Perundurai Road, Near Ambal Autos, Kumalan Kuttai', 'Erode', 'Tamil Nadu', '638011', '', 'lm-erode-bw', 'Temple gopuram, Tamil Nadu', 'Kumalan Kuttai'),
     ('guwahati', 'Guwahati', 'Lalmati', 'R K Metals, NH37, Opp. Nidhi Bhavan, Lalmati Near ADEE Tower, Guwahati, Assam - 781029',
      'R K Metals, NH37, Opp. Nidhi Bhavan, Lalmati Near ADEE Tower', 'Guwahati', 'Assam', '781029', '', 'lm-guwahati-bw', 'Kamakhya Temple, Guwahati', 'NH37, Lalmati'),
+    ('delhi', 'New Delhi', 'M.G. Road', '150, New Manglapuri, M.G. Road, Opposite Metro Pillar No. 48, New Delhi - 110030',
+     '150, New Manglapuri, M.G. Road, Opposite Metro Pillar No. 48', 'New Delhi', 'Delhi', '110030', '', 'lm-delhi-bw', 'India Gate, New Delhi', 'Metro Pillar No. 48'),
 ]
+# centres with a map pin: anchor -> (link, latitude, longitude). Their card opens the map
+MAPS = {'delhi': ('https://maps.google.com/maps?q=28.5019093%2C77.1681188&z=17&hl=en', 28.5019093, 77.1681188)}
 CITY_IMG = ['kit-white', 'kit-l', 'kit-island', 'bed-1', 'living-2', 'kit-modern']
 BUILT = set()
 
@@ -331,12 +335,17 @@ def citytiles():
     out = []
     for i, (anchor, city, area, address, street, loc, reg, pin, phone, pic, alt, short) in enumerate(LOCS):
         tel = '<span><b>Phone</b>%s</span>' % e(phone) if phone else ''
-        out.append('<a class="ct c%d rv" id="%s" href="%s" aria-label="%s">%s'
+        href, go, ext = CONTACT, 'Book a free consultation →', ''
+        label = 'Book a free consultation: Homworks %s, %s. %s%s' % (city, area, address, '. Phone ' + phone if phone else '')
+        if anchor in MAPS:
+            href, go, ext = MAPS[anchor][0], 'Open in Google Maps →', ' target="_blank" rel="noopener"'
+            label = 'Open in Google Maps: Homworks %s, %s. %s' % (city, area, address)
+        out.append('<a class="ct c%d rv" id="%s" href="%s"%s aria-label="%s">%s'
                    '<span class="ct-base"><span class="ct-t">%s</span><span class="ct-n">%s</span><span class="ct-a">%s</span></span>'
-                   '<span class="ct-over"><span class="ct-t">%s</span><span class="ct-n2">%s</span><span class="ct-d"><span><b>Address</b>%s</span>%s<span class="ct-go">Book a free consultation →</span></span></span><i>%s</i></a>' % (
-            i % 4, anchor, CONTACT, e('Book a free consultation: Homworks %s, %s. %s%s' % (city, area, address, '. Phone ' + phone if phone else '')),
-            img(ST(pic), alt, cls='ct-bg'), e(area), e(city), e(short), e(area), e(city), e(address), tel, ARROW))
-    return '<div class="cts c4 stagger">%s</div>' % ''.join(out)
+                   '<span class="ct-over"><span class="ct-t">%s</span><span class="ct-n2">%s</span><span class="ct-d"><span><b>Address</b>%s</span>%s<span class="ct-go">%s</span></span></span><i>%s</i></a>' % (
+            i % 4, anchor, e(href), ext, e(label),
+            img(ST(pic), alt, cls='ct-bg'), e(area), e(city), e(short), e(area), e(city), e(address), tel, go, ARROW))
+    return '<div class="cts stagger">%s</div>' % ''.join(out)
 
 
 def steps3():
@@ -375,7 +384,7 @@ FAQ = {
     'time': ('How long does a Homworks project take?', 'Homworks aims to finish your interiors in just 30 working days from design sign-off, or it’s free*. The clock starts when you approve your 3D design and fixed quote. The guarantee excludes client-side delays, design changes and site readiness, and adds 10 days for North East India and out-of-inventory finishes.'),
     'factory': ('Are Homworks interiors made in-house?', 'Yes. Furniture is made in the Homworks factory in Coimbatore, using CNC and flat-lamination machinery imported from Italy and Germany, and then fitted at your home. Site carpentry is kept for fillers, end panels and visible panels.'),
     'warranty': ('What warranty does Homworks give?', 'Every Homworks project carries a 10-year warranty on cabinetry, carcass and mechanisms. Ask your designer for the written terms before you sign off.'),
-    'cities': ('Which cities does Homworks serve?', 'Homworks has centres in Coimbatore, Chennai, Bangalore, Erode, Hyderabad and Guwahati.'),
+    'cities': ('Which cities does Homworks serve?', 'Homworks has centres in Coimbatore, Chennai, Bangalore, Erode, Hyderabad, Guwahati and Delhi.'),
     'changes': ('Can I make changes after design sign-off?', 'Minor changes are usually possible before production begins. Larger changes once production has started can affect your timeline and cost, and the 30-day guarantee excludes design changes.'),
     'start': ('How do I start a Homworks project?', 'Book a free consultation. A Homworks designer calls you within 24 hours to understand your home, and you can consult by video call or visit an experience centre.'),
     'board': ('What boards does Homworks use for cabinets?', 'Homworks uses ISI-certified BWP / HDHMR E0 double-side post-laminated boards as the core material in every carcass. E0-grade boards carry no formaldehyde.'),
@@ -835,15 +844,17 @@ add('projects', 'Completed Homes & Featured Works | Homworks', 'Featured Homwork
 body = hero_type([HOME, ('Location', None)], 'Locations', 'A Homworks centre <em>near you.</em>', 'Meet a designer and see Homworks interiors at a location near you.',
                  [('Call %s' % PHONE, 'tel:' + PHONE_TEL, 'solid'), ('Book a FREE consultation', 'contact.html', 'line')],
                  strip=[ST(x) for x in ('kit-white', 'living-2', 'bed-1', 'kit-island', 'ward-2', 'kit-modern')])
-body += answer('Where is Homworks?', 'Homworks has locations in Coimbatore, Chennai, Bengaluru, Erode, Hyderabad and Guwahati.',
+body += answer('Where is Homworks?', 'Homworks has locations in Coimbatore, Chennai, Bengaluru, Erode, Hyderabad, Guwahati and New Delhi.',
                'The head office is in Peelamedu, Coimbatore, with a House of Prominance Experience Centre on Avinashi Road. Call %s to reach us.' % PHONE)
-body += section(sh('Our locations', 'Find your <em>nearest centre.</em>', 'Hover a card for the full address. Tap any card to book a free consultation.') + citytiles(), '', 'Our locations', 'Coimbatore, Chennai, Bengaluru, Hyderabad, Erode and Guwahati.')
+body += section(sh('Our locations', 'Find your <em>nearest centre.</em>', 'Hover a card for the full address. Tap any card to book a free consultation.') + citytiles(), '', 'Our locations', 'Coimbatore, Chennai, Bengaluru, Hyderabad, Erode, Guwahati and New Delhi.')
 city_qas, city_ld = [], []
 for anchor, city, area, address, street, loc, reg, pin, phone, pic, alt, short in LOCS:
     city_qas.append(('Where is Homworks %s (%s)?' % (city, area), 'Homworks %s, %s, is at %s.' % (city, area, address)))
     lb = dict(ORG); lb.update({'@id': '%s/locations.html#%s' % (SITE, anchor), 'name': 'Homworks %s – %s' % (city, area), 'url': '%s/locations.html' % SITE,
                                'telephone': phone or PHONE, 'address': {'@type': 'PostalAddress', 'streetAddress': street, 'addressLocality': loc, 'addressRegion': reg, 'postalCode': pin, 'addressCountry': 'IN'},
                                'areaServed': city, 'parentOrganization': {'@id': SITE + '/#org'}})
+    if anchor in MAPS:
+        lb.update({'hasMap': MAPS[anchor][0], 'geo': {'@type': 'GeoCoordinates', 'latitude': MAPS[anchor][1], 'longitude': MAPS[anchor][2]}})
     lb.pop('@context')
     city_ld.append(dict({'@context': 'https://schema.org'}, **lb))
 LQ = F('cities', 'start', 'factory', 'time') + city_qas
@@ -851,7 +862,7 @@ body += section(faq_block('Location <em>questions</em>', 'Questions', LQ), 'alt'
 body += recap() + cta('Find your nearest <em>Homworks team.</em>', 'Call for a free design and we will connect you to your city.')
 ORG_LOCS = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Homworks locations', 'itemListElement': [
     {'@type': 'ListItem', 'position': i + 1, 'name': 'Homworks %s – %s' % (l[1], l[2]), 'url': '%s/locations.html#%s' % (SITE, l[0])} for i, l in enumerate(LOCS)]}
-add('locations', 'Homworks Locations: Coimbatore, Chennai, Bengaluru, Erode, Hyderabad, Guwahati', 'Find Homworks in Coimbatore, Chennai, Bengaluru, Erode, Hyderabad or Guwahati. See each address and book a free design consultation.',
+add('locations', 'Homworks Locations: Coimbatore, Chennai, Bengaluru, Erode, Hyderabad, Guwahati, New Delhi', 'Find Homworks in Coimbatore, Chennai, Bengaluru, Erode, Hyderabad, Guwahati or New Delhi. See each address and book a free design consultation.',
     body, 'locations.html', LQ, extra_ld=[ORG_LOCS] + city_ld, crumbs=[HOME, ('Location', 'locations.html')], og=ST('lm-bangalore-bw'), typ='CollectionPage')
 
 # ------------------------------------------------------------------ FAQS
@@ -1006,7 +1017,7 @@ def patch_home():
     h = re.sub(r'href="#" data-href="([^"]+)"', live, h)
     qa = re.findall(r'<div class="qa"><button type="button" aria-expanded="false">(.*?)<svg.*?<div class="a"><p>(.*?)</p>', h, flags=re.S)
     faqs = [(html.unescape(q), html.unescape(a)) for q, a in qa]
-    desc = 'Homworks designs, makes and installs home interiors: perfect interiors in just 30 working days, or it’s free*. Own Coimbatore factory, 10-year warranty, six cities.'
+    desc = 'Homworks designs, makes and installs home interiors: perfect interiors in just 30 working days, or it’s free*. Own Coimbatore factory, 10-year warranty, seven cities.'
     ttl = 'Homworks | Perfect Interiors in 30 Days, or It’s Free* | Home Interior Designers'
     seo = ('<!--seo-->\n  <link rel="canonical" href="%s/">\n  <meta name="robots" content="index,follow,max-image-preview:large">\n'
            '  <meta property="og:type" content="website"><meta property="og:site_name" content="Homworks"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s/"><meta property="og:image" content="%s/assets/home5/hero-after.webp">\n'

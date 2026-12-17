@@ -102,15 +102,29 @@
   }else $$('.rv').forEach(function(el){el.classList.add('in')});
 
   /* how it works: scroll-driven steps (desktop) / click accordion (mobile) */
-  var stages=$$('.stage'),pvImgs=$$('.pv-img img'),sCards=$$('.style-card'),pill=$('#pvPill'),pillSpan=$('span',pill);
-  var PILL=['Explore Designs','Approve your design','Fitted by our team'],cur3=-1;
+  var stages=$$('.stage'),views=$$('.gsv'),viewHome=$('#gsvHome'),cur3=-1;
   function openStage(i){
     if(i===cur3)return;cur3=i;
     stages.forEach(function(s,k){var on=k===i;s.classList.toggle('open',on);$('.stage-btn',s).setAttribute('aria-expanded',on)});
-    pvImgs.forEach(function(im,k){im.classList.toggle('on',k===i)});
-    sCards.forEach(function(c,k){c.classList.toggle('off',k!==i)});
-    pillSpan.textContent=PILL[i];
+    views.forEach(function(v,k){v.classList.toggle('on',k===i)});
   }
+  /* one of a stage's five steps: its line in the list, the large picture, the thumbnail and the dot */
+  function pick(i,k){
+    var view=views[i],imgs=$$('.gsv-main img',view);k=(k+imgs.length)%imgs.length;
+    $$('.bul li',stages[i]).forEach(function(li,n){li.classList.toggle('on',n===k);$('button',li).setAttribute('aria-pressed',n===k)});
+    [imgs,$$('.gsv-thumbs button',view),$$('.gsv-dots button',view)].forEach(function(set){set.forEach(function(el,n){el.classList.toggle('on',n===k)})});
+    /* on a narrow screen the thumbnails scroll sideways: bring the chosen one to the middle without moving the page */
+    var rail=$('.gsv-thumbs',view),li=$$('li',rail)[k];
+    if(rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:li.offsetLeft-(rail.clientWidth-li.offsetWidth)/2,behavior:'smooth'});
+  }
+  views.forEach(function(view,i){
+    view.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      var now=$$('.gsv-thumbs button',view).findIndex(function(t){return t.classList.contains('on')});
+      pick(i,b.dataset.step?now+Number(b.dataset.step):Number(b.dataset.k));
+    });
+    $$('.bul button',stages[i]).forEach(function(b){b.addEventListener('click',function(){pick(i,Number(b.dataset.k))})});
+  });
   var track=$('#stepsTrack'),stepsEl=$('#steps'),headEl=$('.hiw-head'),deskQ=window.matchMedia('(min-width:981px)');
   function layoutSteps(){
     var hh=headEl.offsetHeight;document.documentElement.style.setProperty('--hh',hh+'px');
@@ -134,19 +148,15 @@
       }else openStage(i);
     });
   });
+  function placeViews(){
+    views.forEach(function(v,i){(deskQ.matches?viewHome:$('.stage-more>div',stages[i])).appendChild(v)});
+  }
+  placeViews();
   layoutSteps();window.addEventListener('resize',function(){layoutSteps();stepScroll()});
   window.addEventListener('load',function(){layoutSteps();stepScroll()});
   window.addEventListener('scroll',stepScroll,{passive:true});
-  deskQ.addEventListener&&deskQ.addEventListener('change',function(){cur3=-1;openStage(0);stepScroll()});
+  deskQ.addEventListener&&deskQ.addEventListener('change',function(){placeViews();cur3=-1;openStage(0);stepScroll()});
   stepScroll();
-  sCards.forEach(function(card){
-    var tiles=$$('.tile',card),pfill=$('.pbar i',card);
-    pfill.style.width=tiles[0].dataset.p+'%';
-    tiles.forEach(function(t){
-      t.addEventListener('mouseenter',function(){tiles.forEach(function(x){x.classList.remove('on')});t.classList.add('on');pfill.style.width=t.dataset.p+'%'});
-    });
-  });
-
   /* what we design: expanding cards (autoplay) that also drive the lower showcase */
   var P=[
     {h:'Custom designs for each room',p:'A cohesive plan for every space, with one team accountable from the first design to final handover.',pills:['Kitchen','Bedrooms','Living room','Pooja room','Home office','Dining'],link:['Explore full home interiors','full-home-interiors.html'],cards:[

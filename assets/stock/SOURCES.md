@@ -52,3 +52,4 @@
 - lm-hyderabad-bw: https://www.pexels.com/photo/12436005/ (cropped, black and white)
 - lm-erode-bw: https://www.pexels.com/photo/29297994/ (cropped, black and white)
 - lm-guwahati-bw: https://www.pexels.com/photo/31726787/ (cropped, black and white)
+- lm-delhi-bw: India Gate, New Delhi, made with Magnific (black and white)

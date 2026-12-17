@@ -28,7 +28,8 @@ const CITIES=[
  {slug:'bangalore',name:'Bangalore',tag:'Banashankari Centre',address:'#37/5 (New Pid No.6), 13th Cross, 30th Main, Banashankari 2nd Stage, Bengaluru – 560070',addrShort:'#37/5, 13th Cross, 30th Main, Banashankari 2nd Stage – 560070',homes:'2,600+',since:'2018',days:'34 days',blurb:"Built for Bangalore's apartment-first families — compact-footprint modular design is our specialty here."},
  {slug:'erode',name:'Erode',tag:'Perundurai Road Centre',address:'108/1, Perundurai Road, Near Ambal Autos, Kumalan Kuttai, Erode – 638 011',addrShort:'108/1, Perundurai Road, Kumalan Kuttai, Erode – 638 011',homes:'1,900+',since:'2014',days:'28 days',blurb:"One of our earliest centres outside Coimbatore, close enough to the factory for some of our fastest deliveries."},
  {slug:'hyderabad',name:'Hyderabad',tag:'Shamshabad Centre',address:'ABC Spacery, Opp. Mayfair Convention Center, Shamshabad, Hyderabad, Telangana 501218',addrShort:'ABC Spacery, Opp. Mayfair Convention Center, Shamshabad – 501218',homes:'420+',since:'2024',days:'36 days',blurb:"Our newest south-of-the-river centre, bringing the full in-house Homworks process to Hyderabad."},
- {slug:'guwahati',name:'Guwahati',tag:'Lalmati Centre',address:'R K Metals, NH37, Opp. Nidhi Bhavan, Lalmati Near AEE Tower, Guwahati, Assam – 781029',addrShort:'R K Metals, NH37, Lalmati, Near AEE Tower, Guwahati – 781029',homes:'260+',since:'2025',days:'38 days',blurb:"Homworks' first Northeast centre — the same in-house manufacturing and 10-year warranty, now in Guwahati."}
+ {slug:'guwahati',name:'Guwahati',tag:'Lalmati Centre',address:'R K Metals, NH37, Opp. Nidhi Bhavan, Lalmati Near AEE Tower, Guwahati, Assam – 781029',addrShort:'R K Metals, NH37, Lalmati, Near AEE Tower, Guwahati – 781029',homes:'260+',since:'2025',days:'38 days',blurb:"Homworks' first Northeast centre — the same in-house manufacturing and 10-year warranty, now in Guwahati."},
+ {slug:'delhi',name:'Delhi',tag:'M.G. Road Centre',address:'150, New Manglapuri, M.G. Road, Opposite Metro Pillar No. 48, New Delhi – 110030',addrShort:'150, New Manglapuri, M.G. Road, New Delhi – 110030',blurb:"On M.G. Road, opposite Metro Pillar No. 48 in New Manglapuri."}
 ];
 const CITY_NAMES=CITIES.map(c=>c.name);
 
@@ -127,7 +128,7 @@ const FAQ_GLOBAL=[
  {q:'How long does a project take?',a:"Qualifying modular projects are covered by our 30-day delivery promise, counted from design sign-off, not your first phone call. Larger full-home civil works can take longer — your designer will confirm your exact timeline."},
  {q:'Is manufacturing really in-house?',a:"Yes. Every module is made and finished in our own factory in Coimbatore, not by third-party contractors — which is exactly what lets us commit to a delivery date."},
  {q:'What is covered under warranty?',a:"Every Homworks project carries a 10-year warranty on cabinetry, carcass and mechanisms, with a dedicated after-sales team for anything that needs a visit."},
- {q:'Which cities do you serve?',a:"Coimbatore, Chennai, Bangalore, Erode, Hyderabad and Guwahati today, with centres opening in more cities as we grow."},
+ {q:'Which cities do you serve?',a:"Coimbatore, Chennai, Bangalore, Erode, Hyderabad, Guwahati and Delhi today, with centres opening in more cities as we grow."},
  {q:'Can I make changes after design sign-off?',a:"Minor changes are usually possible before production begins. Larger changes once production has started may affect your timeline and cost — your project manager will always confirm before proceeding."},
  {q:'Do you offer EMI or financing?',a:"Yes, through our financing partners. Ask your designer during your free consultation for options that fit your budget."},
  {q:'What happens if I have a complaint?',a:"Every concern raised gets a ticket number and is escalated to a named grievance officer if not resolved immediately — trackable anytime from the Customer Portal."},
@@ -197,7 +198,7 @@ const MEGA={
   {h:'Our standards',links:[
    {icon:'shield',t:'Quality & Factory',d:'100+ checks, all in-house',href:'quality-factory.html'},
    {icon:'award',t:'Warranty & After-Sales',d:'10 years, one clear promise',href:'warranty-after-sales.html'},
-   {icon:'briefcase',t:'Careers',d:'Open roles across six cities',href:'careers.html'}
+   {icon:'briefcase',t:'Careers',d:'Open roles across seven cities',href:'careers.html'}
   ]}
  ],feature:{k:'Every detail matters',b:'Made in-house. Managed with care.',p:'See what makes the Homworks process different.',href:'why-homworks.html',link:'Why us'}},
  locations:{cols:[
@@ -332,9 +333,9 @@ function articleHTML(a){
  </div></section>`;
 }
 function citySwitchHTML(){
- return `<section class="section container"><div class="section-head rv"><div><span class="eyebrow">Our centres</span><h2>Six cities. One experience.</h2></div><p>Pick a city to see the centre, the team and how to book a visit.</p></div>
+ return `<section class="section container"><div class="section-head rv"><div><span class="eyebrow">Our centres</span><h2>Seven cities. One experience.</h2></div><p>Pick a city to see the centre, the team and how to book a visit.</p></div>
  <div class="city-switch rv"><div class="city-list">${CITIES.map((c,i)=>`<button type="button" class="city-btn${i===0?' active':''}" onclick="switchCity(this,'${c.slug}')">${c.name}<span>${c.tag}</span></button>`).join('')}</div>
- <div class="city-panel">${CITIES.map((c,i)=>`<div class="city-panel-inner${i===0?' active':''}" data-panel="${c.slug}"><div class="city-pin"><svg class='hw-i' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11Z'/><circle cx='12' cy='10' r='2.5'/></svg></div><h3>${c.name}</h3><p>${c.blurb}</p><div class="city-meta"><div><b>${c.homes}</b><span>Homes delivered</span></div><div><b>${c.since}</b><span>Serving since</span></div><div><b>${c.days}</b><span>Avg. delivery</span></div></div><p style="font-size:12.5px">${c.address}</p><div class="hero2-ctas" style="margin-top:10px"><a class="btn primary" href="location-${c.slug}.html">Visit ${c.name} page <b><svg class='hw-i' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M7 17 17 7M8 7h9v9'/></svg></b></a><button type="button" class="btn" onclick="openForm('visit','${c.name}')">Book a visit <b><svg class='hw-i' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M7 17 17 7M8 7h9v9'/></svg></b></button></div></div>`).join('')}</div></div></section>`;
+ <div class="city-panel">${CITIES.map((c,i)=>`<div class="city-panel-inner${i===0?' active':''}" data-panel="${c.slug}"><div class="city-pin"><svg class='hw-i' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11Z'/><circle cx='12' cy='10' r='2.5'/></svg></div><h3>${c.name}</h3><p>${c.blurb}</p>${c.homes?`<div class="city-meta"><div><b>${c.homes}</b><span>Homes delivered</span></div><div><b>${c.since}</b><span>Serving since</span></div><div><b>${c.days}</b><span>Avg. delivery</span></div></div>`:''}<p style="font-size:12.5px">${c.address}</p><div class="hero2-ctas" style="margin-top:10px"><a class="btn primary" href="location-${c.slug}.html">Visit ${c.name} page <b><svg class='hw-i' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M7 17 17 7M8 7h9v9'/></svg></b></a><button type="button" class="btn" onclick="openForm('visit','${c.name}')">Book a visit <b><svg class='hw-i' viewBox='0 0 24 24' aria-hidden='true' focusable='false'><path d='M7 17 17 7M8 7h9v9'/></svg></b></button></div></div>`).join('')}</div></div></section>`;
 }
 function plannerHTML(){
  return `<section class="section container"><div class="section-head rv"><div><span class="eyebrow">Interactive tool</span><h2>Build your delivery timeline.</h2></div><p>Pick your rooms and city — we will sketch a realistic route to move-in day.</p></div>
@@ -534,7 +535,7 @@ function cityPage(c){
   panel:{title:'Book a visit to '+c.name,cta:'Book my visit'},
   ctas:[{label:'Book a show-home visit',form:'visit',primary:true},{label:'Call this centre',href:'tel:18001213110'}]},
   metaRow:[{k:'Centre',v:c.tag},{k:'Serving since',v:c.since},{k:'Homes delivered',v:c.homes},{k:'Avg. delivery',v:c.days}],
-  intro:{eyebrow:'The '+c.name+' centre',h2:'Meet a designer near you.',body:c.blurb+' Every project — whichever centre you visit — is designed, manufactured and installed by one accountable Homworks team, backed by a 10-year warranty.',link:{label:'See all six centres',href:'locations.html'}},
+  intro:{eyebrow:'The '+c.name+' centre',h2:'Meet a designer near you.',body:c.blurb+' Every project — whichever centre you visit — is designed, manufactured and installed by one accountable Homworks team, backed by a 10-year warranty.',link:{label:'See all seven centres',href:'locations.html'}},
   cardsSection:{eyebrow:'Local highlights',h2:'Why homeowners in '+c.name+' choose Homworks.',cols:3,items:[
   {art:'villa',tag:'Show home',title:'Visit the '+c.name+' show home',body:'Walk through finished kitchens, wardrobes and living rooms before you decide on yours.',form:'visit',linkLabel:'Book a visit'},
   {art:'kitchen',tag:'Popular here',title:'Modular kitchens in '+c.name,body:'See the layouts and finishes homeowners in '+c.name+' ask for most.',href:'modular-kitchens.html'},
@@ -837,14 +838,14 @@ projects:{title:'Project Gallery',top:true,
  hero:{style:'photo',art:'team',duo:'duo-deep',kicker:'Why Homworks / About Us',h1:'Built by people<br>who make things.',copy:'Homworks is a team of designers, makers and project experts with one shared belief: your home should make everyday life better.',
  stats:[{n:'2012',l:'founded in Coimbatore'},{n:'6',l:'cities'},{n:'14,000+',l:'homes delivered'}],
  ctas:[{label:'Book free consultation',form:'consultation',primary:true},{label:'See our careers',href:'careers.html'}]},
- intro:{eyebrow:'Our story',h2:'From one factory to six cities.',body:'Homworks (Stylcove Modulars Pvt Ltd) started in Coimbatore with a simple frustration: interior projects took too long, involved too many hand-offs, and rarely finished the way they were promised. So we built our own factory, hired our own installation teams, and kept every part of the process in-house — a model that now runs across six cities.'},
+ intro:{eyebrow:'Our story',h2:'From one factory to seven cities.',body:'Homworks (Stylcove Modulars Pvt Ltd) started in Coimbatore with a simple frustration: interior projects took too long, involved too many hand-offs, and rarely finished the way they were promised. So we built our own factory, hired our own installation teams, and kept every part of the process in-house — a model that now runs across seven cities.'},
  cardsSection:{eyebrow:'What we believe',h2:'Four things we will not compromise on.',flat:true,cols:2,items:[
   {tag:'01',title:'Design-led, always',body:'Every project starts with a conversation about how you live, not a catalogue.'},
   {tag:'02',title:'In-house, end to end',body:'Design, manufacturing and installation under one accountable roof.'},
   {tag:'03',title:'Radically transparent',body:'Fixed quotes, tracked timelines and no surprise costs.'},
   {tag:'04',title:'Care that stays',body:'A 10-year warranty and a real after-sales team, not a hotline that goes nowhere.'}
  ]},
- carousel:{eyebrow:'Where we are',h2:'Six cities, one standard.',dur:26,items:CITIES.map(c=>({art:'city',small:c.since,title:c.name,href:'location-'+c.slug+'.html'}))},
+ carousel:{eyebrow:'Where we are',h2:'Seven cities, one standard.',dur:26,items:CITIES.map(c=>({art:'city',small:c.since||'',title:c.name,href:'location-'+c.slug+'.html'}))},
  cta:{h2:'Come build homes with us.',body:'We are always looking for design-led people who care about the details.',mailto:'careers@homworks.com',label:'Email careers@homworks.com'}
 },
 'how-it-works':{title:'How Homworks Works',
@@ -904,7 +905,7 @@ projects:{title:'Project Gallery',top:true,
  cta:{h2:'Need help with something?',body:'Raise a request and a Homworks service team will follow up.',formType:'grievance'}
 },
 careers:{title:'Careers at Homworks',
- metaDesc:'Careers at Homworks — open roles in design, project management, manufacturing and customer experience across six cities.',
+ metaDesc:'Careers at Homworks — open roles in design, project management, manufacturing and customer experience across seven cities.',
  crumbs:[{l:'Home',h:'index.html'},{l:'Why Homworks',h:'why-homworks.html'},{l:'Careers'}],
  hero:{style:'photo',art:'team',duo:'duo-olive',kicker:'Why Homworks / Careers',h1:'Come create homes<br>that matter.',copy:'Explore opportunities for designers, project managers, manufacturing experts and more — across six growing cities.',
  stats:[{n:'6',l:'cities hiring'},{n:'2012',l:'founded'},{n:'14,000+',l:'homes built together'}],
@@ -924,10 +925,10 @@ careers:{title:'Careers at Homworks',
 
 /* ===== Locations pillar ===== */
 locations:{title:'Homworks Interior Design Centres',top:true,
- metaDesc:'Homworks interior design centres in Coimbatore, Chennai, Bangalore, Erode, Hyderabad and Guwahati.',
+ metaDesc:'Homworks interior design centres in Coimbatore, Chennai, Bangalore, Erode, Hyderabad, Guwahati and Delhi.',
  crumbs:[{l:'Home',h:'index.html'},{l:'Locations'}],
  type:'locations-hub',
- hero:{style:'photo',art:'city',duo:'duo-ink',kicker:'Locations',h1:'A Homworks<br>centre near you.',copy:'Meet a designer, touch materials and see what quality feels like at one of our six centres.',
+ hero:{style:'photo',art:'city',duo:'duo-ink',kicker:'Locations',h1:'A Homworks<br>centre near you.',copy:'Meet a designer, touch materials and see what quality feels like at one of our seven centres.',
  stats:[{n:'6',l:'cities'},{n:'14,000+',l:'homes delivered'},{n:'10-yr',l:'warranty everywhere'}],
  panel:{title:'Book a visit',roomLabel:'Choose a centre',rooms:CITY_NAMES,cta:'Book my visit'},
  ctas:[{label:'Book a show-home visit',form:'visit',primary:true},{label:'Call 1800 121 3110',href:'tel:18001213110'}]},
@@ -1042,7 +1043,7 @@ contact:{title:'Contact Homworks',top:true,
 'show-home-visit':{title:'Book a Show-Home Visit',
  metaDesc:'Book a show-home visit at a Homworks centre near you.',
  crumbs:[{l:'Home',h:'index.html'},{l:'Contact',h:'contact.html'},{l:'Show Home Visit'}],
- hero:{style:'photo',art:'villa',duo:'duo-ink',kicker:'Contact / Show Home Visit',h1:'See. Touch.<br>Experience.',copy:'Walk through a finished Homworks interior before you decide on anything. Six centres, one standard.',
+ hero:{style:'photo',art:'villa',duo:'duo-ink',kicker:'Contact / Show Home Visit',h1:'See. Touch.<br>Experience.',copy:'Walk through a finished Homworks interior before you decide on anything. Seven centres, one standard.',
  stats:[{n:'6',l:'centres'},{n:'7',l:'days a week'},{n:'0',l:'cost to visit'}],
  panel:{title:'Pick a centre',roomLabel:'Choose a centre',rooms:CITY_NAMES,cta:'Book my visit'},
  ctas:[{label:'Book my visit',form:'visit',primary:true},{label:'Call 1800 121 3110',href:'tel:18001213110'}]},

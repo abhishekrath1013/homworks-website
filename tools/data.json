@@ -689,6 +689,14 @@
    "since": "2025",
    "days": "38 days",
    "blurb": "Homworks' first Northeast centre — the same in-house manufacturing and 10-year warranty, now in Guwahati."
+  },
+  {
+   "slug": "delhi",
+   "name": "Delhi",
+   "tag": "M.G. Road Centre",
+   "address": "150, New Manglapuri, M.G. Road, Opposite Metro Pillar No. 48, New Delhi – 110030",
+   "addrShort": "150, New Manglapuri, M.G. Road, New Delhi – 110030",
+   "blurb": "On M.G. Road, opposite Metro Pillar No. 48 in New Manglapuri."
   }
  ]
 }

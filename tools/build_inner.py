@@ -40,8 +40,6 @@ LOCS = [
     ('delhi', 'New Delhi', 'M.G. Road', '150, New Manglapuri, M.G. Road, Opposite Metro Pillar No. 48, New Delhi - 110030',
      '150, New Manglapuri, M.G. Road, Opposite Metro Pillar No. 48', 'New Delhi', 'Delhi', '110030', '', 'lm-delhi-bw', 'India Gate, New Delhi', 'Metro Pillar No. 48'),
 ]
-# centres with a map pin: anchor -> (link, latitude, longitude). Their card opens the map
-MAPS = {'delhi': ('https://maps.google.com/maps?q=28.5019093%2C77.1681188&z=17&hl=en', 28.5019093, 77.1681188)}
 CITY_IMG = ['kit-white', 'kit-l', 'kit-island', 'bed-1', 'living-2', 'kit-modern']
 BUILT = set()
 
@@ -335,16 +333,11 @@ def citytiles():
     out = []
     for i, (anchor, city, area, address, street, loc, reg, pin, phone, pic, alt, short) in enumerate(LOCS):
         tel = '<span><b>Phone</b>%s</span>' % e(phone) if phone else ''
-        href, go, ext = CONTACT, 'Book a free consultation →', ''
-        label = 'Book a free consultation: Homworks %s, %s. %s%s' % (city, area, address, '. Phone ' + phone if phone else '')
-        if anchor in MAPS:
-            href, go, ext = MAPS[anchor][0], 'Open in Google Maps →', ' target="_blank" rel="noopener"'
-            label = 'Open in Google Maps: Homworks %s, %s. %s' % (city, area, address)
-        out.append('<a class="ct c%d rv" id="%s" href="%s"%s aria-label="%s">%s'
+        out.append('<a class="ct c%d rv" id="%s" href="%s" aria-label="%s">%s'
                    '<span class="ct-base"><span class="ct-t">%s</span><span class="ct-n">%s</span><span class="ct-a">%s</span></span>'
-                   '<span class="ct-over"><span class="ct-t">%s</span><span class="ct-n2">%s</span><span class="ct-d"><span><b>Address</b>%s</span>%s<span class="ct-go">%s</span></span></span><i>%s</i></a>' % (
-            i % 4, anchor, e(href), ext, e(label),
-            img(ST(pic), alt, cls='ct-bg'), e(area), e(city), e(short), e(area), e(city), e(address), tel, go, ARROW))
+                   '<span class="ct-over"><span class="ct-t">%s</span><span class="ct-n2">%s</span><span class="ct-d"><span><b>Address</b>%s</span>%s<span class="ct-go">Book a free consultation →</span></span></span><i>%s</i></a>' % (
+            i % 4, anchor, CONTACT, e('Book a free consultation: Homworks %s, %s. %s%s' % (city, area, address, '. Phone ' + phone if phone else '')),
+            img(ST(pic), alt, cls='ct-bg'), e(area), e(city), e(short), e(area), e(city), e(address), tel, ARROW))
     return '<div class="cts stagger">%s</div>' % ''.join(out)
 
 
@@ -853,8 +846,6 @@ for anchor, city, area, address, street, loc, reg, pin, phone, pic, alt, short i
     lb = dict(ORG); lb.update({'@id': '%s/locations.html#%s' % (SITE, anchor), 'name': 'Homworks %s – %s' % (city, area), 'url': '%s/locations.html' % SITE,
                                'telephone': phone or PHONE, 'address': {'@type': 'PostalAddress', 'streetAddress': street, 'addressLocality': loc, 'addressRegion': reg, 'postalCode': pin, 'addressCountry': 'IN'},
                                'areaServed': city, 'parentOrganization': {'@id': SITE + '/#org'}})
-    if anchor in MAPS:
-        lb.update({'hasMap': MAPS[anchor][0], 'geo': {'@type': 'GeoCoordinates', 'latitude': MAPS[anchor][1], 'longitude': MAPS[anchor][2]}})
     lb.pop('@context')
     city_ld.append(dict({'@context': 'https://schema.org'}, **lb))
 LQ = F('cities', 'start', 'factory', 'time') + city_qas

@@ -982,8 +982,6 @@ em.ser{font-family:var(--serif);font-style:italic;font-weight:300;font-variation
 .loc-h h2{margin:0;font:300 calc(var(--u)*73.4)/1 var(--man);letter-spacing:-.0214em;color:#007676;white-space:nowrap}
 .loc-h p{margin:0;font:600 max(10px,calc(var(--u)*14))/1.4 var(--man);letter-spacing:.04em;text-transform:uppercase;color:#476063;white-space:nowrap}
 .loc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(calc(var(--u)*256),auto);margin:0;padding:0;list-style:none}
-.loc-list address a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c8697a}
-.loc-list address a:hover{color:#a94a5b}
 .loc-list li{border-top:1px solid #c7d4d0;padding:calc(var(--u)*21) calc(var(--u)*16) calc(var(--u)*20) 0}
 .loc-list li:nth-child(-n+2){min-height:calc(var(--u)*280)}
 .loc-list h3{margin:0;font:300 max(20px,calc(var(--u)*40))/1.3 var(--man);letter-spacing:-.02em;color:#25464c}

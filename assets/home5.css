@@ -1012,3 +1012,6 @@ em.ser{font-family:var(--serif);font-style:italic;font-weight:300;font-variation
 
 /* r56: the Explore Designs pill is display only: no link, normal cursor */
 .pill{cursor:default}
+.loc-soon h3{color:#25464c}
+.loc-soon .loc-area{display:none}
+.loc-soon address{display:inline-block;margin-top:calc(var(--u)*14);padding:calc(var(--u)*5) calc(var(--u)*14);border:1px solid rgba(0,118,118,.35);border-radius:99px;font-weight:600;font-size:max(10.5px,calc(var(--u)*15));letter-spacing:.06em;text-transform:uppercase;color:#007676}

@@ -13,8 +13,8 @@
     ['Surface finishes',[
       ['lamination','Lamination','','assets/home5/fin-oak',[['check','Most common finish; withstands rough surfaces.'],['layers','Understated appearance lets the material take centre stage.'],['leaf','Creates a natural, seamless look.'],['home','Cohesive finish that complements interiors—from clean, contemporary spaces to warm, traditional settings.']]],
       ['membrane','Membrane','','assets/home5/fin-membrane',[['check','A unique finish with a natural appeal.'],['home','At home in traditional and contemporary designs.'],['palette','Available in matte, gloss, wooden and many colours.']]],
-      ['acrylic','Acrylic','','assets/home5/fin-acrylic',[['layers','A glassy, almost mirror-like surface with a plush sheen.'],['leaf','Non-toxic.'],['palette','Available in a wide range of colours.']]],
-      ['pu-paint','PU paint','','assets/home5/fin-pu',[['layers','A finish that elevates the space.'],['check','Protects the cabinets.'],['home','Lasts longer — sturdier and stronger.']]]]],
+      ['acrylic','Veneer','','assets/home5/fin-acrylic',[['leaf','A thin slice of real wood, with a natural grain.'],['layers','No two panels carry exactly the same grain.'],['palette','Warm wood tones for traditional and contemporary interiors.']]],
+      ['pu-paint','Veneer','','assets/home5/fin-pu',[['leaf','A thin slice of real wood, with a natural grain.'],['layers','Rich, deep wood tones with visible grain.'],['home','Adds warmth and character to the space.']]]]],
     ['Wood',[
       ['20-walnut-soft-corner','Walnut Soft Corner','Warm walnut grain on a flat panel with one wide rounded corner.'],
       ['21-mahogany-shaker-gloss','Mahogany Shaker Gloss','A high-shine, deep reddish-brown shaker front with a recessed centre panel.'],

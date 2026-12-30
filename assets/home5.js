@@ -166,24 +166,24 @@
       ['full-home-interiors.html','home/vanity.jpg','Vanity','A perfectly blended vanity brings out the beauty of the room – a timeless contemporary style for your home.']]},
     {h:'Enhancing your entertainment space.',p:'Console units, partitions, wall panels and TV units - let custom cabinets become style statements.',pills:['Console units','Living partitions','Wall panels','TV units'],link:['Explore living rooms','living-rooms.html'],cards:[
       ['living-rooms.html','home/living-console.jpg','Console unit','A definite eye-catcher, in many styles.'],
-      ['living-rooms.html','home/living-partition.jpg','Living partition','Decor at its finest – it can make or break your living room’s style.'],
-      ['living-rooms.html','home/living-wall-panel.jpg','Wall panel','Exquisite panelling that ties the whole room together.'],
-      ['tv-units.html','home/tv-floor-standing.jpg','TV unit · floor-standing','Low cabinets on a baseboard, for a contemporary look.'],
-      ['tv-units.html','home/tv-wall-hung.jpg','TV unit · wall-hung','Floating cabinets that leave the floor clear; a plinth can be added.']]},
+      ['living-rooms.html','renders/living-partition.webp','Living partition','Decor at its finest – it can make or break your living room’s style.'],
+      ['living-rooms.html','renders/living-wall-panel.webp','Wall panel','Exquisite panelling that ties the whole room together.'],
+      ['tv-units.html','renders/tv-floor-standing.webp','TV unit · floor-standing','Low cabinets on a baseboard, for a contemporary look.'],
+      ['tv-units.html','renders/tv-wall-hung.webp','TV unit · wall-hung','Floating cabinets that leave the floor clear; a plinth can be added.']]},
     {h:'The kitchen of your dreams',p:'Once only a place to cook, the kitchen is now where families gather. Choose from six layouts in six styles, shaped around the people who use it.',pills:['Indian Classic','Contemporary','Indian Traditional','Minimalistic','Modern','English Classic'],link:['Explore modular kitchens','modular-kitchens.html'],cards:[
-      ['kitchen-l-shaped.html','home/kitchen-l-shaped.jpg','L-shaped','A popular corner layout with an efficient work triangle and room for an island.'],
-      ['kitchen-u-shaped.html','home/kitchen-u-shaped.jpg','U-shaped','Three-sided cabinetry saves space and adds storage for shared cooking.'],
+      ['kitchen-l-shaped.html','renders/kitchen-l-shaped.webp','L-shaped','A popular corner layout with an efficient work triangle and room for an island.'],
+      ['kitchen-u-shaped.html','renders/kitchen-u-shaped.webp','U-shaped','Three-sided cabinetry saves space and adds storage for shared cooking.'],
       ['kitchen-galley.html','home/kitchen-galley.jpg','Galley','Facing walls maximize storage and create an efficient work triangle in narrow spaces.'],
       ['kitchen-one-wall.html','home/kitchen-straight.jpg','One-wall','Every workstation along a single wall – simple, unobstructed and ideal for a smaller villa or condo.'],
       ['kitchen-peninsular.html','home/kitchen-peninsular.jpg','Peninsular','A U-shape with a connected extension – extra counter, a breakfast corner and a defined open-plan space.'],
-      ['kitchen-island.html','home/kitchen-island.jpg','Island','Any layout, plus a freestanding island for prep, socialising and appliances.']]},
+      ['kitchen-island.html','renders/kitchen-island.webp','Island','Any layout, plus a freestanding island for prep, socialising and appliances.']]},
     {h:'Cots crafted for comfort',p:'Made from quality materials, our cots are the foundation for your dreams – styled to suit your interior.',pills:['Indian Classic','Contemporary','Indian Traditional','Minimalistic','Modern','English Classic'],link:['Explore bedrooms','bedrooms.html'],cards:[
       ['bedrooms.html','home/bedroom-indian-classic.jpg','Indian Classic Style','Luxury and sophistication, with rich textured fabrics, intricate patterns and warm cream and beige tones.'],
-      ['bedrooms.html','home/bedroom-contemporary.jpg','Contemporary Style','A calm, contemporary look with clean lines, sleek surfaces and minimal aesthetics.'],
+      ['bedrooms.html','renders/bedroom-contemporary.webp','Contemporary Style','A calm, contemporary look with clean lines, sleek surfaces and minimal aesthetics.'],
       ['bedrooms.html','home/bedroom-indian-traditional.jpg','Indian Traditional Style','A celebration of colour, texture and pattern, with natural wood, stone and marble.'],
-      ['bedrooms.html','home/bedroom-minimalistic.jpg','Minimalistic Style','Simple and functional, with neutral colours, understated furniture and built-in storage.'],
-      ['bedrooms.html','home/bedroom-modern.jpg','Modern Style','Practical, open spaces using glass, metal and concrete, with large windows and natural light.'],
-      ['bedrooms.html','home/bedroom-english-classic.jpg','English Classic Style','Sophisticated and timeless, with light, airy colours, cream and beige furniture and solid wood.']]}
+      ['bedrooms.html','renders/bedroom-minimalistic.webp','Minimalistic Style','Simple and functional, with neutral colours, understated furniture and built-in storage.'],
+      ['bedrooms.html','renders/bedroom-modern.webp','Modern Style','Practical, open spaces using glass, metal and concrete, with large windows and natural light.'],
+      ['bedrooms.html','renders/bedroom-english-classic.webp','English Classic Style','Sophisticated and timeless, with light, airy colours, cream and beige furniture and solid wood.']]}
   ];
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
   var kitIn=$('.kit-in'),kt=$('#ktrack'),kp=$('#kprev'),kn=$('#knext'),kcards=[],ki=0;

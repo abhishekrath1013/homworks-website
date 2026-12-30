@@ -2,7 +2,7 @@
 
 Run:  node tools/extract_data.js tools/data.json && python tools/fetch_stock.py && python tools/build_inner.py
 Only facts that already exist on the homepage, in the Interior Guide data or in the old site data are used.
-Photography on inner pages is Pexels stock (see assets/stock/SOURCES.md); home5/work-* are Homworks' own featured works.
+Photography on inner pages is Homworks' own renders (assets/renders) where one exists for the room, otherwise Pexels stock (see assets/stock/SOURCES.md); home5/work-* are Homworks' own featured works.
 """
 import json, os, re, html, urllib.parse
 
@@ -15,7 +15,8 @@ CONTACT = 'contact.html' if SHOW_CONTACT else 'index.html#contact'
 FOOT30 = '* Guarantee excludes client-side delays, design changes, site readiness. +10 days for North East India and out-of-inventory finishes.'
 e = lambda t: html.escape(t, quote=True)
 ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-ST = lambda n: 'assets/stock/%s.webp' % n
+# the client's own renders (assets/renders, from the Homworks E-book renders folder) take the place of the stock photo of the same name
+ST = lambda n: ('assets/renders/%s.webp' % n) if os.path.exists(os.path.join(ROOT, 'assets', 'renders', n + '.webp')) else 'assets/stock/%s.webp' % n
 
 KL = D['KL']; CITIES = D['CITIES']; GD = D['GD']; P = D['P']; FIN = D['FIN']
 KSTOCK = {'l-shaped': 'kit-l', 'u-shaped': 'kit-u', 'galley': 'kit-galley', 'one-wall': 'kit-one', 'peninsular': 'kit-pen', 'island': 'kit-island'}
@@ -409,7 +410,7 @@ UNITS = [('Console unit', P[1]['cards'][0][3], 'entry-1', 'A console unit by Hom
 body = hero_split([HOME, ('Interiors', None)], 'Interiors', 'When rooms <em>become masterpieces…</em>',
                   'Kitchens, bedrooms, wardrobes, living rooms, kids’ rooms - we turn blueprints into beautiful spaces.',
                   [('Book a FREE consultation', 'contact.html', 'solid'), ('See how it works', 'how-it-works.html', 'line')],
-                  ST('kit-warm'), 'A warm wooden island kitchen', pill='Every room, one team',
+                  ST('kit-warm'), 'A warm kitchen with a stone island and wooden cabinets', pill='Every room, one team',
                   glass=('One team, start to handover', ['Design and 3D plan', 'Made in our own factory', 'Fitted by our installation team']))
 body += answer('What Homworks designs', 'Homworks designs, manufactures and installs full home interiors, modular kitchens, living room units, bedrooms, cots and wardrobes.',
                'Every project has one team accountable from the first design to final handover, a 30-day delivery promise* and a 10-year warranty.')
@@ -450,7 +451,7 @@ FH_FAQ = [('How long will it take to complete my home interiors?', 'We aim to co
 body = hero_collage([HOME, ('Interiors', 'interiors.html'), ('Full Home Interiors', None)], 'Full home interiors', 'Your entire home, <em>designed your way.</em>',
                     'From kitchens to bedrooms and living rooms, we design, make and install everything your home needs.',
                     [('Book a FREE Consultation', 'contact.html', 'solid'), ('Explore Our Process', '#our-process', 'line')],
-                    [('assets/rooms/home-living.webp', 'A living room with a fitted TV wall and storage'), ('assets/rooms/home-kitchen.webp', 'A modular kitchen with an island'), ('assets/rooms/home-bedroom.webp', 'A bedroom with a fitted wardrobe')], pill='Kitchens · Living · Bedrooms')
+                    [('assets/renders/home-living.webp', 'A living room with a fitted TV wall and storage'), ('assets/renders/home-kitchen.webp', 'A modular kitchen with an island'), ('assets/renders/home-bedroom.webp', 'A bedroom with a fitted wardrobe')], pill='Kitchens · Living · Bedrooms')
 body += section(split(ST('living-tv'), 'A living room with a partition and TV wall', 'Full home interiors', 'Everything your home needs, <em>under one roof.</em>',
                       ['Getting your home interiors done doesn’t have to be complicated. At Homworks, we take care of everything, from design and manufacturing to installation.',
                        'Every room is planned together, manufactured and installed by one team. Approve your design and quotation, and we’ll work towards completing your interiors in 30 working days*.'],
@@ -512,7 +513,7 @@ body += section(sh('Built for everyday cooking', 'Made to handle heat, water <em
     (ST('cnc-1'), 'A CNC machine cutting boards', '72-Hour Boiling Test', 'Our BWP-grade plywood is tested in boiling water for 72 hours before being used in your kitchen.', None),
     (ST('samples'), 'Edge-band and finish samples', 'PUR Hot-Melt Edge Banding', 'Strong edge bonding that can withstand temperatures up to 80°C, with edge strength above 7 Newtons.', None),
     (ST('inst-2'), 'A cabinet door being fitted', '18mm Gap from the Wall', 'A small gap between the wall and cabinet helps protect the core material from wall dampness.', None),
-    (ST('kit-warm'), 'A warm kitchen with a wooden island', 'Double Carcass', 'Each cabinet unit is designed for easier replacement, without disturbing the other cabinets.', None)]),
+    (ST('kit-warm'), 'A warm kitchen with a stone island and wooden cabinets', 'Double Carcass', 'Each cabinet unit is designed for easier replacement, without disturbing the other cabinets.', None)]),
     'alt', 'Built for the kitchen', 'Boiling test, PUR edges, an 18mm gap and a double carcass.')
 body += section(faq_block('Got questions? <em>We have answers.</em>', 'Questions', MK_FAQ), '', 'Questions', 'Heat, materials, timeline and cost.')
 body += recap() + cta('Let’s plan your <em>perfect kitchen.</em>', 'Tell us what you’re looking for. Our designer will help you find the right layout, style and design for your home. Get a call from our team and meet a kitchen designer within 24 hours.',
@@ -591,7 +592,7 @@ BR_FAQ = [('What materials are used for Homworks bedroom furniture?', 'Homworks 
 body = hero_collage([HOME, ('Interiors', 'interiors.html'), ('Bedrooms', None)], 'Bedrooms', 'Designed for comfort. <em>Planned around you.</em>',
                     'From comfortable cots and stylish headboards to well-planned wardrobes and kids’ beds, we design bedroom interiors that make everyday living more comfortable.',
                     [('Call for a FREE Design', 'contact.html', 'solid')],
-                    [(ST('bed-1'), 'A bedroom with a wooden headboard'), (ST('bed-2'), 'A bed with a patterned headboard'), (ST('kids-1'), 'A kids’ room with a bunk bed')], pill='Cots · Wardrobes · Kids’ rooms')
+                    [(ST('bed-1'), 'A bedroom with a wooden headboard'), (ST('bed-2'), 'A bed with a fabric headboard'), (ST('kids-1'), 'A kids’ room with a bunk bed')], pill='Cots · Wardrobes · Kids’ rooms')
 body += section(split(ST('bed-4'), 'A bed with linen and a bedside table', 'Bedrooms', 'A bedroom <em>that feels like yours.</em>',
                       ['Your bedroom should be a space where comfort meets functionality. At Homworks, we design bedrooms around your lifestyle, storage needs and personal preferences.',
                        'From thoughtfully designed beds and customised wardrobes to walk-in storage spaces and coordinated finishes, every element is planned to make your bedroom comfortable, organised and personal.']))

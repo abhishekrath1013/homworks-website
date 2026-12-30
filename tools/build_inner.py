@@ -819,11 +819,27 @@ add('warranty-after-sales', '10-Year Warranty & After-Sales Service | Homworks',
 WORKS = [('work-1', 'Contemporary Indian Living', 'Indiranagar, Bengaluru'), ('work-2', 'The Modern Family Lounge', 'Adyar, Chennai'),
          ('work-3', 'Modern Living, Refined', 'Jubilee Hills, Hyderabad'), ('work-4', 'The Urban Indian Home', 'Adyar, Chennai')]
 wimg = ['assets/home5/%s.webp' % w[0] for w in WORKS]
+# the client's own renders of finished-look rooms: caption = room, plus what the picture shows
+RENDERS = [('g-living-1', 'Living room', 'Fluted wall panel, glass display and a low TV unit', 'A living room with a TV wall, glass display unit and low TV cabinet'),
+           ('g-kitchen-1', 'Modular kitchen', 'Taupe and black shutters with lit glass units', 'A taupe and black modular kitchen with lit glass-door cabinets'),
+           ('g-bed-1', 'Master bedroom', 'Fabric headboard, gallery wall and walk-in niche', 'A master bedroom with a fabric headboard and a gallery wall'),
+           ('g-kids-1', 'Kids’ room', 'Soft headboard, study corner and wardrobe', 'A kids’ bedroom with a padded headboard and fitted storage'),
+           ('g-living-3', 'Living room', 'Marble-look feature wall behind the TV', 'A living room with a marble-look TV feature wall'),
+           ('g-kitchen-2', 'Island kitchen', 'Stone island, wooden wall units and pendant light', 'An island kitchen with a stone island and wooden wall units'),
+           ('g-bed-4', 'Master bedroom', 'Slatted wall, navy panels and a work desk', 'A master bedroom with a slatted wall and a work desk'),
+           ('g-living-2', 'Living and dining', 'Panelled walls, a statement chandelier and a wall-hung TV unit', 'An open living and dining room with panelled walls'),
+           ('g-bed-3', 'Master bedroom', 'English classic, panelled walls and a crystal chandelier', 'An English classic bedroom with panelled walls'),
+           ('g-kitchen-3', 'Kitchen', 'Tall glass pantry units and a built-in oven and fridge', 'A kitchen with tall glass pantry units'),
+           ('g-kids-2', 'Kids’ room', 'Blue fluted wardrobe, study table and a moon light', 'A kids’ room with a blue fluted wardrobe and study table'),
+           ('g-bed-2', 'Master bedroom', 'Black glass wardrobe, an upholstered bench and a woven rug', 'A bedroom with a black glass-door wardrobe and an upholstered bench')]
 body = hero_type([HOME, ('Projects', None)], '', 'Bespoke homes <em>crafted from the ground up</em>', 'A look at homes designed, made and installed by Homworks.',
-                 [('Call for a FREE design', 'contact.html', 'solid'), ('Browse by room', 'interiors.html', 'line')], strip=wimg)
+                 [('Call for a FREE design', 'contact.html', 'solid'), ('Browse by room', 'interiors.html', 'line')], strip=['assets/renders/%s.webp' % r[0] for r in RENDERS[:6]])
 body += section(sh('Featured works', 'Homes that <em>work beautifully.</em>', 'Each home is designed around the people who live in it, then made in our factory and fitted by our team.') +
                 '<div class="mos stagger">%s</div>' % ''.join('<figure class="mo rv"><div>%s</div><figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (img('assets/home5/%s.webp' % w[0], w[1] + ', ' + w[2]), e(w[1]), e(w[2])) for w in WORKS),
                 '', 'Featured works', 'Four Homworks homes in Bengaluru, Chennai and Hyderabad.')
+body += section(sh('Our renders', 'Rooms <em>as we design them.</em>', 'Every room is drawn in 3D before a single board is cut, with the finishes, hardware and lighting you will live with.') +
+                '<div class="mos stagger">%s</div>' % ''.join('<figure class="mo rv"><div>%s</div><figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (img('assets/renders/%s.webp' % r[0], r[3]), e(r[1]), e(r[2])) for r in RENDERS[:8]),
+                'alt', 'Our renders', 'Eight Homworks 3D renders of living rooms, kitchens, bedrooms and kids’ rooms.')
 body += section(sh('Find your room', 'Start with the room <em>that matters most.</em>') + rail([
     ('modular-kitchens.html', ST('kit-island'), 'A modular kitchen', 'Kitchen', 'Modular kitchens', 'Beyond just a place to cook, a space where families gather. Pick from 6 layouts in 6 styles, shaped around people who use it.'),
     ('living-rooms.html', ST('living-tv'), 'A living room TV wall', 'Living', 'Living rooms', P[1]['p']),

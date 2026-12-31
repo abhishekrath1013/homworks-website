@@ -127,7 +127,7 @@ a.card:hover .more svg{transform:translateX(4px)}
 
 /* ---- closing CTA ---- */
 .cta3{position:relative;overflow:hidden;background:var(--teal-d);color:#fff;padding:clamp(54px,6vw,108px) 0}
-.cta3:before{content:"";position:absolute;inset:0;background:url(home5/cta7-bg.webp) center/cover;opacity:.22;filter:blur(3px)}
+.cta3:before{content:"";position:absolute;inset:0;background:url(renders/cta-bg.webp) center/cover;opacity:.22;filter:blur(3px)}
 .cta3 .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:34px;flex-wrap:wrap}
 .cta3 h2{margin:0;font:200 clamp(30px,4vw,70px)/1.05 var(--jak);letter-spacing:-.05em;max-width:12em}
 .cta3 p{margin:14px 0 0;font:300 clamp(15px,1.3vw,22px)/1.4 var(--jak);color:rgba(255,255,255,.82);max-width:28em}

@@ -225,6 +225,12 @@ def hero_type(crumbs, eyebrow, h1, lede, ctas, extra='', strip=None, dark=False)
 
 
 # ------------------------------------------------------------------ sections
+def render_gallery(eyebrow, h2, p, items, title, summ, cls='alt'):
+    """A masonry of the client's renders. items = (file, caption, what it shows)"""
+    return section(sh(eyebrow, h2, p) + '<div class="mos stagger">%s</div>' % ''.join(
+        '<figure class="mo rv"><div>%s</div><figcaption><b>%s</b><span>%s</span></figcaption></figure>' % (img('assets/renders/%s.webp' % f, d), e(c), e(d)) for f, c, d in items), cls, title, summ)
+
+
 def sh(eyebrow, h2, p='', center=False):
     return '<div class="sh%s rv"><div><p class="eyebrow">%s</p><h2 class="h2">%s</h2></div>%s</div>' % (' c' if center else '', e(eyebrow), h2, '<p>%s</p>' % e(p) if p else '')
 
@@ -478,6 +484,11 @@ body += section(sh('Why choose Homworks?', 'One team, <em>start to finish.</em>'
     flat('02', '30 Working Days from Design Sign-off*', 'Get your home interiors completed within our 30-day promise.'),
     flat('03', '10 Years Warranty', 'Enjoy peace of mind with a 10-year warranty on your project.'),
     flat('04', '15 Clear Steps', 'A simple, step-by-step process from your first meeting to handover.')]), '', 'Why Homworks', 'One team, 30 working days, 10-year warranty and 15 clear steps.')
+body += render_gallery('Room by room', 'A home that <em>works in every room.</em>', 'A few of the rooms our designers have drawn for families: dining, study, pooja, kitchen, master bedroom and kids’ room.', [
+    ('full-g1', 'Dining', 'Crockery unit with lit glass doors and a walnut panel'), ('full-g2', 'Home office', 'A built-in desk with storage overhead'),
+    ('liv-6', 'Pooja room', 'A walnut temple unit with a jali backdrop'), ('full-g3', 'Kitchen', 'Cream cabinets, a breakfast island and a black-framed window'),
+    ('full-g4', 'Master bedroom', 'Slatted wall, navy panels and a work desk'), ('full-g5', 'Kids’ room', 'Scalloped headboard, green steps and a built-in wardrobe')],
+    'Room by room', 'Dining, study, pooja, kitchen, bedroom and kids’ room renders.')
 body += section(faq_block('Got questions? <em>We have answers.</em>', 'Questions', FH_FAQ), 'alt', 'Questions', 'Timeline, cost, changes and the factory.')
 body += recap() + cta('Let’s make your dream home <em>a reality.</em>', 'Tell us what you need. Our team will help you plan your home interiors and get started with a free consultation. Our team will get in touch within 24 hours.',
                       primary=('Book a FREE Consultation', 'contact.html'))
@@ -515,6 +526,11 @@ body += section(sh('Built for everyday cooking', 'Made to handle heat, water <em
     (ST('inst-2'), 'A cabinet door being fitted', '18mm Gap from the Wall', 'A small gap between the wall and cabinet helps protect the core material from wall dampness.', None),
     (ST('kit-warm'), 'A warm kitchen with a stone island and wooden cabinets', 'Double Carcass', 'Each cabinet unit is designed for easier replacement, without disturbing the other cabinets.', None)]),
     'alt', 'Built for the kitchen', 'Boiling test, PUR edges, an 18mm gap and a double carcass.')
+body += render_gallery('Kitchens we have drawn', 'Finishes, <em>in the room.</em>', 'Gloss laminate, wood veneer, stone counters and lit glass units, shown the way they will look once they are fitted.', [
+    ('kit-g1', 'Island kitchen', 'A marble-look island facing dark wood tall units'), ('kit-g4', 'U-shaped kitchen', 'Taupe shutters, a lit glass cabinet and a black hood'),
+    ('kit-g6', 'Island kitchen', 'A stone island with pendant lighting'), ('kit-g7', 'Galley kitchen', 'Two parallel runs, glass units and a window at the end'),
+    ('kit-g8', 'Peninsular kitchen', 'A counter extension with two bar stools'), ('kit-g9', 'One-wall kitchen', 'Everything on one wall, with a dining table in front')],
+    'Kitchens we have drawn', 'Six kitchen renders: island, U-shaped, galley, peninsular and one-wall.')
 body += section(faq_block('Got questions? <em>We have answers.</em>', 'Questions', MK_FAQ), '', 'Questions', 'Heat, materials, timeline and cost.')
 body += recap() + cta('Let’s plan your <em>perfect kitchen.</em>', 'Tell us what you’re looking for. Our designer will help you find the right layout, style and design for your home. Get a call from our team and meet a kitchen designer within 24 hours.',
                       primary=('Book a FREE Consultation', 'contact.html'))
@@ -543,6 +559,13 @@ for l in KL:
                     'alt', 'Made to last', 'Certified boards, PUR edges, an 18mm gap and a 10-year warranty.')
     body += full('<div class="wrap">%s</div>%s' % (sh('More layouts', 'Compare the <em>other five.</em>'), rail([('kitchen-%s.html' % o['slug'], ST(KSTOCK[o['slug']]), '%s modular kitchen' % o['name'], 'Best for ' + o['bestFor'], o['name'] + ' kitchen', o['blurb']) for o in others])),
                  '', 'Other layouts', 'The five other Homworks kitchen layouts.')
+    _kp = [('kit-g1', 'Island kitchen', 'A marble-look island facing dark wood tall units'), ('kit-g2', 'Pantry wall', 'Tall glass units with a built-in oven and fridge'),
+           ('kit-g3', 'L-shaped kitchen', 'A black counter, cream shutters and a dining nook'), ('kit-g4', 'U-shaped kitchen', 'Taupe shutters, a lit glass cabinet and a black hood'),
+           ('kit-g5', 'U-shaped kitchen', 'Taupe cabinets with a tall black fridge'), ('kit-g6', 'Island kitchen', 'A stone island with pendant lighting'),
+           ('kit-g7', 'Galley kitchen', 'Two parallel runs, glass units and a window at the end'), ('kit-g8', 'Peninsular kitchen', 'A counter extension with two bar stools'), ('kit-g9', 'One-wall kitchen', 'Everything on one wall, with a dining table in front')]
+    _o = list(KSTOCK).index(s)
+    body += render_gallery('More Homworks kitchens', 'Other kitchens, <em>in the same finishes.</em>', 'Whatever the layout, the cabinets, hardware and lighting are made the same way in our factory.',
+                           [_kp[(_o * 2 + j) % len(_kp)] for j in range(4)], 'More kitchens', 'Four more Homworks kitchen renders.')
     body += section(faq_block('%s kitchen <em>questions</em>' % l['name'], 'Questions', qas), 'alt', 'Questions', 'Who it suits, benefits, boards and timeline.')
     body += recap() + cta('Planning %s %s kitchen?' % (art, l['name']), 'Call for a free design and meet a kitchen designer within 24 hours.')
     add('kitchen-' + s, '%s Modular Kitchen Design | Homworks' % l['name'], '%s modular kitchen by Homworks: best for %s, %s footprint, made in our own factory with a 10-year warranty.' % (l['name'], l['bestFor'], l['footprint']),
@@ -574,6 +597,11 @@ body += section(split(ST('living-3'), 'A floor-standing TV unit with shelves', '
                       ['<b>Floor-standing TV unit</b> – a low cabinet that sits on the floor, giving you plenty of storage and a complete look around your TV.',
                        '<b>Wall-hung TV unit</b> – a floating TV unit that keeps the floor clear and gives your living room a neat, spacious look. A bottom support can also be added if needed.']),
                 'alt', 'TV units', 'Choose between floor-standing and wall-hung designs.')
+body += render_gallery('Living rooms we have drawn', 'Walls, units <em>and the light on them.</em>', 'TV walls, display units, panelling and consoles, planned together so the room feels finished.', [
+    ('liv-1', 'TV wall', 'Fluted panel, glass display and a long low unit'), ('liv-2', 'Open living', 'Panelled walls, a chandelier and a wall-hung TV unit'),
+    ('liv-4', 'Feature wall', 'A marble-look backdrop with lit niches'), ('liv-3', 'Seating corner', 'Panelled wall with a fluted console'),
+    ('liv-5', 'Foyer console', 'A floating walnut console under a lit mirror'), ('liv-6', 'Pooja unit', 'A walnut temple unit with a jali backdrop')],
+    'Living rooms we have drawn', 'Six living room, foyer and pooja renders.')
 body += section(faq_block('Got questions? <em>We have answers.</em>', 'Questions', LR_FAQ), '', 'Questions', 'Know more about finishes, manufacturing, timelines and pricing.')
 body += recap('Everything you need <em>for your living room.</em>') + cta('Give your living room <em>its statement.</em>', 'Call for a free design and meet a designer within 24 hours.')
 add('living-rooms', 'Living Room & TV Unit Designs | Homworks', 'Console units, living partitions, wall panels and TV units by Homworks – custom cabinets made in our factory, with a 10-year warranty.',
@@ -610,6 +638,12 @@ body += section(split(ST('ward-1'), 'A walk-in wardrobe with wooden shelves', 'W
 body += section(split(ST('kids-3'), 'A kids’ bedroom with soft furnishings', 'Kids’ rooms', 'A room that <em>grows with them.</em>',
                       ['Kids’ rooms need to make space for sleep, play and everyday activities. Our bunk bed designs help make better use of the available space while giving children their own comfortable sleeping area.'],
                       ['Bunk beds with built-in steps', 'Designs to suit your room layout', 'Quality materials', '10-year warranty']), 'alt', 'Kids’ Rooms', 'Bunk beds with built-in steps.')
+body += render_gallery('Bedrooms we have drawn', 'From calm and modern <em>to rich and classic.</em>', 'Master bedrooms and kids’ rooms in different styles, each with its own wardrobes, headboard wall and lighting.', [
+    ('bed-g1', 'Master bedroom', 'A built-in study desk beside the bed'), ('bed-g2', 'Master bedroom', 'A TV wall with a dressing desk and a houndstooth rug'),
+    ('bed-g3', 'English Classic', 'Panelled walls and a crystal chandelier'), ('bed-g4', 'Master bedroom', 'A backlit arched mirror and open shelves by the bed'),
+    ('bed-g5', 'Indian Classic', 'A carved headboard wall in walnut and maroon'), ('bed-g6', 'Indian Traditional', 'A carved four-poster bed in warm wood'),
+    ('bed-g7', 'Kids’ room', 'A study desk with a red accent wall'), ('bed-g8', 'Kids’ room', 'A blue fluted wardrobe and a study table')],
+    'Bedrooms we have drawn', 'Eight bedroom and kids’ room renders.')
 body += section(faq_block('Bedroom questions, <em>answered.</em>', 'Questions', BR_FAQ), '', 'FAQs', 'Materials, storage options, customisation, warranty and timelines.')
 body += recap() + cta('Let’s create your <em>ideal bedroom.</em>', 'Tell us how you want your bedroom to look and feel. Our designers will help you plan the right furniture, storage and finishes for your space. Our team will get in touch within 24 hours.',
                       primary=('Book a FREE Consultation', 'contact.html'))
@@ -630,6 +664,11 @@ body += section(sh('Finishes', 'Choose the finish <em>you will live with.</em>')
     ('Membrane', FIN[1][1][0][1], 'assets/home5/fan-membrane.webp', 'Membrane finish sample', None),
     ('Acrylic', FIN[2][1][0][1], 'assets/home5/fan-acrylic.webp', 'Acrylic finish sample', None),
     ('PU paint', FIN[3][1][0][1], 'assets/home5/fan-pu.webp', 'PU paint finish sample', None)]), 'alt', 'Finishes', 'Lamination, membrane, acrylic and PU paint.')
+body += render_gallery('Wardrobes we have drawn', 'Storage <em>that looks like furniture.</em>', 'Hinged and sliding wardrobes, mirrored panels and dressing units, drawn to fit the room.', [
+    ('war-g1', 'Wardrobe and dresser', 'A taupe wardrobe with a floating dressing counter'), ('war-g2', 'Mirror wardrobe', 'A mirrored centre panel between taupe shutters'),
+    ('war-g3', 'Glass-door wardrobe', 'Cream shutters with a black glass display unit'), ('war-g4', 'Dressing unit', 'A walnut counter under a backlit mirror'),
+    ('war-g5', 'Full-height wardrobe', 'Cream shutters up to the ceiling beside the door'), ('war-g6', 'Walk-in wardrobe', 'Open shelves, hanging rails and a central drawer island')],
+    'Wardrobes we have drawn', 'Six wardrobe renders.')
 body += section(faq_block('Wardrobe <em>questions</em>', 'Questions', F('board', 'finish', 'warranty', 'time')), '', 'Questions', 'Boards, finishes, warranty and timeline.')
 body += recap() + cta('Design a wardrobe <em>that fits you.</em>', 'Call for a free design and meet a designer within 24 hours.')
 add('wardrobes', 'Wardrobe Designs: L-Shaped & Walk-In | Homworks', 'L-shaped and walk-in wardrobes by Homworks, made from E0-grade boards in our own factory with a 10-year warranty.',

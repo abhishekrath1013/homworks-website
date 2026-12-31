@@ -101,62 +101,62 @@
     $$('.rv').forEach(function(el){io.observe(el)});
   }else $$('.rv').forEach(function(el){el.classList.add('in')});
 
-  /* how it works: scroll-driven steps (desktop) / click accordion (mobile) */
-  var stages=$$('.stage'),views=$$('.gsv'),viewHome=$('#gsvHome'),cur3=-1;
-  function openStage(i){
-    if(i===cur3)return;cur3=i;
-    stages.forEach(function(s,k){var on=k===i;s.classList.toggle('open',on);$('.stage-btn',s).setAttribute('aria-expanded',on)});
-    views.forEach(function(v,k){v.classList.toggle('on',k===i)});
-  }
-  /* one of a stage's five steps: its line in the list, the large picture, the thumbnail and the dot */
-  function pick(i,k){
-    var view=views[i],imgs=$$('.gsv-main img',view);k=(k+imgs.length)%imgs.length;
-    $$('.bul li',stages[i]).forEach(function(li,n){li.classList.toggle('on',n===k);$('button',li).setAttribute('aria-pressed',n===k)});
-    [imgs,$$('.gsv-thumbs button',view),$$('.gsv-dots button',view)].forEach(function(set){set.forEach(function(el,n){el.classList.toggle('on',n===k)})});
-    /* on a narrow screen the thumbnails scroll sideways: bring the chosen one to the middle without moving the page */
-    var rail=$('.gsv-thumbs',view),li=$$('li',rail)[k];
-    if(rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:li.offsetLeft-(rail.clientWidth-li.offsetWidth)/2,behavior:'smooth'});
-  }
-  views.forEach(function(view,i){
-    view.addEventListener('click',function(e){
-      var b=e.target.closest('button');if(!b)return;
-      var now=$$('.gsv-thumbs button',view).findIndex(function(t){return t.classList.contains('on')});
-      pick(i,b.dataset.step?now+Number(b.dataset.step):Number(b.dataset.k));
+  /* how it works: three stacked cards; each card walks through its own steps */
+  var headEl=$('.hiw-head');
+  function layoutSteps(){document.documentElement.style.setProperty('--hh',headEl.offsetHeight+'px')}
+  function gcPick(card,k){
+    var steps=$$('.gc-step',card),n=steps.length;k=(k+n)%n;
+    steps.forEach(function(s,j){s.classList.toggle('on',j===k);s.setAttribute('aria-hidden',j===k?'false':'true')});
+    $$('.gc-art img',card).forEach(function(im,j){im.classList.toggle('on',j===k)});
+    $$('.gc-nav li',card).forEach(function(li,j){
+      $('button',li).setAttribute('aria-pressed',j===k?'true':'false');
     });
-    $$('.bul button',stages[i]).forEach(function(b){b.addEventListener('click',function(){pick(i,Number(b.dataset.k))})});
+    /* on a narrow screen the step list scrolls sideways: bring the chosen step to the middle without moving the page */
+    var nav=$('.gc-nav',card),cur=$$('.gc-nav li',card)[k];
+    if(nav.scrollWidth>nav.clientWidth&&getComputedStyle(nav).flexDirection==='row')
+      nav.scrollTo({left:cur.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2,behavior:'smooth'});
+  }
+  var gcCur=new WeakMap();
+  function gcGo(card,k){var n=$$('.gc-step',card).length;gcCur.set(card,(k+n)%n);gcPick(card,k)}
+  $$('.gc').forEach(function(card){
+    var steps=$$('.gc-step',card),navs=$$('.gc-nav button',card);
+    /* a small "Step 1 · Understand Your Needs" line above each title (shown on phones, where the step list is just numbers) */
+    steps.forEach(function(s,j){var t=navs[j]&&$('span',navs[j]);if(t){var k=document.createElement('span');k.className='gc-k';k.textContent='Step '+(j+1)+' · '+t.textContent;s.insertBefore(k,s.firstChild)}});
+    navs.forEach(function(b){b.addEventListener('click',function(){gcGo(card,Number(b.dataset.k))})});
+    /* previous / next arrows (phones) */
+    var tab=$('.gc-tab',card),ar=document.createElement('div');ar.className='gc-arrows';
+    ar.innerHTML='<button type="button" aria-label="Previous step"><svg viewBox="0 0 14 14" fill="none"><path d="M9 2 4 7l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" aria-label="Next step"><svg viewBox="0 0 14 14" fill="none"><path d="m5 2 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    tab.appendChild(ar);
+    var bs=$$('button',ar);
+    bs[0].addEventListener('click',function(){gcGo(card,(gcCur.get(card)||0)-1)});
+    bs[1].addEventListener('click',function(){gcGo(card,(gcCur.get(card)||0)+1)});
+    /* swipe the card sideways to change step */
+    var main=$('.gc-main',card),x0=0,y0=0,t0=0;
+    main.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+    main.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+      if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-t0<700)gcGo(card,(gcCur.get(card)||0)+(dx<0?1:-1))},{passive:true});
+    gcGo(card,0);
   });
-  var track=$('#stepsTrack'),stepsEl=$('#steps'),headEl=$('.hiw-head'),deskQ=window.matchMedia('(min-width:981px)');
-  function layoutSteps(){
-    var hh=headEl.offsetHeight;document.documentElement.style.setProperty('--hh',hh+'px');
-    var ph=Math.max(560,window.innerHeight-hh);
-    document.documentElement.style.setProperty('--ph',ph+'px');
-  }
-  function stepScroll(){
-    if(!deskQ.matches)return;
-    var r=track.getBoundingClientRect(),stuck=stepsEl.offsetHeight,range=track.offsetHeight-stuck;
-    var navH=headEl.offsetHeight;
-    var p=(navH-r.top)/range; /* r.top reaches navH when pinned */
-    p=Math.min(.9999,Math.max(0,p));
-    openStage(Math.floor(p*3));
-  }
-  stages.forEach(function(s,i){
-    $('.stage-btn',s).addEventListener('click',function(){
-      if(deskQ.matches){
-        var range=track.offsetHeight-stepsEl.offsetHeight,navH=headEl.offsetHeight;
-        var start=track.getBoundingClientRect().top+scrollY-navH;
-        window.scrollTo({top:start+range*((i+.5)/3),behavior:'smooth'});
-      }else openStage(i);
+  /* stacking: as the next card slides over a card, that card steps back (--p 0 to 1) and shows only its strip */
+  var gcCards=$$('.gc'),gcTick=false;
+  function gcStack(){
+    gcTick=false;
+    gcCards.forEach(function(card,i){
+      var nx=gcCards[i+1],p=0;
+      if(nx){
+        var a=card.getBoundingClientRect(),b=nx.getBoundingClientRect(),peek=parseFloat(getComputedStyle(card).getPropertyValue('--peek'))||56;
+        /* measured against the untransformed height so the scale does not feed back into the maths */
+        var h=card.offsetHeight,top=a.top,bottom=top+h,den=h-peek;
+        p=den>0?(bottom-b.top)/den:0;p=p<0?0:p>1?1:p;
+        /* only once this card is pinned */
+        if(getComputedStyle(card).position!=='sticky')p=0;
+      }
+      card.style.setProperty('--p',p.toFixed(3));
     });
-  });
-  function placeViews(){
-    views.forEach(function(v,i){(deskQ.matches?viewHome:$('.stage-more>div',stages[i])).appendChild(v)});
   }
-  placeViews();
-  layoutSteps();window.addEventListener('resize',function(){layoutSteps();stepScroll()});
-  window.addEventListener('load',function(){layoutSteps();stepScroll()});
-  window.addEventListener('scroll',stepScroll,{passive:true});
-  deskQ.addEventListener&&deskQ.addEventListener('change',function(){placeViews();cur3=-1;openStage(0);stepScroll()});
-  stepScroll();
+  function gcQueue(){if(!gcTick){gcTick=true;requestAnimationFrame(gcStack)}}
+  window.addEventListener('scroll',gcQueue,{passive:true});window.addEventListener('resize',gcQueue);
+  layoutSteps();window.addEventListener('resize',layoutSteps);window.addEventListener('load',function(){layoutSteps();gcQueue()});gcStack();
   /* what we design: expanding cards (autoplay) that also drive the lower showcase */
   var P=[
     {h:'Custom designs for each room',p:'A cohesive plan for every space, with one team accountable from the first design to final handover.',pills:['Kitchen','Bedrooms','Living room','Pooja room','Home office','Dining'],link:['Explore full home interiors','full-home-interiors.html'],cards:[

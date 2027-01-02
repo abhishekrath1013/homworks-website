@@ -12,7 +12,7 @@
 
   /* nav */
   var nav=$('#nav'),burger=$('#burger'),mnav=$('#mnav');
-  var lastY=window.scrollY,userAt=0;
+  var lastY=window.scrollY,userAt=0,stackPin=false,fine=window.matchMedia?matchMedia('(hover:hover) and (pointer:fine)'):{matches:false};
   ['wheel','touchstart','touchmove','keydown','mousedown','click'].forEach(function(ev){window.addEventListener(ev,function(){userAt=performance.now()},{passive:true,capture:true})});
   function onScroll(){
     var y=Math.max(0,window.scrollY),dy=y-lastY,mine=performance.now()-userAt<900;
@@ -20,10 +20,16 @@
     if(y<=10||mnav.classList.contains('show'))nav.classList.remove('hide');
     else if(mine){
       if(dy>4&&y>nav.offsetHeight)nav.classList.add('hide');
-      else if(dy<-4)nav.classList.remove('hide');
+      else if(dy<-4&&!(stackPin&&fine.matches))nav.classList.remove('hide');
     }
     lastY=y;
   }
+  /* while the GET / SET / GO cards are pinned, their strips sit where the menu would drop down: with a mouse the menu then waits for the pointer at the top edge */
+  window.addEventListener('mousemove',function(e){
+    if(!stackPin||!fine.matches||mnav.classList.contains('show')||window.scrollY<=10)return;
+    if(e.clientY<22)nav.classList.remove('hide');
+    else if(e.clientY>nav.offsetHeight+24)nav.classList.add('hide');
+  },{passive:true});
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   burger.addEventListener('click',function(){var o=mnav.classList.toggle('show');burger.setAttribute('aria-expanded',o);nav.classList.toggle('menu-open',o);nav.classList.remove('hide')});
   $$('.mi-b',mnav).forEach(function(b){b.addEventListener('click',function(){var m=b.parentNode,o=!m.classList.contains('open');$$('.mi',mnav).forEach(function(x){x.classList.remove('open');$('.mi-b',x).setAttribute('aria-expanded','false')});if(o){m.classList.add('open');b.setAttribute('aria-expanded','true')}})});
@@ -102,14 +108,14 @@
   }else $$('.rv').forEach(function(el){el.classList.add('in')});
 
   /* how it works: three stacked cards; each card walks through its own steps */
-  var headEl=$('.hiw-head');
-  function layoutSteps(){document.documentElement.style.setProperty('--hh',headEl.offsetHeight+'px')}
   function gcPick(card,k){
     var steps=$$('.gc-step',card),n=steps.length;k=(k+n)%n;
     steps.forEach(function(s,j){s.classList.toggle('on',j===k);s.setAttribute('aria-hidden',j===k?'false':'true')});
     $$('.gc-art img',card).forEach(function(im,j){im.classList.toggle('on',j===k)});
     $$('.gc-nav li',card).forEach(function(li,j){
       $('button',li).setAttribute('aria-pressed',j===k?'true':'false');
+      /* done / on / next: the finished steps stay maroon, only fainter */
+      li.setAttribute('data-s',j<k?'done':j===k?'on':'next');
     });
     /* on a narrow screen the step list scrolls sideways: bring the chosen step to the middle without moving the page */
     var nav=$('.gc-nav',card),cur=$$('.gc-nav li',card)[k];
@@ -141,6 +147,8 @@
   var gcCards=$$('.gc'),gcTick=false;
   function gcStack(){
     gcTick=false;
+    var sr=gcCards[0].parentNode.getBoundingClientRect(),T0=parseFloat(getComputedStyle(gcCards[0]).top)||0;
+    stackPin=getComputedStyle(gcCards[0]).position==='sticky'&&gcCards[0].getBoundingClientRect().top<=T0+3&&sr.bottom>window.innerHeight*.5;
     gcCards.forEach(function(card,i){
       var nx=gcCards[i+1],p=0;
       if(nx){
@@ -152,11 +160,33 @@
         if(getComputedStyle(card).position!=='sticky')p=0;
       }
       card.style.setProperty('--p',p.toFixed(3));
+      /* a card that is tucked behind the next one offers its strip as a button */
+      var tucked=p>.55,bar=$('.gc-bar',card);
+      if(bar&&card.classList.contains('is-tucked')!==tucked){card.classList.toggle('is-tucked',tucked);bar.tabIndex=tucked?0:-1}
     });
   }
+  /* the strips jump back to their card: the scroll position at which that card is pinned with the ones before it stacked behind */
+  function gcTarget(card){
+    var stack=card.parentNode,cs=getComputedStyle(card),top=parseFloat(cs.top)||0;
+    var y=stack.getBoundingClientRect().top+window.pageYOffset+(parseFloat(getComputedStyle(stack).paddingTop)||0);
+    for(var el=stack.firstElementChild;el;el=el.nextElementSibling){
+      var c=getComputedStyle(el);y+=parseFloat(c.marginTop)||0;
+      if(el===card)break;
+      y+=el.offsetHeight+(parseFloat(c.marginBottom)||0);
+    }
+    return Math.max(0,Math.round(y-top));
+  }
+  $$('.gc-bar').forEach(function(bar){
+    bar.addEventListener('click',function(){
+      var card=gcCards[Number(bar.dataset.go)];if(!card||getComputedStyle(card).position!=='sticky')return;
+      var y=gcTarget(card);
+      if(window.__lenis)window.__lenis.scrollTo(y,{duration:1.1,easing:function(t){return 1-Math.pow(1-t,3)}});
+      else window.scrollTo({top:y,behavior:'smooth'});
+    });
+  });
   function gcQueue(){if(!gcTick){gcTick=true;requestAnimationFrame(gcStack)}}
   window.addEventListener('scroll',gcQueue,{passive:true});window.addEventListener('resize',gcQueue);
-  layoutSteps();window.addEventListener('resize',layoutSteps);window.addEventListener('load',function(){layoutSteps();gcQueue()});gcStack();
+  window.addEventListener('load',gcQueue);gcStack();
   /* what we design: expanding cards (autoplay) that also drive the lower showcase */
   var P=[
     {h:'Custom designs for each room',p:'A cohesive plan for every space, with one team accountable from the first design to final handover.',pills:['Kitchen','Bedrooms','Living room','Pooja room','Home office','Dining'],link:['Explore full home interiors','full-home-interiors.html'],cards:[

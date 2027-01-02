@@ -144,7 +144,10 @@
     gcGo(card,0);
   });
   /* stacking: as the next card slides over a card, that card steps back (--p 0 to 1) and shows only its strip */
-  var gcCards=$$('.gc'),gcTick=false;
+  var gcCards=$$('.hiw-intro,.gc'),gcTick=false,gcPk=new WeakMap();
+  /* each card's strip height can be an expression (clamp, vw): measure it once per size with a hidden probe */
+  function gcMeasure(){gcCards.forEach(function(card){var pr=$('.gc-probe',card);if(!pr){pr=document.createElement('i');pr.className='gc-probe';pr.setAttribute('aria-hidden','true');pr.style.cssText='position:absolute;left:0;top:0;width:1px;height:var(--pk);visibility:hidden;pointer-events:none';card.appendChild(pr)}gcPk.set(card,pr.offsetHeight||56)})}
+  gcMeasure();window.addEventListener('resize',function(){gcMeasure();gcQueue()});
   function gcStack(){
     gcTick=false;
     var sr=gcCards[0].parentNode.getBoundingClientRect(),T0=parseFloat(getComputedStyle(gcCards[0]).top)||0;
@@ -152,7 +155,7 @@
     gcCards.forEach(function(card,i){
       var nx=gcCards[i+1],p=0;
       if(nx){
-        var a=card.getBoundingClientRect(),b=nx.getBoundingClientRect(),peek=parseFloat(getComputedStyle(card).getPropertyValue('--peek'))||56;
+        var a=card.getBoundingClientRect(),b=nx.getBoundingClientRect(),peek=gcPk.get(card)||56;
         /* measured against the untransformed height so the scale does not feed back into the maths */
         var h=card.offsetHeight,top=a.top,bottom=top+h,den=h-peek;
         p=den>0?(bottom-b.top)/den:0;p=p<0?0:p>1?1:p;
@@ -161,7 +164,7 @@
       }
       card.style.setProperty('--p',p.toFixed(3));
       /* a card that is tucked behind the next one offers its strip as a button */
-      var tucked=p>.55,bar=$('.gc-bar',card);
+      var tucked=p>.55,bar=$('.gc-bar,.hiw-bar',card);
       if(bar&&card.classList.contains('is-tucked')!==tucked){card.classList.toggle('is-tucked',tucked);bar.tabIndex=tucked?0:-1}
     });
   }
@@ -176,7 +179,7 @@
     }
     return Math.max(0,Math.round(y-top));
   }
-  $$('.gc-bar').forEach(function(bar){
+  $$('.gc-bar,.hiw-bar').forEach(function(bar){
     bar.addEventListener('click',function(){
       var card=gcCards[Number(bar.dataset.go)];if(!card||getComputedStyle(card).position!=='sticky')return;
       var y=gcTarget(card);

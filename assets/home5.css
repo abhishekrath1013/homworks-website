@@ -154,15 +154,27 @@ em.ser{font-family:var(--serif);font-style:italic;font-weight:300;font-variation
 }
 
 /* ============ GET · SET · GO: three stacked cards ============ */
-.gsg{--peek:60px;--navy:#1b2a47;--rosew:#a73b58;position:relative;background:#f6f8f8;padding:clamp(22px,2.6vw,44px) clamp(16px,4.7vw,83px) clamp(48px,5vw,90px)}
+.gsg{--peek:60px;--ipeek:0px;--T:calc(var(--hh,0px) + 26px);--gch:clamp(440px,min(calc(100vh - var(--T) - var(--ipeek) - 2*var(--peek) - 14px),calc(min(1280px,100vw - 9.4vw)/2.2)),570px);--navy:#1b2a47;--rosew:#a73b58;position:relative;background:#f6f8f8;padding:clamp(22px,2.6vw,44px) clamp(16px,4.7vw,83px) clamp(48px,5vw,90px)}
 .gsg:before{content:"";position:absolute;inset:0;background:url(home5/steps-bg.webp) 0 20%/100% auto;opacity:.08;pointer-events:none}
-.gsg-stack{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding-bottom:calc(2*var(--peek))}
+.gsg-stack{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding-bottom:calc(var(--ipeek) + 2*var(--peek))}
 /* every card pins at the same line and is shifted down by its own offset, so all three are released together and leave as one stack */
 /* the pause at the end: with card 3 stacked on card 2 the three stay pinned while this spacer scrolls by, then all three leave together */
 .gsg-stack:after{content:"";display:block;height:clamp(200px,52vh,460px)}
 /* card height: whatever is left under the sticky title once the two cards behind it have shown their strip */
-.gc{--p:0;--T:calc(var(--hh,0px) + 26px);--gch:clamp(440px,min(calc(100vh - var(--T) - 2*var(--peek) - 14px),calc(min(1280px,100vw - 9.4vw)/2.2)),570px);--s:calc(var(--gch)*1.3);position:sticky;top:var(--T);height:var(--gch);display:grid;grid-template-columns:clamp(260px,22.6%,300px) minmax(0,1fr);background:#fff;border-radius:18px;overflow:hidden;transform-origin:50% 0;transform:translateY(calc(var(--i,0)*var(--peek))) scale(calc(1 - .025*var(--p)));box-shadow:0 -10px 34px -12px rgba(20,60,60,.16),0 22px 56px -26px rgba(20,60,60,.3)}
+.gc{--p:0;--pk:var(--peek);--s:calc(var(--gch)*1.3);position:sticky;top:var(--T);height:var(--gch);display:grid;grid-template-columns:clamp(260px,22.6%,300px) minmax(0,1fr);background:#fff;border-radius:18px;overflow:hidden;transform-origin:50% 0;transform:translateY(calc(var(--ipeek) + var(--i,0)*var(--peek))) scale(calc(1 - .025*var(--p)));box-shadow:0 -10px 34px -12px rgba(20,60,60,.16),0 22px 56px -26px rgba(20,60,60,.3)}
 .gc+.gc{margin-top:clamp(120px,30vh,320px)}
+/* desktop: the intro is the first card of the stack. It pins like the others and shows its top strip (eyebrow, title, button) when GET, SET and GO have stacked over it */
+.hiw-bar{display:none}
+@media(min-width:981px){
+  .gsg{--ipeek:clamp(112px,calc(9.5vw + 28px),160px)}
+  .hiw-intro{--p:0;--pk:var(--ipeek);position:sticky;top:var(--T);height:var(--gch);aspect-ratio:auto;min-height:0;margin:0;transform-origin:50% 0;transform:scale(calc(1 - .025*var(--p)))}
+  .hiw-intro+.gc{margin-top:clamp(120px,30vh,320px)}
+  .hiw-intro-art{width:auto;height:calc(100% - var(--ipeek) - 10px);aspect-ratio:2087/1284;max-width:60%}
+  .hiw-bar{display:block;position:absolute;z-index:2;inset:0 0 auto 0;width:100%;height:var(--ipeek);margin:0;padding:0;border:0;background:transparent;pointer-events:none;cursor:pointer;transition:background .25s}
+  .hiw-intro.is-tucked .hiw-bar{pointer-events:auto}
+  .hiw-intro.is-tucked .hiw-bar:hover{background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,0))}
+  .hiw-bar:focus-visible{outline:2px solid var(--pink);outline-offset:-4px}
+}
 .gc-side,.gc-main{opacity:calc(1 - 1.9*var(--p))}
 /* the strip a card shows once the next card has stacked onto it */
 .gc-bar{position:absolute;z-index:3;inset:0 0 auto 0;width:100%;height:var(--peek);display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;padding:0 clamp(28px,3.4vw,41px);border:0;border-radius:18px 18px 0 0;background:transparent;text-align:left;opacity:calc(2*var(--p) - 1);pointer-events:none;cursor:pointer;transition:background .25s}
@@ -258,7 +270,7 @@ em.ser{font-family:var(--serif);font-style:italic;font-weight:300;font-variation
   .gc+.gc{margin-top:36vh}
   .gsg-stack:after{height:clamp(140px,30vh,300px)}
 }
-@media(prefers-reduced-motion:reduce) and (min-width:981px){.gc{transform:translateY(calc(var(--i,0)*var(--peek)))!important}.gc-step,.gc-art img,.gc-nav button,.gc-dot{transition:none}}
+@media(prefers-reduced-motion:reduce) and (min-width:981px){.gc{transform:translateY(calc(var(--ipeek) + var(--i,0)*var(--peek)))!important}.hiw-intro{transform:none!important}.gc-step,.gc-art img,.gc-nav button,.gc-dot{transition:none}}
 
 
 

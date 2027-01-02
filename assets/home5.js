@@ -117,7 +117,7 @@
       $('button',li).setAttribute('aria-pressed',j===k?'true':'false');
       /* done / on / next: the finished steps stay maroon, only fainter; a step two or more ahead of the furthest one reached is locked (it is a linear path) */
       li.setAttribute('data-s',j===k?'on':j<=reached?'done':'next');
-      li.setAttribute('data-l',j>reached+1?'1':'');
+      li.setAttribute('data-l',!gcSticky(card)&&j>reached+1?'1':'');
     });
     /* on a narrow screen the step list scrolls sideways: bring the chosen step to the middle without moving the page */
     var nav=$('.gc-nav',card),cur=$$('.gc-nav li',card)[k];
@@ -128,16 +128,23 @@
   /* the path is linear: a step can only be opened once the one before it has been reached. Reaching the last step completes the card (and unlocks the next one). */
   var GC_MS=5000,gcSt=new WeakMap();
   function gcDone(card){var s=gcSt.get(card);return !!s&&s.reached>=$$('.gc-step',card).length-1}
+  /* on the stacked layout the page scroll is what moves the steps: every card owns a stretch of scroll, one step per stretch.
+     Clicking a step, an arrow or a swipe scrolls to that step; on the plain (unpinned) layout they change the step directly. */
+  function gcSticky(card){return getComputedStyle(card).position==='sticky'}
   function gcGo(card,k,manual){
     var n=$$('.gc-step',card).length,st=gcSt.get(card);k=Math.max(0,Math.min(n-1,k));
     if(!st){st={k:0,reached:0,t:0};gcSt.set(card,st)}
-    if(k>st.reached+1){if(manual)gcHint('Take the steps in order: finish "'+$$('.gc-nav span',card)[st.reached].textContent+'" first.');return false}
-    var was=gcDone(card);
+    if(manual===true&&gcSticky(card)&&gcStart.has(card)){gcScrollTo(gcStart.get(card)+k*(gcSl.get(card)||240));return true}
+    if(manual!=='scroll'&&!gcSticky(card)&&k>st.reached+1){if(manual)gcHint('Take the steps in order: finish "'+$$('.gc-nav span',card)[st.reached].textContent+'" first.');return false}
     st.k=k;st.reached=Math.max(st.reached,k);st.t=0;gcCur.set(card,k);
-    card.style.setProperty('--ap','0');
+    if(manual!=='scroll')card.style.setProperty('--ap','0');
     gcPick(card,k);
-    if(!was&&gcDone(card)&&window.gcCapsDirty)window.gcCapsDirty();
     return true;
+  }
+  var gcStart=new WeakMap(),gcSl=new WeakMap();
+  function gcScrollTo(y){
+    if(window.__lenis)window.__lenis.scrollTo(y,{duration:.9,easing:function(t){return 1-Math.pow(1-t,3)}});
+    else window.scrollTo({top:y,behavior:'smooth'});
   }
   var gcHintEl=null,gcHintT=0;
   function gcHint(msg){
@@ -168,8 +175,10 @@
   /* stacking: as the next card slides over a card, that card steps back (--p 0 to 1) and shows only its strip */
   var gcCards=$$('.hiw-intro,.gc'),gcTick=false,gcPk=new WeakMap(),gcPv=new WeakMap();
   /* each card's strip height can be an expression (clamp, vw): measure it once per size with a hidden probe */
-  function gcMeasure(){gcCards.forEach(function(card){var pr=$('.gc-probe',card);if(!pr){pr=document.createElement('i');pr.className='gc-probe';pr.setAttribute('aria-hidden','true');pr.style.cssText='position:absolute;left:0;top:0;width:1px;height:var(--pk);visibility:hidden;pointer-events:none';card.appendChild(pr)}gcPk.set(card,pr.offsetHeight||56)})}
-  gcMeasure();window.addEventListener('resize',function(){gcMeasure();gcQueue()});
+  function gcMeasure(){gcCards.forEach(function(card){var pr=$('.gc-probe',card);if(!pr){pr=document.createElement('i');pr.className='gc-probe';pr.setAttribute('aria-hidden','true');pr.style.cssText='position:absolute;left:0;top:0;width:1px;height:var(--pk);visibility:hidden;pointer-events:none';card.appendChild(pr)}gcPk.set(card,pr.offsetHeight||56);if(card.classList.contains('gc')){var q=$('.gc-probe2',card);if(!q){q=document.createElement('i');q.className='gc-probe2';q.setAttribute('aria-hidden','true');q.style.cssText='position:absolute;left:0;top:0;width:1px;height:var(--sl);visibility:hidden;pointer-events:none';card.appendChild(q)}gcSl.set(card,q.offsetHeight||240);gcStart.set(card,gcTarget(card))}})}
+  /* every card but the last leaves room for its steps before the next card rises; the last one gets it at the end of the stack */
+  (function(){var l=$$('.gc');l.forEach(function(c,i){var n=$$('.gc-step',c).length-1;if(l[i+1])l[i+1].style.setProperty('--ex',n);else c.parentNode.style.setProperty('--ex-end',n)})})();
+  gcMeasure();window.addEventListener('resize',function(){gcMeasure();gcQueue()});window.addEventListener('load',function(){gcMeasure();setTimeout(function(){gcMeasure();gcQueue()},600)});
   function gcStack(){
     gcTick=false;
     var sr=gcCards[0].parentNode.getBoundingClientRect(),T0=parseFloat(getComputedStyle(gcCards[0]).top)||0;
@@ -185,10 +194,19 @@
         if(getComputedStyle(card).position!=='sticky')p=0;
       }
       card.style.setProperty('--p',p.toFixed(3));gcPv.set(card,p);
+      if(gcStart.has(card)&&getComputedStyle(card).position==='sticky')gcScrollStep(card);
       /* a card that is tucked behind the next one offers its strip as a button */
       var tucked=p>.55,bar=$('.gc-bar,.hiw-bar',card);
       if(bar&&card.classList.contains('is-tucked')!==tucked){card.classList.toggle('is-tucked',tucked);bar.tabIndex=tucked?0:-1}
     });
+  }
+  /* the step a card shows follows the scroll: step 0 when the card is pinned, then one more every stretch of scroll */
+  var GC_LEAD=.35;
+  function gcScrollStep(card){
+    var n=$$('.gc-step',card).length,L=gcSl.get(card)||240,f=(window.pageYOffset-gcStart.get(card))/L+GC_LEAD;
+    var k=Math.max(0,Math.min(n-1,Math.floor(f))),st=gcSt.get(card);
+    if(!st||st.k!==k)gcGo(card,k,'scroll');
+    card.style.setProperty('--ap',(k>=n-1?1:Math.max(0,Math.min(1,f-k))).toFixed(3));
   }
   /* the strips jump back to their card: the scroll position at which that card is pinned with the ones before it stacked behind */
   function gcTarget(card){
@@ -213,45 +231,6 @@
   window.addEventListener('scroll',gcQueue,{passive:true});window.addEventListener('resize',gcQueue);
   window.addEventListener('load',gcQueue);gcStack();
 
-  /* ---- the stages are a linear path ----
-     1. the steps of the card that is on screen move on by themselves every 5 seconds;
-     2. the next card cannot rise into view until every step of the card before it has been reached. */
-  function gcNatural(card){return gcTarget(card)+(parseFloat(getComputedStyle(card).top)||0)}
-  var gcCap=Infinity,gcCapFor=null,gcBypass=0;
-  function gcCaps(){
-    gcCap=Infinity;gcCapFor=null;
-    var list=$$('.gc');
-    for(var i=0;i<list.length-1;i++){
-      var c=list[i];
-      if(getComputedStyle(c).position!=='sticky'||gcDone(c))continue;
-      /* hold the page where the next card's top edge is just below the screen, but never before this card is pinned */
-      gcCap=Math.max(gcNatural(list[i+1])-window.innerHeight-28,gcTarget(c)+80);gcCapFor=c;break;
-    }
-  }
-  window.gcCapsDirty=gcCaps;
-  gcCaps();window.addEventListener('resize',gcCaps);window.addEventListener('load',function(){gcCaps();setTimeout(gcCaps,600)});
-  function gcLockMsg(){
-    var c=gcCapFor;if(!c)return;var nx=c.nextElementSibling,a=$('.gc-name',c),b=nx&&$('.gc-name',nx);
-    gcHint('Go through every '+(a?a.textContent:'')+' step to unlock '+(b?b.textContent:'the next stage')+'.');
-  }
-  /* links that jump to another part of the page (the menu, the footer) are never held back */
-  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href]'))gcBypass=performance.now()+2500},true);
-  var gcPrevY=window.pageYOffset;
-  window.addEventListener('scroll',function(){
-    var y=window.pageYOffset;
-    if(gcCap<Infinity&&performance.now()>gcBypass&&gcPrevY<=gcCap+1&&y>gcCap+1){
-      /* the page first (instantly), then the smooth scroller, which may still believe it is at the old spot */
-      window.scrollTo({top:gcCap,behavior:'instant'});
-      if(window.__lenis)window.__lenis.scrollTo(gcCap,{immediate:true,force:true});
-      y=gcCap;gcLockMsg();
-    }
-    gcPrevY=y;
-  },{passive:true});
-  /* a wheel push at the limit goes nowhere (also stops the smooth scroller storing up the distance) */
-  window.addEventListener('wheel',function(e){
-    if(gcCap<Infinity&&e.deltaY>0&&window.pageYOffset>=gcCap-1&&performance.now()>gcBypass){e.preventDefault();e.stopImmediatePropagation();gcLockMsg()}
-  },{passive:false,capture:true});
-
   var gcLast=performance.now(),gcReduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function gcActive(card){
     if((gcPv.get(card)||0)>.5)return false;
@@ -263,7 +242,7 @@
     if(!document.hidden&&!gcReduce){
       $$('.gc').forEach(function(card){
         var st=gcSt.get(card);if(!st)return;
-        if(st.k>=$$('.gc-step',card).length-1||!gcActive(card))return;
+        if(gcSticky(card)||st.k>=$$('.gc-step',card).length-1||!gcActive(card))return;
         st.t+=dt;card.style.setProperty('--ap',Math.min(1,st.t/GC_MS).toFixed(3));
         if(st.t>=GC_MS)gcGo(card,st.k+1);
       });

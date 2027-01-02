@@ -4,7 +4,7 @@
   var slides=[].slice.call(root.querySelectorAll('.sf-slide')),
       dots=[].slice.call(root.querySelectorAll('.sf-dot')),
       stage=root.querySelector('.sf-slides'),
-      N=slides.length,cur=0,DELAY=6500,
+      N=slides.length,cur=0,DELAY=3000,
       reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches,
       inView=false,hover=false,timer=null;
   function go(i){

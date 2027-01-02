@@ -109,13 +109,15 @@
 
   /* how it works: three stacked cards; each card walks through its own steps */
   function gcPick(card,k){
-    var steps=$$('.gc-step',card),n=steps.length;k=(k+n)%n;
+    var steps=$$('.gc-step',card),n=steps.length;k=Math.max(0,Math.min(n-1,k));
+    var reached=(gcSt.get(card)||{reached:0}).reached;
     steps.forEach(function(s,j){s.classList.toggle('on',j===k);s.setAttribute('aria-hidden',j===k?'false':'true')});
     $$('.gc-art img',card).forEach(function(im,j){im.classList.toggle('on',j===k)});
     $$('.gc-nav li',card).forEach(function(li,j){
       $('button',li).setAttribute('aria-pressed',j===k?'true':'false');
-      /* done / on / next: the finished steps stay maroon, only fainter */
-      li.setAttribute('data-s',j<k?'done':j===k?'on':'next');
+      /* done / on / next: the finished steps stay maroon, only fainter; a step two or more ahead of the furthest one reached is locked (it is a linear path) */
+      li.setAttribute('data-s',j===k?'on':j<=reached?'done':'next');
+      li.setAttribute('data-l',j>reached+1?'1':'');
     });
     /* on a narrow screen the step list scrolls sideways: bring the chosen step to the middle without moving the page */
     var nav=$('.gc-nav',card),cur=$$('.gc-nav li',card)[k];
@@ -123,28 +125,48 @@
       nav.scrollTo({left:cur.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2,behavior:'smooth'});
   }
   var gcCur=new WeakMap();
-  function gcGo(card,k){var n=$$('.gc-step',card).length;gcCur.set(card,(k+n)%n);gcPick(card,k)}
+  /* the path is linear: a step can only be opened once the one before it has been reached. Reaching the last step completes the card (and unlocks the next one). */
+  var GC_MS=5000,gcSt=new WeakMap();
+  function gcDone(card){var s=gcSt.get(card);return !!s&&s.reached>=$$('.gc-step',card).length-1}
+  function gcGo(card,k,manual){
+    var n=$$('.gc-step',card).length,st=gcSt.get(card);k=Math.max(0,Math.min(n-1,k));
+    if(!st){st={k:0,reached:0,t:0};gcSt.set(card,st)}
+    if(k>st.reached+1){if(manual)gcHint('Take the steps in order: finish "'+$$('.gc-nav span',card)[st.reached].textContent+'" first.');return false}
+    var was=gcDone(card);
+    st.k=k;st.reached=Math.max(st.reached,k);st.t=0;gcCur.set(card,k);
+    card.style.setProperty('--ap','0');
+    gcPick(card,k);
+    if(!was&&gcDone(card)&&window.gcCapsDirty)window.gcCapsDirty();
+    return true;
+  }
+  var gcHintEl=null,gcHintT=0;
+  function gcHint(msg){
+    if(!gcHintEl){gcHintEl=document.createElement('p');gcHintEl.className='gc-lock-hint';gcHintEl.setAttribute('role','status');document.body.appendChild(gcHintEl)}
+    gcHintEl.textContent=msg;gcHintEl.classList.add('on');clearTimeout(gcHintT);gcHintT=setTimeout(function(){gcHintEl.classList.remove('on')},2800);
+  }
   $$('.gc').forEach(function(card){
     var steps=$$('.gc-step',card),navs=$$('.gc-nav button',card);
     /* a small "Step 1 · Understand Your Needs" line above each title (shown on phones, where the step list is just numbers) */
     steps.forEach(function(s,j){var t=navs[j]&&$('span',navs[j]);if(t){var k=document.createElement('span');k.className='gc-k';k.textContent='Step '+(j+1)+' · '+t.textContent;s.insertBefore(k,s.firstChild)}});
-    navs.forEach(function(b){b.addEventListener('click',function(){gcGo(card,Number(b.dataset.k))})});
+    navs.forEach(function(b){
+      var bar=document.createElement('b');bar.className='gc-prog';bar.setAttribute('aria-hidden','true');b.appendChild(bar);
+      b.addEventListener('click',function(){gcGo(card,Number(b.dataset.k),true)})});
     /* previous / next arrows (phones) */
     var tab=$('.gc-tab',card),ar=document.createElement('div');ar.className='gc-arrows';
     ar.innerHTML='<button type="button" aria-label="Previous step"><svg viewBox="0 0 14 14" fill="none"><path d="M9 2 4 7l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" aria-label="Next step"><svg viewBox="0 0 14 14" fill="none"><path d="m5 2 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     tab.appendChild(ar);
     var bs=$$('button',ar);
-    bs[0].addEventListener('click',function(){gcGo(card,(gcCur.get(card)||0)-1)});
-    bs[1].addEventListener('click',function(){gcGo(card,(gcCur.get(card)||0)+1)});
+    bs[0].addEventListener('click',function(){gcGo(card,(gcCur.get(card)||0)-1,true)});
+    bs[1].addEventListener('click',function(){gcGo(card,(gcCur.get(card)||0)+1,true)});
     /* swipe the card sideways to change step */
     var main=$('.gc-main',card),x0=0,y0=0,t0=0;
     main.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
     main.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
-      if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-t0<700)gcGo(card,(gcCur.get(card)||0)+(dx<0?1:-1))},{passive:true});
+      if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-t0<700)gcGo(card,(gcCur.get(card)||0)+(dx<0?1:-1),true)},{passive:true});
     gcGo(card,0);
   });
   /* stacking: as the next card slides over a card, that card steps back (--p 0 to 1) and shows only its strip */
-  var gcCards=$$('.hiw-intro,.gc'),gcTick=false,gcPk=new WeakMap();
+  var gcCards=$$('.hiw-intro,.gc'),gcTick=false,gcPk=new WeakMap(),gcPv=new WeakMap();
   /* each card's strip height can be an expression (clamp, vw): measure it once per size with a hidden probe */
   function gcMeasure(){gcCards.forEach(function(card){var pr=$('.gc-probe',card);if(!pr){pr=document.createElement('i');pr.className='gc-probe';pr.setAttribute('aria-hidden','true');pr.style.cssText='position:absolute;left:0;top:0;width:1px;height:var(--pk);visibility:hidden;pointer-events:none';card.appendChild(pr)}gcPk.set(card,pr.offsetHeight||56)})}
   gcMeasure();window.addEventListener('resize',function(){gcMeasure();gcQueue()});
@@ -162,7 +184,7 @@
         /* only once this card is pinned */
         if(getComputedStyle(card).position!=='sticky')p=0;
       }
-      card.style.setProperty('--p',p.toFixed(3));
+      card.style.setProperty('--p',p.toFixed(3));gcPv.set(card,p);
       /* a card that is tucked behind the next one offers its strip as a button */
       var tucked=p>.55,bar=$('.gc-bar,.hiw-bar',card);
       if(bar&&card.classList.contains('is-tucked')!==tucked){card.classList.toggle('is-tucked',tucked);bar.tabIndex=tucked?0:-1}
@@ -190,6 +212,65 @@
   function gcQueue(){if(!gcTick){gcTick=true;requestAnimationFrame(gcStack)}}
   window.addEventListener('scroll',gcQueue,{passive:true});window.addEventListener('resize',gcQueue);
   window.addEventListener('load',gcQueue);gcStack();
+
+  /* ---- the stages are a linear path ----
+     1. the steps of the card that is on screen move on by themselves every 5 seconds;
+     2. the next card cannot rise into view until every step of the card before it has been reached. */
+  function gcNatural(card){return gcTarget(card)+(parseFloat(getComputedStyle(card).top)||0)}
+  var gcCap=Infinity,gcCapFor=null,gcBypass=0;
+  function gcCaps(){
+    gcCap=Infinity;gcCapFor=null;
+    var list=$$('.gc');
+    for(var i=0;i<list.length-1;i++){
+      var c=list[i];
+      if(getComputedStyle(c).position!=='sticky'||gcDone(c))continue;
+      /* hold the page where the next card's top edge is just below the screen, but never before this card is pinned */
+      gcCap=Math.max(gcNatural(list[i+1])-window.innerHeight-28,gcTarget(c)+80);gcCapFor=c;break;
+    }
+  }
+  window.gcCapsDirty=gcCaps;
+  gcCaps();window.addEventListener('resize',gcCaps);window.addEventListener('load',function(){gcCaps();setTimeout(gcCaps,600)});
+  function gcLockMsg(){
+    var c=gcCapFor;if(!c)return;var nx=c.nextElementSibling,a=$('.gc-name',c),b=nx&&$('.gc-name',nx);
+    gcHint('Go through every '+(a?a.textContent:'')+' step to unlock '+(b?b.textContent:'the next stage')+'.');
+  }
+  /* links that jump to another part of the page (the menu, the footer) are never held back */
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[href]'))gcBypass=performance.now()+2500},true);
+  var gcPrevY=window.pageYOffset;
+  window.addEventListener('scroll',function(){
+    var y=window.pageYOffset;
+    if(gcCap<Infinity&&performance.now()>gcBypass&&gcPrevY<=gcCap+1&&y>gcCap+1){
+      /* the page first (instantly), then the smooth scroller, which may still believe it is at the old spot */
+      window.scrollTo({top:gcCap,behavior:'instant'});
+      if(window.__lenis)window.__lenis.scrollTo(gcCap,{immediate:true,force:true});
+      y=gcCap;gcLockMsg();
+    }
+    gcPrevY=y;
+  },{passive:true});
+  /* a wheel push at the limit goes nowhere (also stops the smooth scroller storing up the distance) */
+  window.addEventListener('wheel',function(e){
+    if(gcCap<Infinity&&e.deltaY>0&&window.pageYOffset>=gcCap-1&&performance.now()>gcBypass){e.preventDefault();e.stopImmediatePropagation();gcLockMsg()}
+  },{passive:false,capture:true});
+
+  var gcLast=performance.now(),gcReduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function gcActive(card){
+    if((gcPv.get(card)||0)>.5)return false;
+    var r=card.getBoundingClientRect(),vh=window.innerHeight;
+    return r.top<vh*.55&&r.bottom>vh*.4;
+  }
+  function gcAuto(now){
+    var dt=Math.min(120,now-gcLast);gcLast=now;
+    if(!document.hidden&&!gcReduce){
+      $$('.gc').forEach(function(card){
+        var st=gcSt.get(card);if(!st)return;
+        if(st.k>=$$('.gc-step',card).length-1||!gcActive(card))return;
+        st.t+=dt;card.style.setProperty('--ap',Math.min(1,st.t/GC_MS).toFixed(3));
+        if(st.t>=GC_MS)gcGo(card,st.k+1);
+      });
+    }
+    requestAnimationFrame(gcAuto);
+  }
+  requestAnimationFrame(gcAuto);
   /* what we design: expanding cards (autoplay) that also drive the lower showcase */
   var P=[
     {h:'Custom designs for each room',p:'A cohesive plan for every space, with one team accountable from the first design to final handover.',pills:['Kitchen','Bedrooms','Living room','Pooja room','Home office','Dining'],link:['Explore full home interiors','full-home-interiors.html'],cards:[

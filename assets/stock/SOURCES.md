@@ -1,5 +1,7 @@
 # Stock photo sources (Pexels, free to use, no attribution required)
 
+> Update: the bedroom, kids, kitchen, living, wardrobe and entry images in this folder (bed-*, kids-*, kit-*, living-*, ward-*, entry-*) have since been replaced with Homworks' own interior renders. The Pexels credits below now apply only to the remaining files (cnc, cook, fac, fam, inst, plan, qc, samples).
+
 - kit-island: https://www.pexels.com/photo/8583735/
 - kit-l: https://www.pexels.com/photo/8031909/
 - kit-u: https://www.pexels.com/photo/4713242/
